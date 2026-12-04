@@ -24,7 +24,7 @@
   const eio=x=>{x=clamp(x);return x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2};
 
   function font(sz,wt=700){ p.font=`${wt} ${sz}px ${F}`; }
-  const TRK=-0.02, BOLD=0.045;  // BOLD: engrossa o traço (fração do tamanho)
+  const TRK=-0.035, BOLD=0;  // BOLD: engrossa o traço (fração do tamanho)
    // espaçamento -20
   function tw(s,sz){ font(sz); return p.measureText(s).width+TRK*sz*(s.length-1); }
   function fit(s,maxW,cap){ const w=tw(s,cap); return w>maxW?Math.floor(cap*maxW/w):cap; }
