@@ -4,6 +4,10 @@
   const c=document.getElementById('intro-c'), g=c.getContext('2d',{alpha:false});
   const land = innerWidth >= innerHeight;
   const W = land?1920:1080, H = land?1080:1920; c.width=W; c.height=H;
+  // encaixe exato (contain) calculado aqui: nada de esticar/achatar em navegador nenhum
+  function fitCanvas(){ const vw=root.clientWidth||innerWidth, vh=root.clientHeight||innerHeight, k=Math.min(vw/W,vh/H);
+    c.style.width=(W*k)+'px'; c.style.height=(H*k)+'px'; c.style.left=((vw-W*k)/2)+'px'; c.style.top=((vh-H*k)/2)+'px'; }
+  fitCanvas(); addEventListener('resize',fitCanvas);
   const L=document.createElement('canvas'); L.width=W; L.height=H; const p=L.getContext('2d',{alpha:false});
   const S=Math.min(W,H)/1080, CX=W/2, CY=H/2, MAXW=W*0.84; let YS=1;  // celular: tipo alto/condensado
   const ACID='#d4ff3a';

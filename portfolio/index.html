@@ -46,7 +46,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 .op-intro[hidden]{display:none}
 .op-intro.out{opacity:0;visibility:hidden;pointer-events:none}
 html.op-intro-on,html.op-intro-on body{overflow:hidden}
-.op-intro canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.op-intro canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .op-intro-skip{position:absolute;right:max(16px,3vw);top:max(16px,3vh);z-index:2;font:800 12px/1 Montserrat,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;background:transparent;color:#0a0a0a;border:1px solid currentColor;border-radius:99px;padding:10px 16px;cursor:pointer;opacity:.6;transition:opacity .2s,color .3s}
 .op-intro-skip:hover,.op-intro-skip:focus-visible{opacity:1}
 .op-intro.dark .op-intro-skip{color:#f5f5f2}
@@ -60,7 +60,7 @@ html.op-intro-on,html.op-intro-on body{overflow:hidden}
 <div class="op-intro" id="intro" hidden>
   <canvas id="intro-c" role="img" aria-label="Abertura: Imaginação, Identidade, Movimento. Além do óbvio. Fábinho Amaral, direção criativa, motion e design."></canvas>
   <button class="op-intro-skip" id="intro-skip" type="button">Pular</button>
-  <a class="op-intro-cta" id="intro-cta" href="#inicio">Ver portfólio <span class="ar" aria-hidden="true">↓</span></a>
+  <a class="op-intro-cta" id="intro-cta" href="#projetos">Ver portfólio <span class="ar" aria-hidden="true">↓</span></a>
 </div>
 <script>
 (function(){
@@ -153,76 +153,6 @@ html.op-intro-on,html.op-intro-on body{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.name .w>span{transform:none}}
 </style>
-<section class="hero" id="inicio"><div class="hs" id="hs">
-  <div class="lights" aria-hidden="true"><i style="--x:2%;--c:#ec4d01cc;--a:12deg;--s:7s"></i><i style="--x:42%;--c:#3d7bffcc;--a:-9deg;--s:9s"></i><i style="--x:78%;--c:#b6f000aa;--a:14deg;--s:8s"></i></div>
-  <div class="floor" aria-hidden="true"></div>
-  <div class="rim" aria-hidden="true"></div>
-  <div class="mewrap" id="mewrap">
-    <video class="me react" id="react" muted playsinline preload="auto" poster="assets/img/reacao-poster.webp" aria-label="Fábinho Amaral" src="assets/video/reacao.mp4" style="opacity:0"></video>
-  </div>
-  <div class="hscrim" aria-hidden="true"></div>
-  <h1 class="name" id="name" aria-label="Fábinho Amaral"><span class="w w1" data-rev>Fábinho</span><span class="w w2" data-rev>Amaral</span></h1>
-  <p class="hint" aria-hidden="true">ROLE ↓</p>
-  <div class="sub" id="herosub">
-    <div><div class="role">Designer · Motion · Sites — Jundiaí, SP</div><p>Marca, motion e site. <mark class="mk">Do convite ao telão.</mark></p></div>
-    <ul class="chap" aria-label="Capítulos"><li><a href="#convidar">Celebrai</a></li><li><a href="#praise">Renascer Praise</a></li><li><a href="#identificar">SUMMIT</a></li><li><a href="#convocar">Worship Movement</a></li><li><a href="#ravi">Mundo de Ravi</a></li><li><a href="#kommu">KOMMU</a></li><li><a href="#sites">Sites</a></li><li><a href="#artes">Artes</a></li></ul>
-  </div>
-</div></section>
-<script>
-(()=>{
-const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
-const easeOut=x=>1-Math.pow(1-x,3);
-const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const hs=document.getElementById('hs'),hero=document.getElementById('inicio'),mew=document.getElementById('mewrap');
-const react=document.getElementById('react'),nameEl=document.getElementById('name'),sub=document.getElementById('herosub');
-// quebra o nome em letras com máscara
-document.querySelectorAll('.name [data-rev]').forEach(w=>{const t=w.textContent;w.textContent='';[...t].forEach(c=>{const s=document.createElement('span');s.textContent=c;w.appendChild(s)});});
-const w1=[...document.querySelectorAll('.w1>span')],w2=[...document.querySelectorAll('.w2>span')];
-let bodyX=0,hoodX=0,shove=0,shoveV=0,p1=false,p2=false,played=false,lit=false,start=0;
-sub.style.opacity='0';
-function playReact(){if(played)return;played=true;try{react.currentTime=0;const pr=react.play();if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}}
-if(red){ // acessibilidade: estado final, sem animação (mostra o poster, não anima)
-  w1.concat(w2).forEach(s=>s.style.transform='none');react.style.opacity='1';react.style.filter='none';sub.style.opacity='1';hs.classList.add('lit');
-}
-function loop(now){
-  if(!start)start=now;const t=(now-start)/1000;
-  // ---- entrada ----
-  if(!red){
-    const rev=(sp,base)=>sp.forEach((s,i)=>{const p=easeOut(clamp((t-(base+i*0.045))/0.85));s.style.transform=`translateY(${((1-p)*110).toFixed(1)}%)`;});
-    rev(w1,0.6);rev(w2,1.15);
-    const r=easeOut(clamp((t-0.3)/1.5));
-    if(!played){react.style.opacity=r;react.style.filter=`blur(${((1-r)*14).toFixed(1)}px) brightness(${(0.3+r*0.7).toFixed(2)})`;react.style.transform=`translateY(${((1-r)*9).toFixed(1)}%)`;}
-    if(!p1&&t>=1.05){p1=true;shoveV+=7;}
-    if(!p2&&t>=1.6){p2=true;shoveV+=18;react.style.opacity='1';react.style.filter='none';react.style.transform='none';playReact();}
-    if(!lit&&t>=2.4){lit=true;hs.classList.add('lit');}
-  }
-  const subEnter=red?1:easeOut(clamp((t-2.05)/0.8));
-  // ---- scroll (saída) ----
-  const rc=hero.getBoundingClientRect();
-  const pr=clamp(-rc.top/(rc.height-innerHeight));
-  const P=clamp(pr/0.82);
-  hs.style.setProperty('--p',P.toFixed(3));
-  // ---- física do empurrão/capuz ----
-  const mob=innerWidth<=820;
-  const exitPx=P*(mob?10:30)/100*innerWidth;
-  const targetX=shove+exitPx;
-  bodyX+=(targetX-bodyX)*0.14;
-  hoodX+=(bodyX-hoodX)*0.07;
-  shove+=shoveV;shoveV*=0.82;shove*=0.85;
-  const lag=bodyX-hoodX,ang=clamp(lag*0.34,-10,10);
-  mew.style.setProperty('--mx',bodyX.toFixed(2)+'px');
-  mew.style.setProperty('--rot',(P*3).toFixed(2)+'deg');
-  mew.style.setProperty('--sc',(1-P*0.08).toFixed(3));
-  // nome e legenda saem no scroll
-  nameEl.style.transform=`translate(${(-P*(mob?26:30)).toFixed(1)}vw,${(-P*7).toFixed(1)}vh)`;
-  nameEl.style.opacity=(1-P*1.3).toFixed(2);
-  sub.style.opacity=(subEnter*clamp(1-P*1.6)).toFixed(2);
-  sub.style.transform=`translateY(${(P*20).toFixed(1)}px)`;
-  requestAnimationFrame(loop);
-}
-(window.__intro||Promise.resolve()).then(function(){requestAnimationFrame(loop);});
-})();
-</script>
 
 <style>
 .conv{--acc:#7fb4ff;background:linear-gradient(#07090f,#0c1322 40%,#0a0a0b)}
@@ -268,31 +198,6 @@ function loop(now){
 @media(max-width:700px){.cvi .cl{width:220vw}.cvi .logo{width:92vw}}
 @media (prefers-reduced-motion:reduce){.cvi{height:auto}.cvi .st{position:relative}.cvi{--p:1}}
 </style>
-<span id="projetos" aria-hidden="true"></span>
-<section class="cvi" id="convidar" data-prog><div class="st">
-  <div class="sky" aria-hidden="true"></div>
-  <div class="rays" aria-hidden="true"></div>
-  <div class="parts" id="parts" aria-hidden="true"></div>
-  <img loading="lazy" decoding="async" srcset="assets/img/cv-nuvem1-640.webp 640w, assets/img/cv-nuvem1-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="cl cl1" src="assets/img/cv-nuvem1-1600.webp" alt="" aria-hidden="true">
-  <img loading="lazy" decoding="async" srcset="assets/img/cv-nuvem2-640.webp 640w, assets/img/cv-nuvem2-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="cl cl2" src="assets/img/cv-nuvem2-1600.webp" alt="" aria-hidden="true">
-  <img loading="lazy" decoding="async" srcset="assets/img/cv-nuvem1-640.webp 640w, assets/img/cv-nuvem1-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="cl cl3" src="assets/img/cv-nuvem1-1600.webp" alt="" aria-hidden="true">
-  <div class="shade" aria-hidden="true"></div>
-  
-  <p class="hint2" aria-hidden="true">ROLE PARA ABRIR O CÉU ↓</p>
-</div></section>
-<section class="conv"><div class="wrap">
-  <div class="head">
-    <div><p class="lab rv">Capítulo 1 · Convidar</p><h2 class="rv"><span class="mask"><span>Um site que</span></span><span class="mask"><span style="--d:.1s">vira convite.</span></span></h2></div>
-    <ul class="rv" style="--d:.2s"><li>Cantata Celebrai, “Uma eternidade feliz”, Renascer Hall</li><li>Convite com o nome do convidado, pronto para o WhatsApp</li><li>Elenco, vídeo dos solistas, agenda e mapa</li><li>Arte própria para computador e para celular</li></ul>
-  </div>
-  <div class="show">
-    <div class="rv"><div class="browser"><b></b><img srcset="assets/img/celebrai-convite-640.webp 640w, assets/img/celebrai-convite-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/celebrai-convite-1600.webp" alt="Site Celebrai no computador" loading="lazy"></div><p class="tag">Computador</p></div>
-    <div class="rv" style="--d:.15s"><div class="phone"><div class="scroller"><img srcset="assets/img/celebrai-m1-640.webp 640w, assets/img/celebrai-m1-700.webp 700w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/celebrai-m1-700.webp" alt="Site Celebrai no celular" loading="lazy"><img srcset="assets/img/celebrai-m2-640.webp 640w, assets/img/celebrai-m2-700.webp 700w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/celebrai-m2-700.webp" alt="" loading="lazy"></div></div><p class="tag">Celular</p></div>
-    <div class="rv" style="--d:.3s"><div class="phone"><video data-auto muted loop playsinline preload="none" poster="assets/img/poster-solistas-540.webp" src="assets/video/solistas.mp4" aria-label="Vídeo dos solistas"></video></div><p class="tag">Vídeo dos solistas, 9:16</p></div>
-  </div>
-  <div class="mosaic"><img srcset="assets/img/celebrai-jornada-640.webp 640w, assets/img/celebrai-jornada-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="rv zoom" src="assets/img/celebrai-jornada-1600.webp" alt="Celebrai: a jornada em três atos" loading="lazy"><img srcset="assets/img/celebrai-elenco-640.webp 640w, assets/img/celebrai-elenco-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="rv zoom" style="--d:.12s" src="assets/img/celebrai-elenco-1600.webp" alt="Celebrai: elenco" loading="lazy"><img srcset="assets/img/celebrai-local-640.webp 640w, assets/img/celebrai-local-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="rv zoom" style="--d:.24s" src="assets/img/celebrai-local-1600.webp" alt="Celebrai: onde a eternidade começa" loading="lazy"></div>
-</div></section>
-
 <style>
 .rp{position:relative;height:280vh;--p:0;background:#07060a}
 .rp .st{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(20px,4vw,64px);padding:72px max(4vw,16px) 32px;isolation:isolate}
@@ -313,20 +218,6 @@ function loop(now){
 @media(max-width:860px){.rp .st{grid-template-columns:1fr;align-content:start;padding-top:64px;gap:10px}.rp h2{font-size:40px;margin-bottom:8px}.rp .t p{font-size:15px}.rp .cards{height:56svh}}
 @media (prefers-reduced-motion:reduce){.rp{height:auto}.rp .st{position:relative}}
 </style>
-<section class="rp" id="praise" data-rp><div class="st">
-  <div class="bgx" aria-hidden="true"></div>
-  <div class="big" aria-hidden="true">RENASCER PRAISE XXVI</div>
-  <div class="t">
-    <p class="lab rv">Capítulo 2 · Renascer Praise XXVI</p>
-    <h2 class="rv">Gravação Renascer Praise XXVI</h2>
-    <p class="rv" style="--d:.15s">Campanha de lançamento da nova gravação, assinada pela Louvor Nacional e Internacional. O anúncio “Vem aí”, com a Bispa Sônia no palco, abre a série. “Remember!” convoca o grande coral para reviver canções que atravessaram gerações. Tipografia dourada, luz de show e muito contraste.</p>
-  </div>
-  <div class="cards">
-    <figure class="c1"><img loading="lazy" decoding="async" srcset="assets/img/rp-vemai-640.webp 640w, assets/img/rp-vemai-900.webp 900w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/rp-vemai-900.webp" alt="Vem aí: Renascer Praise XXVI, com a Bispa Sônia"></figure>
-    <figure class="c2"><img loading="lazy" decoding="async" srcset="assets/img/rp-remember-640.webp 640w, assets/img/rp-remember-900.webp 900w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/rp-remember-900.webp" alt="Remember! Faça parte do grande coral"></figure>
-  </div>
-</div></section>
-
 <style>
 #identificar{--acc:var(--bl);height:320vh;background:#07090f}
 #identificar .stage{display:block;padding:0}
@@ -386,33 +277,10 @@ function loop(now){
 @media(max-width:820px){.reel{width:calc(70vw + var(--p,0)*30vw);height:calc(39.4vw + var(--p,0)*(100svh - 39.4vw))}}
 @media(max-width:820px) and (orientation:portrait){.reel{width:calc(70vw + var(--p,0)*(100svh - 70vw));height:calc(39.4vw + var(--p,0)*60.6vw);clip-path:none;transform:translate(-50%,calc(-50% + (1 - var(--p,0))*30svh)) perspective(1400px) rotateY(calc((1 - var(--p,0))*-38deg)) rotateZ(calc((1 - var(--p,0))*-14deg + var(--p,0)*90deg)) rotateX(calc((1 - var(--p,0))*12deg))}}
 </style>
-<section class="pin" id="identificar" data-scale>
-  <div class="stage">
-    <div class="st-t"><p class="lab">Capítulo 3 · Identificar</p><h2>SUMMIT<br>Conference 2027</h2></div>
-    <div class="reel">
-      <iframe id="sumFrame" data-src="summit/BB09-Motion.dc.html?v=3" title="Motion original da marca SUMMIT" scrolling="no" tabindex="-1"></iframe>
-      <div class="cap2"><span>SUMMIT Conference 2027 · motion da marca</span></div>
-    </div>
-  </div>
-</section>
-
 <style>
 #convocar{--acc:var(--or);height:900vh;background:radial-gradient(70% 60% at 75% 55%,#ec4d0124,transparent 70%),var(--bk)}
 #convocar .deck img{height:100%;width:auto;max-width:100%;object-fit:contain}
 </style>
-<section class="pin" id="convocar" data-pin="cards">
-  <div class="stage">
-    <div class="txt">
-      <p class="lab rv">Capítulo 4 · Convocar</p>
-      <h2 class="rv"><span class="mask"><span>Um post por voz,</span></span><span class="mask"><span style="--d:.1s">até o dia.</span></span></h2>
-      <p class="rv hide-m" style="--d:.2s">Worship Movement. Campanha do movimento de louvor Nacional e Internacional: cada preletor confirmado ganha seu post, a contagem aperta e a equipe chega credenciada.</p>
-      <div class="cap" id="capC" aria-live="polite"></div>
-      <div class="count" id="cntC"></div>
-    </div>
-    <div class="deck" id="deckC"></div>
-  </div>
-</section>
-
 <style>
 .samba{background:#f3ece0;color:#1b1b1b;--acc:var(--or);overflow:hidden}
 .samba .wrap{max-width:1320px;margin:0 auto;padding:clamp(56px,8vw,112px) max(4vw,16px)}
@@ -451,26 +319,6 @@ function loop(now){
 @media(max-width:820px){.samba .top2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.paper img{opacity:1}}
 </style>
-<section class="samba"><div class="wrap">
-  <div class="top2">
-    <div>
-      <p class="lab rv">Mesma lógica, outro ritmo</p>
-      <h2 class="rv"><span class="mask"><span>Samba da Paz</span></span></h2>
-      <p class="rv" style="--d:.15s">Papel claro, sol laranja e um pandeiro que nunca para. O logo tem ginga: a pomba voa, as nuvens passam, o pandeiro bate no tempo e a palavra dança.</p>
-    </div>
-    <div class="paper" id="paper" role="img" aria-label="Logo Samba da Paz animado: sábado 17 de outubro, 15h, Renascer Hall, Mooca SP">
-      <img loading="lazy" decoding="async" class="pz-bar" src="assets/img/sp-bar-45.webp" alt="" style="--l:4.95%;--t:32.88%;--w:2.34%">
-      <img loading="lazy" decoding="async" class="pz-dove" src="assets/img/sp-dove-160.webp" alt="" style="--l:35.16%;--t:7.49%;--w:8.33%">
-      <img loading="lazy" decoding="async" class="pz-date" src="assets/img/sp-date-215.webp" alt="" style="--l:44.53%;--t:5.86%;--w:11.2%">
-      <img loading="lazy" decoding="async" class="pz-clouds" src="assets/img/sp-clouds-243.webp" alt="" style="--l:56.35%;--t:7.94%;--w:12.66%">
-      <img loading="lazy" decoding="async" srcset="assets/img/sp-letters-640.webp 640w, assets/img/sp-letters-950.webp 950w" sizes="(max-width:820px) 100vw, 60vw" class="pz-letters" src="assets/img/sp-letters-950.webp" alt="" style="--l:25.26%;--t:39.06%;--w:49.48%">
-      <img loading="lazy" decoding="async" class="pz-pandeiro" src="assets/img/sp-pandeiro-355.webp" alt="" style="--l:40.62%;--t:29.3%;--w:18.49%">
-      <img loading="lazy" decoding="async" class="pz-louvor" src="assets/img/sp-louvor-244.webp" alt="" style="--l:43.65%;--t:89.06%;--w:12.71%">
-    </div>
-  </div>
-  <div class="srow" aria-label="Peças do Samba da Paz"><div class="strack"><img srcset="assets/img/sp-robynho-640.webp 640w, assets/img/sp-robynho-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:0" src="assets/img/sp-robynho-800.webp" alt="Samba da Paz: Robynho Perseverança" loading="lazy"><img srcset="assets/img/sp-arteiro-640.webp 640w, assets/img/sp-arteiro-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:1" src="assets/img/sp-arteiro-800.webp" alt="Samba da Paz: Maestro Arteiro" loading="lazy"><img srcset="assets/img/sp-luzap-640.webp 640w, assets/img/sp-luzap-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:2" src="assets/img/sp-luzap-800.webp" alt="Samba da Paz: Rodrigo Luzap" loading="lazy"><img srcset="assets/img/sp-salmos-640.webp 640w, assets/img/sp-salmos-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:3" src="assets/img/sp-salmos-800.webp" alt="Samba da Paz: Bateria Salmos 150" loading="lazy"><img srcset="assets/img/sp-hoje-640.webp 640w, assets/img/sp-hoje-700.webp 700w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:4" src="assets/img/sp-hoje-700.webp" alt="Samba da Paz: É hoje" loading="lazy"><img srcset="assets/img/sp-unidade-640.webp 640w, assets/img/sp-unidade-1100.webp 1100w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:5" src="assets/img/sp-unidade-1100.webp" alt="Samba da Paz: Grupo Unidade" loading="lazy"><img srcset="assets/img/sp-robynho-640.webp 640w, assets/img/sp-robynho-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:0" src="assets/img/sp-robynho-800.webp" alt="" aria-hidden="true" loading="lazy"><img srcset="assets/img/sp-arteiro-640.webp 640w, assets/img/sp-arteiro-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:1" src="assets/img/sp-arteiro-800.webp" alt="" aria-hidden="true" loading="lazy"><img srcset="assets/img/sp-luzap-640.webp 640w, assets/img/sp-luzap-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:2" src="assets/img/sp-luzap-800.webp" alt="" aria-hidden="true" loading="lazy"><img srcset="assets/img/sp-salmos-640.webp 640w, assets/img/sp-salmos-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:3" src="assets/img/sp-salmos-800.webp" alt="" aria-hidden="true" loading="lazy"><img srcset="assets/img/sp-hoje-640.webp 640w, assets/img/sp-hoje-700.webp 700w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:4" src="assets/img/sp-hoje-700.webp" alt="" aria-hidden="true" loading="lazy"><img srcset="assets/img/sp-unidade-640.webp 640w, assets/img/sp-unidade-1100.webp 1100w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:5" src="assets/img/sp-unidade-1100.webp" alt="" aria-hidden="true" loading="lazy"></div></div>
-</div></section>
-
 <style>
 .ravi{position:relative;overflow:hidden;background:linear-gradient(180deg,#7cc8ff 0%,#bfe6ff 55%,#fff7e0 100%);color:#17325c;font-family:Fredoka,"Schibsted Grotesk",sans-serif;--acc:#ff3b30}
 .ravi .wrap{position:relative;z-index:2;max-width:1320px;margin:0 auto;padding:clamp(72px,9vw,140px) max(4vw,16px)}
@@ -511,33 +359,6 @@ function loop(now){
 @media(max-width:820px){.tvs{grid-template-columns:1fr}.tv:nth-child(2){margin-top:0}.duo2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.rv-logo,.tv{transform:none;opacity:1}}
 </style>
-<section class="ravi" id="ravi">
-  <div class="cloud" style="--w:220px;top:12%;--t:38s;--dl:-6s"></div>
-  <div class="cloud" style="--w:150px;top:34%;--t:30s;--dl:-20s"></div>
-  <div class="cloud" style="--w:260px;top:62%;--t:46s;--dl:-30s"></div>
-  <svg class="rocket" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c10 8 14 20 12 34H20C18 24 22 12 32 4z" fill="#fff"/><path d="M32 4c5 4 8 9 10 15H22c2-6 5-11 10-15z" fill="#ff3b30"/><circle cx="32" cy="27" r="6" fill="#2f7bff" stroke="#fff" stroke-width="3"/><path d="M20 38l-8 10 10-2zM44 38l8 10-10-2z" fill="#ff3b30"/><path d="M26 40h12l-6 18z" fill="#ffb000"/></svg>
-  <svg class="fl" style="left:6%;top:18%;width:54px;--t:4s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#ffc400"/></svg>
-  <svg class="fl" style="right:7%;top:24%;width:44px;--t:5s;--dl:-1s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18a3 3 0 1 1-2-2.8V4l12-2v13a3 3 0 1 1-2-2.8V6.3L9 7.6z" fill="#2f7bff"/></svg>
-  <svg class="fl" style="left:10%;top:70%;width:40px;--t:4.5s;--dl:-2s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18a3 3 0 1 1-2-2.8V4l12-2v13a3 3 0 1 1-2-2.8V6.3L9 7.6z" fill="#22b14c"/></svg>
-  <svg class="fl" style="right:9%;top:76%;width:58px;--t:3.6s;--dl:-.5s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#ff8a00"/></svg>
-  <div class="dots" aria-hidden="true"><i style="--s:14px;--c:#ff3b30;--x:22%;--y:8%;--dl:-.2s"></i><i style="--s:10px;--c:#2f7bff;--x:78%;--y:12%;--dl:-.5s"></i><i style="--s:12px;--c:#22b14c;--x:88%;--y:50%;--dl:-.7s"></i><i style="--s:16px;--c:#ffc400;--x:4%;--y:46%;--dl:-.1s"></i><i style="--s:10px;--c:#ff3b30;--x:60%;--y:94%;--dl:-.4s"></i></div>
-  <div class="wrap">
-    <p class="lab">Capítulo 5 · Personagem</p>
-    <img loading="lazy" decoding="async" srcset="assets/img/ravi-logo-640.webp 640w, assets/img/ravi-logo-1200.webp 1200w" sizes="(max-width:820px) 100vw, 60vw" class="rv-logo" src="assets/img/ravi-logo-1200.webp" alt="O Mundo de Ravi">
-    <p class="intro">Um universo infantil com logo em 3D, personagem e pequenas animações para as redes. Cores primárias, formas fofas e muita alegria.</p>
-    <div class="tvs">
-      <figure class="tv" style="--c:#ff3b30;--d:#b8160d;--r:-3deg;--dl:.3s"><video data-auto muted loop playsinline preload="none" poster="assets/img/poster-ravi1-960.webp" src="assets/video/ravi1.mp4" aria-label="Animação: Ravi sorrindo com a chupeta"></video><figcaption>Bom dia, Ravi!</figcaption></figure>
-      <figure class="tv" style="--c:#2f7bff;--d:#1546b3;--r:2deg;--dl:.5s"><video data-auto muted loop playsinline preload="none" poster="assets/img/poster-ravi2-960.webp" src="assets/video/ravi2.mp4" aria-label="Animação: Ravi brincando no celular"></video><figcaption>Hora da brincadeira</figcaption></figure>
-      <figure class="tv" style="--c:#22b14c;--d:#127a30;--r:-2deg;--dl:.7s"><video data-auto muted loop playsinline preload="none" poster="assets/img/poster-ravi3-960.webp" src="assets/video/ravi3.mp4" aria-label="Animação: Ravi brincando com a mantinha"></video><figcaption>A mantinha favorita</figcaption></figure>
-    </div>
-    <div class="duo2">
-      <figure class="polaroid"><img srcset="assets/img/ravi-foto-640.webp 640w, assets/img/ravi-foto-900.webp 900w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/ravi-foto-900.webp" alt="Ravi abraçando a mantinha de ursinhos" loading="lazy"><figcaption>O personagem</figcaption></figure>
-      <div><h3>Do logo ao desenho animado</h3><p>O personagem nasce com cara de animação 3D: cachinhos, sorriso largo, a mantinha de ursinhos e o azul favorito. A partir dele vêm as cenas curtas, prontas para stories e reels.</p>
-        <div class="chips"><span style="--c:#ff3b30;--d:#b8160d">Logo 3D</span><span style="--c:#ffb000;--d:#b77c00">Personagem</span><span style="--c:#2f7bff;--d:#1546b3">Animações</span><span style="--c:#22b14c;--d:#127a30">Redes sociais</span></div></div>
-    </div>
-  </div>
-</section>
-
 <style>
 .kmu{--acc:#fff;--p:0;position:relative;height:260vh;background:#6c3ce0}
 .kmu .st{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,5vw,80px);padding:72px max(6vw,20px) 32px;isolation:isolate}
@@ -554,22 +375,6 @@ function loop(now){
 .kmu .phone video{width:100%;height:100%;object-fit:cover}
 @media(max-width:820px){.kmu{height:220vh}.kmu .st{grid-template-columns:1fr;align-content:start;justify-items:center;text-align:left;gap:20px;padding-top:76px}.kmu .t{justify-self:stretch}.kmu .t p{margin-top:10px;font-size:15px}.kmu .t .tg{display:none}.kmu .phone{height:min(58svh,560px);border-width:6px;border-radius:26px}}
 </style>
-<section class="kmu" id="kommu" data-kmu>
-  <div class="st">
-    <div class="pat" aria-hidden="true"><span>kommu kommu kommu kommu kommu</span><span>kommu kommu kommu kommu kommu</span><span>kommu kommu kommu kommu kommu</span><span>kommu kommu kommu kommu kommu</span><span>kommu kommu kommu kommu kommu</span></div>
-    <div class="glow" aria-hidden="true"></div>
-    <div class="t">
-      <p class="lab">Capítulo 6 · Agência</p>
-      <h2>KOMMU</h2>
-      <p>Motion da marca da KOMMU, agência. O símbolo surge, se repete até virar padrão e o padrão se fecha no nome.</p>
-      <div class="tg"><span>Motion de logo</span><span>Padrão da marca</span><span>9:16 para stories e reels</span></div>
-    </div>
-    <div class="phone"><video data-auto src="assets/video/kommu.mp4" poster="assets/img/poster-kommu-720.webp" muted loop playsinline preload="none" aria-label="Motion da marca KOMMU"></video></div>
-  </div>
-</section>
-<script>
-(()=>{const k=document.querySelector('[data-kmu]');if(!k)return;let t=0;const f=()=>{t=0;const r=k.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)*1.6));k.style.setProperty('--p',p.toFixed(3))};addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(f)},{passive:true});f()})();
-</script>
 <style>
 .tel{--acc:#f2c35b;position:relative}
 .tel{height:260vh;--p:0}
@@ -589,14 +394,6 @@ function loop(now){
 .tel .pair img{width:100%;border-radius:10px;cursor:zoom-in}
 @media(max-width:820px){.tel .pair{grid-template-columns:1fr}}
 </style>
-<section class="tel" id="telao" data-tel>
-  <div class="screen"><div class="vbox"><div class="vig" aria-hidden="true"></div><div class="grain" aria-hidden="true" style="opacity:.25"></div>
-    <video data-auto muted loop playsinline preload="none" poster="assets/img/poster-telao-1600.webp" src="assets/video/telao.mp4" aria-label="Abertura de telão da cantata Quando o Céu Tocou a Terra"></video>
-    </div>
-    <div class="ov"><div><p class="lab">Capítulo 7 · No telão</p><h2>A tela grande<br>abre a noite.</h2></div><p class="meta">Abertura animada da Cantata de Natal 2026 “Quando o Céu Tocou a Terra”, Renascer Jundiaí. Produzida em 4K para o telão.</p></div>
-  </div>
-</section>
-
 <style>
 .sites{--acc:var(--bl);background:#0d0f14}
 .sites{position:relative;height:560vh}
@@ -638,30 +435,6 @@ function loop(now){
 .shots.dual .p2{margin-top:12%;animation-delay:-2.5s}
 @media(max-width:860px){.site{grid-template-columns:1fr}.site:nth-of-type(even) .shots{order:0}}
 </style>
-<section class="sites" id="sites" data-h><div class="st"><div class="sdots" id="sdots" aria-hidden="true"></div><div class="strk" data-track>
-  <div class="sintro"><p class="lab">Capítulo 8 · Sites</p>
-  <h2 class="rv"><span class="mask"><span>Sites que vendem</span></span><span class="mask"><span style="--d:.1s">e agendam pelo WhatsApp.</span></span></h2><p style="color:#c9c9cc;margin-top:16px">Role para passar pelos sites →</p></div>
-<article class="site">
-    <div class="rv"><p class="k">Vitrine · Catálogo · Pedido pelo WhatsApp</p><h3>Sene Supply Co.</h3>
-      <p>Marca de camisetas feitas sob encomenda, com a cultura de moto, garagem e estrada. “Vista a sua próxima história.”</p>
-      <ul><li>Coleção com filtros: Moto Culture, Food &amp; Booze, Clássicas</li><li>Cada peça abre com tamanho (P ao XGG) e modelagem</li><li>Pedido direto no WhatsApp, com mensagem pronta: sem checkout, sem cadastro</li></ul></div>
-    <div class="shots rv" style="--d:.15s"><div class="bw"><div class="bar"><i></i><i></i><i></i><span>sene-supply-co / vitrine</span></div><div class="scr"><img srcset="assets/img/site-sene-1-640.webp 640w, assets/img/site-sene-1-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/site-sene-1-800.webp" alt="Site Sene Supply Co.: abertura" loading="lazy"><img srcset="assets/img/site-sene-2-640.webp 640w, assets/img/site-sene-2-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/site-sene-2-800.webp" alt="Site Sene Supply Co.: coleção de camisetas" loading="lazy"></div></div><div class="ph"><img srcset="assets/img/site-sene-m-640.webp 640w, assets/img/site-sene-m-750.webp 750w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/site-sene-m-750.webp" alt="Site Sene Supply Co. no celular" loading="lazy"></div></div>
-  </article>
-<article class="site ysh"><div><p class="k">Configurador de camisetas</p><h3>Yeshuah Estamparia</h3></div><div class="shots"><div class="bw"><div class="bar"><i></i><i></i><i></i><span>yeshuah · coleção</span></div><div class="scr"><video style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" data-auto muted loop playsinline preload="none" poster="assets/img/poster-yeshuah-1000.webp" src="assets/video/yeshuah.mp4" aria-label="Catálogo Yeshuah em uso" style="width:100%"></video></div></div></div></article>
-<article class="site">
-    <div class="rv"><p class="k">Site pessoal · Aulas · Produto digital</p><h3>Matheus WKey</h3>
-      <p>Professor de teclado e músico de palco. “Seu próximo nível começa aqui.”</p>
-      <ul><li>Aulas presenciais e online, com o método em 6 frentes</li><li>Vídeos de performance e experiência em bandas e igrejas</li><li>Venda da apostila Teclado Simples e contato pelo WhatsApp</li></ul></div>
-    <div class="shots rv" style="--d:.15s"><div class="bw"><div class="bar"><i></i><i></i><i></i><span>matheuswkey.com.br</span></div><div class="scr"><img srcset="assets/img/site-wkey-1-640.webp 640w, assets/img/site-wkey-1-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/site-wkey-1-800.webp" alt="Site Matheus WKey: abertura" loading="lazy"><img srcset="assets/img/site-wkey-2-640.webp 640w, assets/img/site-wkey-2-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/site-wkey-2-800.webp" alt="Site Matheus WKey: apostila Teclado Simples" loading="lazy"></div></div><div class="ph"><img srcset="assets/img/site-wkey-m-640.webp 640w, assets/img/site-wkey-m-750.webp 750w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/site-wkey-m-750.webp" alt="Site Matheus WKey no celular" loading="lazy"></div></div>
-  </article>
-<article class="site">
-    <div class="rv"><p class="k">Site mobile · Agendamento · WhatsApp</p><h3>Luccas Barbeiro</h3>
-      <p>Barbeiro que atende em casa, em Jundiaí e região. “Corte e barba no conforto da sua casa.”</p>
-      <ul><li>Agendamento em uma tela: nome, serviço, data, horário e endereço</li><li>Seis serviços para escolher, do corte masculino ao corte + barba</li><li>O pedido vira uma mensagem pronta no WhatsApp, sem guardar dados no site</li></ul></div>
-    <div class="shots dual rv" style="--d:.15s"><div class="ph p1"><img srcset="assets/img/site-luccas-1-640.webp 640w, assets/img/site-luccas-1-750.webp 750w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/site-luccas-1-750.webp" alt="Site Luccas Barbeiro: abertura" loading="lazy"></div><div class="ph p2"><img src="assets/img/site-luccas-2-469.webp" alt="Site Luccas Barbeiro: formulário de agendamento" loading="lazy"></div></div>
-  </article>
-</div></div></section>
-
 <style>
 .brands{--acc:var(--li);background:var(--g1)}
 .brands .wrap{max-width:1320px;margin:0 auto;padding:clamp(64px,9vw,140px) max(4vw,16px)}
@@ -693,15 +466,6 @@ function loop(now){
 .chz>img{box-shadow:0 20px 40px -20px #000}
 @media(max-width:820px){.br{grid-template-columns:1fr}.chz .wide{grid-column:span 3}}
 </style>
-<section class="brands" id="marcas"><div class="wrap">
-  <p class="lab rv">Capítulo 9 · Outras marcas</p>
-  <h2 class="rv"><span class="mask"><span>Fora do palco,</span></span><span class="mask"><span style="--d:.1s">o mesmo cuidado.</span></span></h2>
-  <article class="br">
-    <div class="rv"><p class="k">Identidade · Manual de 28 páginas</p><h3>Chazak</h3><p>Limpeza pós-obra em Jundiaí. “Força para o trabalho pesado. Cuidado no detalhe.” Preto e verde-limão, do uniforme ao carro.</p></div>
-    <div class="chz" data-on><span class="lime" aria-hidden="true"></span><span class="tape" aria-hidden="true"></span><div class="wide shn"><img srcset="assets/img/chazak-capa-640.webp 640w, assets/img/chazak-capa-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/chazak-capa-1287.webp" alt="Chazak: capa do manual" loading="lazy"></div><img srcset="assets/img/chazak-p03-640.webp 640w, assets/img/chazak-p03-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--d:0.1s" src="assets/img/chazak-p03-1287.webp" alt="Chazak: a marca: força e cuidado" loading="lazy"><img srcset="assets/img/chazak-p05-640.webp 640w, assets/img/chazak-p05-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--d:0.2s" src="assets/img/chazak-p05-1287.webp" alt="Chazak: anatomia do logo" loading="lazy"><img srcset="assets/img/chazak-paleta-640.webp 640w, assets/img/chazak-paleta-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--d:0.0s" src="assets/img/chazak-paleta-1287.webp" alt="Chazak: paleta" loading="lazy"><img srcset="assets/img/chazak-cracha-640.webp 640w, assets/img/chazak-cracha-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--d:0.1s" src="assets/img/chazak-cracha-1287.webp" alt="Chazak: cartão de visita" loading="lazy"><img srcset="assets/img/chazak-p21-640.webp 640w, assets/img/chazak-p21-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--d:0.2s" src="assets/img/chazak-p21-1287.webp" alt="Chazak: brindes" loading="lazy"><img srcset="assets/img/chazak-veiculo-640.webp 640w, assets/img/chazak-veiculo-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--d:0.0s" src="assets/img/chazak-veiculo-1287.webp" alt="Chazak: veículo" loading="lazy"><img srcset="assets/img/chazak-p28-640.webp 640w, assets/img/chazak-p28-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="wide rv zoom" style="--d:0.1s" src="assets/img/chazak-p28-1287.webp" alt="Chazak: encerramento" loading="lazy"></div>
-  </article>
-</div></section>
-
 <style>
 .arts{--acc:#ff8a00;position:relative;height:420vh;background:radial-gradient(70% 60% at 50% 55%,#ff8a0018,transparent 70%),#121214}
 .arts .st{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr;padding:70px max(4vw,16px) 12px;touch-action:pan-y;cursor:grab}
@@ -716,11 +480,6 @@ function loop(now){
 .rc figcaption{font-size:14px;color:color-mix(in srgb,var(--ink) calc(var(--f,0)*100%),var(--g3));font-weight:calc(400 + var(--f,0)*300);padding-top:10px;text-align:center}
 @media (prefers-reduced-motion:reduce){.arts{height:auto}.arts .st{position:relative}}
 </style>
-<section class="arts" id="artes" data-ring><div class="st" id="ringst">
-  <div class="hd"><div><p class="lab">Capítulo 10 · Artes diversas</p><h2>Cada história ganha sua arte.</h2></div><p class="hint3">Arraste ou toque nas setas</p></div>
-  <div class="scene"><div class="ring" id="ring"><figure class="rc" style="--i:0"><img loading="lazy" decoding="async" srcset="assets/img/ad-levi-640.webp 640w, assets/img/ad-levi-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/ad-levi-800.webp" alt="Batismo · Levi Lucca"><figcaption>Batismo · Levi Lucca</figcaption></figure><figure class="rc" style="--i:1"><img loading="lazy" decoding="async" srcset="assets/img/ad-jiu-640.webp 640w, assets/img/ad-jiu-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/ad-jiu-800.webp" alt="Esporte · Campeão Brasileiro de Jiu-Jitsu"><figcaption>Esporte · Campeão Brasileiro de Jiu-Jitsu</figcaption></figure><figure class="rc" style="--i:2"><img loading="lazy" decoding="async" srcset="assets/img/ad-overflow-640.webp 640w, assets/img/ad-overflow-1400.webp 1400w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/ad-overflow-1400.webp" alt="Telão · Overflow Teen, Estadual Jundiaí"><figcaption>Telão · Overflow Teen, Estadual Jundiaí</figcaption></figure><figure class="rc" style="--i:3"><img loading="lazy" decoding="async" srcset="assets/img/ad-madenew-640.webp 640w, assets/img/ad-madenew-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/ad-madenew-800.webp" alt="Batismo · Made New, pai e filho"><figcaption>Batismo · Made New, pai e filho</figcaption></figure><figure class="rc" style="--i:4"><img loading="lazy" decoding="async" srcset="assets/img/ad-maes-640.webp 640w, assets/img/ad-maes-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/ad-maes-800.webp" alt="Datas especiais · Dia das Mães"><figcaption>Datas especiais · Dia das Mães</figcaption></figure><figure class="rc" style="--i:5"><img loading="lazy" decoding="async" srcset="assets/img/ad-ford-640.webp 640w, assets/img/ad-ford-900.webp 900w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/ad-ford-900.webp" alt="Evento · Ford Experience em Cerquilho"><figcaption>Evento · Ford Experience em Cerquilho</figcaption></figure><figure class="rc" style="--i:6"><img loading="lazy" decoding="async" srcset="assets/img/ad-giulia-640.webp 640w, assets/img/ad-giulia-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/ad-giulia-800.webp" alt="Aniversário · Giulia #FAZ19"><figcaption>Aniversário · Giulia #FAZ19</figcaption></figure></div></div>
-</div></section>
-
 <style>
 .pin{position:relative}
 .stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,64px);align-items:center;padding:72px max(4vw,16px) 32px;overflow:hidden}
@@ -736,7 +495,6 @@ function loop(now){
 .deck img{border-radius:10px;box-shadow:0 40px 80px -30px #000}
 @media(max-width:820px){.stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding-top:64px;gap:12px}.txt h2{font-size:38px;margin-bottom:8px}.txt p{font-size:15px;margin-bottom:6px}.txt .hide-m{display:none}.deck{height:58svh}.cap{min-height:0;font-size:17px}}
 </style>
-
 <style>
 .end{background:var(--g2);--acc:var(--li)}
 .end .wrap{max-width:1320px;margin:0 auto;padding:clamp(64px,9vw,140px) max(4vw,16px)}
@@ -765,6 +523,195 @@ function loop(now){
 footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(--g2)}
 @media(max-width:900px){.svc{grid-template-columns:1fr 1fr}}@media(max-width:560px){.svc,.ways{grid-template-columns:1fr}}
 </style>
+<style>
+/* Telão: texto ao lado do vídeo, some antes dele crescer */
+.tel .screen .ov{--in:clamp(0,calc(var(--p)*8),1);--out:clamp(0,calc((.36 - var(--p))*8),1)}
+@media(min-width:821px){
+.tel .vbox{left:calc(50% + (1 - var(--q))*15vw);width:calc(44vw + var(--q)*56vw);height:calc(24.75vw + var(--q)*(100svh - 24.75vw))}
+.tel .screen .ov{left:max(4vw,16px);right:auto;top:50%;bottom:auto;width:min(30vw,520px);flex-direction:column;align-items:flex-start;flex-wrap:nowrap;transform:translateY(calc(-50% + (1 - var(--in))*40px))}
+.tel .screen .ov h2{font-size:clamp(36px,4.4vw,76px)}
+}
+@media(max-width:820px){.tel .vbox{top:36%}}
+/* Renascer Praise abre o site: arte nítida já na primeira tela */
+.rp .c1{filter:none!important}
+/* Palavra verde do contato: sem cortar descendentes (g) */
+.end .rot{height:1.42em;margin-bottom:-.32em}.end .rot span{height:1.42em;line-height:1.2;padding-top:.02em;box-sizing:border-box}.end h2 .mask:last-child{padding-bottom:.34em;margin-bottom:-.24em}
+@media(min-width:821px){.ring-nav{position:absolute!important;left:0;right:0;top:56%;justify-content:space-between!important;padding:0 max(6vw,24px)!important;pointer-events:none}.ring-nav button{pointer-events:auto;width:60px!important;height:60px!important;border-radius:30px!important}}
+</style>
+<span id="inicio" aria-hidden="true"></span>
+<span id="projetos" aria-hidden="true"></span>
+<section class="rp" id="praise" data-rp><div class="st">
+  <div class="bgx" aria-hidden="true"></div>
+  <div class="big" aria-hidden="true">RENASCER PRAISE XXVI</div>
+  <div class="t">
+    <p class="lab rv">Capítulo 1 · Renascer Praise XXVI</p>
+    <h2 class="rv">Gravação Renascer Praise XXVI</h2>
+    <p class="rv" style="--d:.15s">Campanha de lançamento da nova gravação, assinada pela Louvor Nacional e Internacional. O anúncio “Vem aí”, com a Bispa Sônia no palco, abre a série. “Remember!” convoca o grande coral para reviver canções que atravessaram gerações. Tipografia dourada, luz de show e muito contraste.</p>
+  </div>
+  <div class="cards">
+    <figure class="c1"><img loading="lazy" decoding="async" srcset="assets/img/rp-vemai-640.webp 640w, assets/img/rp-vemai-900.webp 900w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/rp-vemai-900.webp" alt="Vem aí: Renascer Praise XXVI, com a Bispa Sônia"></figure>
+    <figure class="c2"><img loading="lazy" decoding="async" srcset="assets/img/rp-remember-640.webp 640w, assets/img/rp-remember-900.webp 900w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/rp-remember-900.webp" alt="Remember! Faça parte do grande coral"></figure>
+  </div>
+</div></section>
+
+<section class="cvi" id="convidar" data-prog><div class="st">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="rays" aria-hidden="true"></div>
+  <div class="parts" id="parts" aria-hidden="true"></div>
+  <img loading="lazy" decoding="async" srcset="assets/img/cv-nuvem1-640.webp 640w, assets/img/cv-nuvem1-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="cl cl1" src="assets/img/cv-nuvem1-1600.webp" alt="" aria-hidden="true">
+  <img loading="lazy" decoding="async" srcset="assets/img/cv-nuvem2-640.webp 640w, assets/img/cv-nuvem2-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="cl cl2" src="assets/img/cv-nuvem2-1600.webp" alt="" aria-hidden="true">
+  <img loading="lazy" decoding="async" srcset="assets/img/cv-nuvem1-640.webp 640w, assets/img/cv-nuvem1-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="cl cl3" src="assets/img/cv-nuvem1-1600.webp" alt="" aria-hidden="true">
+  <div class="shade" aria-hidden="true"></div>
+  
+  <p class="hint2" aria-hidden="true">ROLE PARA ABRIR O CÉU ↓</p>
+</div></section>
+
+<section class="conv"><div class="wrap">
+  <div class="head">
+    <div><p class="lab rv">Capítulo 2 · Convidar</p><h2 class="rv"><span class="mask"><span>Um site que</span></span><span class="mask"><span style="--d:.1s">vira convite.</span></span></h2></div>
+    <ul class="rv" style="--d:.2s"><li>Cantata Celebrai, “Uma eternidade feliz”, Renascer Hall</li><li>Convite com o nome do convidado, pronto para o WhatsApp</li><li>Elenco, vídeo dos solistas, agenda e mapa</li><li>Arte própria para computador e para celular</li></ul>
+  </div>
+  <div class="show">
+    <div class="rv"><div class="browser"><b></b><img srcset="assets/img/celebrai-convite-640.webp 640w, assets/img/celebrai-convite-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/celebrai-convite-1600.webp" alt="Site Celebrai no computador" loading="lazy"></div><p class="tag">Computador</p></div>
+    <div class="rv" style="--d:.15s"><div class="phone"><div class="scroller"><img srcset="assets/img/celebrai-m1-640.webp 640w, assets/img/celebrai-m1-700.webp 700w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/celebrai-m1-700.webp" alt="Site Celebrai no celular" loading="lazy"><img srcset="assets/img/celebrai-m2-640.webp 640w, assets/img/celebrai-m2-700.webp 700w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/celebrai-m2-700.webp" alt="" loading="lazy"></div></div><p class="tag">Celular</p></div>
+    <div class="rv" style="--d:.3s"><div class="phone"><video data-auto muted loop playsinline preload="none" poster="assets/img/poster-solistas-540.webp" src="assets/video/solistas.mp4" aria-label="Vídeo dos solistas"></video></div><p class="tag">Vídeo dos solistas, 9:16</p></div>
+  </div>
+  <div class="mosaic"><img srcset="assets/img/celebrai-jornada-640.webp 640w, assets/img/celebrai-jornada-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="rv zoom" src="assets/img/celebrai-jornada-1600.webp" alt="Celebrai: a jornada em três atos" loading="lazy"><img srcset="assets/img/celebrai-elenco-640.webp 640w, assets/img/celebrai-elenco-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="rv zoom" style="--d:.12s" src="assets/img/celebrai-elenco-1600.webp" alt="Celebrai: elenco" loading="lazy"><img srcset="assets/img/celebrai-local-640.webp 640w, assets/img/celebrai-local-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="rv zoom" style="--d:.24s" src="assets/img/celebrai-local-1600.webp" alt="Celebrai: onde a eternidade começa" loading="lazy"></div>
+</div></section>
+
+<section class="pin" id="identificar" data-scale>
+  <div class="stage">
+    <div class="st-t"><p class="lab">Capítulo 3 · Identificar</p><h2>SUMMIT<br>Conference 2027</h2></div>
+    <div class="reel">
+      <iframe id="sumFrame" data-src="summit/BB09-Motion.dc.html?v=3" title="Motion original da marca SUMMIT" scrolling="no" tabindex="-1"></iframe>
+      <div class="cap2"><span>SUMMIT Conference 2027 · motion da marca</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="ravi" id="ravi">
+  <div class="cloud" style="--w:220px;top:12%;--t:38s;--dl:-6s"></div>
+  <div class="cloud" style="--w:150px;top:34%;--t:30s;--dl:-20s"></div>
+  <div class="cloud" style="--w:260px;top:62%;--t:46s;--dl:-30s"></div>
+  <svg class="rocket" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c10 8 14 20 12 34H20C18 24 22 12 32 4z" fill="#fff"/><path d="M32 4c5 4 8 9 10 15H22c2-6 5-11 10-15z" fill="#ff3b30"/><circle cx="32" cy="27" r="6" fill="#2f7bff" stroke="#fff" stroke-width="3"/><path d="M20 38l-8 10 10-2zM44 38l8 10-10-2z" fill="#ff3b30"/><path d="M26 40h12l-6 18z" fill="#ffb000"/></svg>
+  <svg class="fl" style="left:6%;top:18%;width:54px;--t:4s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#ffc400"/></svg>
+  <svg class="fl" style="right:7%;top:24%;width:44px;--t:5s;--dl:-1s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18a3 3 0 1 1-2-2.8V4l12-2v13a3 3 0 1 1-2-2.8V6.3L9 7.6z" fill="#2f7bff"/></svg>
+  <svg class="fl" style="left:10%;top:70%;width:40px;--t:4.5s;--dl:-2s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18a3 3 0 1 1-2-2.8V4l12-2v13a3 3 0 1 1-2-2.8V6.3L9 7.6z" fill="#22b14c"/></svg>
+  <svg class="fl" style="right:9%;top:76%;width:58px;--t:3.6s;--dl:-.5s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#ff8a00"/></svg>
+  <div class="dots" aria-hidden="true"><i style="--s:14px;--c:#ff3b30;--x:22%;--y:8%;--dl:-.2s"></i><i style="--s:10px;--c:#2f7bff;--x:78%;--y:12%;--dl:-.5s"></i><i style="--s:12px;--c:#22b14c;--x:88%;--y:50%;--dl:-.7s"></i><i style="--s:16px;--c:#ffc400;--x:4%;--y:46%;--dl:-.1s"></i><i style="--s:10px;--c:#ff3b30;--x:60%;--y:94%;--dl:-.4s"></i></div>
+  <div class="wrap">
+    <p class="lab">Capítulo 4 · Personagem</p>
+    <img loading="lazy" decoding="async" srcset="assets/img/ravi-logo-640.webp 640w, assets/img/ravi-logo-1200.webp 1200w" sizes="(max-width:820px) 100vw, 60vw" class="rv-logo" src="assets/img/ravi-logo-1200.webp" alt="O Mundo de Ravi">
+    <p class="intro">Um universo infantil com logo em 3D, personagem e pequenas animações para as redes. Cores primárias, formas fofas e muita alegria.</p>
+    <div class="tvs">
+      <figure class="tv" style="--c:#ff3b30;--d:#b8160d;--r:-3deg;--dl:.3s"><video data-auto muted loop playsinline preload="none" poster="assets/img/poster-ravi1-960.webp" src="assets/video/ravi1.mp4" aria-label="Animação: Ravi sorrindo com a chupeta"></video><figcaption>Bom dia, Ravi!</figcaption></figure>
+      <figure class="tv" style="--c:#2f7bff;--d:#1546b3;--r:2deg;--dl:.5s"><video data-auto muted loop playsinline preload="none" poster="assets/img/poster-ravi2-960.webp" src="assets/video/ravi2.mp4" aria-label="Animação: Ravi brincando no celular"></video><figcaption>Hora da brincadeira</figcaption></figure>
+      <figure class="tv" style="--c:#22b14c;--d:#127a30;--r:-2deg;--dl:.7s"><video data-auto muted loop playsinline preload="none" poster="assets/img/poster-ravi3-960.webp" src="assets/video/ravi3.mp4" aria-label="Animação: Ravi brincando com a mantinha"></video><figcaption>A mantinha favorita</figcaption></figure>
+    </div>
+    <div class="duo2">
+      <figure class="polaroid"><img srcset="assets/img/ravi-foto-640.webp 640w, assets/img/ravi-foto-900.webp 900w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/ravi-foto-900.webp" alt="Ravi abraçando a mantinha de ursinhos" loading="lazy"><figcaption>O personagem</figcaption></figure>
+      <div><h3>Do logo ao desenho animado</h3><p>O personagem nasce com cara de animação 3D: cachinhos, sorriso largo, a mantinha de ursinhos e o azul favorito. A partir dele vêm as cenas curtas, prontas para stories e reels.</p>
+        <div class="chips"><span style="--c:#ff3b30;--d:#b8160d">Logo 3D</span><span style="--c:#ffb000;--d:#b77c00">Personagem</span><span style="--c:#2f7bff;--d:#1546b3">Animações</span><span style="--c:#22b14c;--d:#127a30">Redes sociais</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="kmu" id="kommu" data-kmu>
+  <div class="st">
+    <div class="pat" aria-hidden="true"><span>kommu kommu kommu kommu kommu</span><span>kommu kommu kommu kommu kommu</span><span>kommu kommu kommu kommu kommu</span><span>kommu kommu kommu kommu kommu</span><span>kommu kommu kommu kommu kommu</span></div>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="t">
+      <p class="lab">Capítulo 5 · Agência</p>
+      <h2>KOMMU</h2>
+      <p>Motion da marca da KOMMU, agência. O símbolo surge, se repete até virar padrão e o padrão se fecha no nome.</p>
+      <div class="tg"><span>Motion de logo</span><span>Padrão da marca</span><span>9:16 para stories e reels</span></div>
+    </div>
+    <div class="phone"><video data-auto src="assets/video/kommu.mp4" poster="assets/img/poster-kommu-720.webp" muted loop playsinline preload="none" aria-label="Motion da marca KOMMU"></video></div>
+  </div>
+</section>
+<script>
+(()=>{const k=document.querySelector('[data-kmu]');if(!k)return;let t=0;const f=()=>{t=0;const r=k.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)*1.6));k.style.setProperty('--p',p.toFixed(3))};addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(f)},{passive:true});f()})();
+</script>
+
+<section class="samba"><div class="wrap">
+  <div class="top2">
+    <div>
+      <p class="lab rv">Mesma lógica, outro ritmo</p>
+      <h2 class="rv"><span class="mask"><span>Samba da Paz</span></span></h2>
+      <p class="rv" style="--d:.15s">Papel claro, sol laranja e um pandeiro que nunca para. O logo tem ginga: a pomba voa, as nuvens passam, o pandeiro bate no tempo e a palavra dança.</p>
+    </div>
+    <div class="paper" id="paper" role="img" aria-label="Logo Samba da Paz animado: sábado 17 de outubro, 15h, Renascer Hall, Mooca SP">
+      <img loading="lazy" decoding="async" class="pz-bar" src="assets/img/sp-bar-45.webp" alt="" style="--l:4.95%;--t:32.88%;--w:2.34%">
+      <img loading="lazy" decoding="async" class="pz-dove" src="assets/img/sp-dove-160.webp" alt="" style="--l:35.16%;--t:7.49%;--w:8.33%">
+      <img loading="lazy" decoding="async" class="pz-date" src="assets/img/sp-date-215.webp" alt="" style="--l:44.53%;--t:5.86%;--w:11.2%">
+      <img loading="lazy" decoding="async" class="pz-clouds" src="assets/img/sp-clouds-243.webp" alt="" style="--l:56.35%;--t:7.94%;--w:12.66%">
+      <img loading="lazy" decoding="async" srcset="assets/img/sp-letters-640.webp 640w, assets/img/sp-letters-950.webp 950w" sizes="(max-width:820px) 100vw, 60vw" class="pz-letters" src="assets/img/sp-letters-950.webp" alt="" style="--l:25.26%;--t:39.06%;--w:49.48%">
+      <img loading="lazy" decoding="async" class="pz-pandeiro" src="assets/img/sp-pandeiro-355.webp" alt="" style="--l:40.62%;--t:29.3%;--w:18.49%">
+      <img loading="lazy" decoding="async" class="pz-louvor" src="assets/img/sp-louvor-244.webp" alt="" style="--l:43.65%;--t:89.06%;--w:12.71%">
+    </div>
+  </div>
+  <div class="srow" aria-label="Peças do Samba da Paz"><div class="strack"><img srcset="assets/img/sp-robynho-640.webp 640w, assets/img/sp-robynho-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:0" src="assets/img/sp-robynho-800.webp" alt="Samba da Paz: Robynho Perseverança" loading="lazy"><img srcset="assets/img/sp-arteiro-640.webp 640w, assets/img/sp-arteiro-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:1" src="assets/img/sp-arteiro-800.webp" alt="Samba da Paz: Maestro Arteiro" loading="lazy"><img srcset="assets/img/sp-luzap-640.webp 640w, assets/img/sp-luzap-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:2" src="assets/img/sp-luzap-800.webp" alt="Samba da Paz: Rodrigo Luzap" loading="lazy"><img srcset="assets/img/sp-salmos-640.webp 640w, assets/img/sp-salmos-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:3" src="assets/img/sp-salmos-800.webp" alt="Samba da Paz: Bateria Salmos 150" loading="lazy"><img srcset="assets/img/sp-hoje-640.webp 640w, assets/img/sp-hoje-700.webp 700w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:4" src="assets/img/sp-hoje-700.webp" alt="Samba da Paz: É hoje" loading="lazy"><img srcset="assets/img/sp-unidade-640.webp 640w, assets/img/sp-unidade-1100.webp 1100w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:5" src="assets/img/sp-unidade-1100.webp" alt="Samba da Paz: Grupo Unidade" loading="lazy"><img srcset="assets/img/sp-robynho-640.webp 640w, assets/img/sp-robynho-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:0" src="assets/img/sp-robynho-800.webp" alt="" aria-hidden="true" loading="lazy"><img srcset="assets/img/sp-arteiro-640.webp 640w, assets/img/sp-arteiro-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:1" src="assets/img/sp-arteiro-800.webp" alt="" aria-hidden="true" loading="lazy"><img srcset="assets/img/sp-luzap-640.webp 640w, assets/img/sp-luzap-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:2" src="assets/img/sp-luzap-800.webp" alt="" aria-hidden="true" loading="lazy"><img srcset="assets/img/sp-salmos-640.webp 640w, assets/img/sp-salmos-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:3" src="assets/img/sp-salmos-800.webp" alt="" aria-hidden="true" loading="lazy"><img srcset="assets/img/sp-hoje-640.webp 640w, assets/img/sp-hoje-700.webp 700w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:4" src="assets/img/sp-hoje-700.webp" alt="" aria-hidden="true" loading="lazy"><img srcset="assets/img/sp-unidade-640.webp 640w, assets/img/sp-unidade-1100.webp 1100w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:5" src="assets/img/sp-unidade-1100.webp" alt="" aria-hidden="true" loading="lazy"></div></div>
+</div></section>
+
+<section class="pin" id="convocar" data-pin="cards">
+  <div class="stage">
+    <div class="txt">
+      <p class="lab rv">Capítulo 6 · Convocar</p>
+      <h2 class="rv"><span class="mask"><span>Um post por voz,</span></span><span class="mask"><span style="--d:.1s">até o dia.</span></span></h2>
+      <p class="rv hide-m" style="--d:.2s">Worship Movement. Campanha do movimento de louvor Nacional e Internacional: cada preletor confirmado ganha seu post, a contagem aperta e a equipe chega credenciada.</p>
+      <div class="cap" id="capC" aria-live="polite"></div>
+      <div class="count" id="cntC"></div>
+    </div>
+    <div class="deck" id="deckC"></div>
+  </div>
+</section>
+
+<section class="arts" id="artes" data-ring><div class="st" id="ringst">
+  <div class="hd"><div><p class="lab">Capítulo 7 · Artes diversas</p><h2>Cada história ganha sua arte.</h2></div><p class="hint3">Arraste ou toque nas setas</p></div>
+  <div class="scene"><div class="ring" id="ring"><figure class="rc" style="--i:0"><img loading="lazy" decoding="async" srcset="assets/img/ad-levi-640.webp 640w, assets/img/ad-levi-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/ad-levi-800.webp" alt="Batismo · Levi Lucca"><figcaption>Batismo · Levi Lucca</figcaption></figure><figure class="rc" style="--i:1"><img loading="lazy" decoding="async" srcset="assets/img/ad-jiu-640.webp 640w, assets/img/ad-jiu-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/ad-jiu-800.webp" alt="Esporte · Campeão Brasileiro de Jiu-Jitsu"><figcaption>Esporte · Campeão Brasileiro de Jiu-Jitsu</figcaption></figure><figure class="rc" style="--i:2"><img loading="lazy" decoding="async" srcset="assets/img/ad-overflow-640.webp 640w, assets/img/ad-overflow-1400.webp 1400w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/ad-overflow-1400.webp" alt="Telão · Overflow Teen, Estadual Jundiaí"><figcaption>Telão · Overflow Teen, Estadual Jundiaí</figcaption></figure><figure class="rc" style="--i:3"><img loading="lazy" decoding="async" srcset="assets/img/ad-madenew-640.webp 640w, assets/img/ad-madenew-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/ad-madenew-800.webp" alt="Batismo · Made New, pai e filho"><figcaption>Batismo · Made New, pai e filho</figcaption></figure><figure class="rc" style="--i:4"><img loading="lazy" decoding="async" srcset="assets/img/ad-maes-640.webp 640w, assets/img/ad-maes-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/ad-maes-800.webp" alt="Datas especiais · Dia das Mães"><figcaption>Datas especiais · Dia das Mães</figcaption></figure><figure class="rc" style="--i:5"><img loading="lazy" decoding="async" srcset="assets/img/ad-ford-640.webp 640w, assets/img/ad-ford-900.webp 900w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/ad-ford-900.webp" alt="Evento · Ford Experience em Cerquilho"><figcaption>Evento · Ford Experience em Cerquilho</figcaption></figure><figure class="rc" style="--i:6"><img loading="lazy" decoding="async" srcset="assets/img/ad-giulia-640.webp 640w, assets/img/ad-giulia-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/ad-giulia-800.webp" alt="Aniversário · Giulia #FAZ19"><figcaption>Aniversário · Giulia #FAZ19</figcaption></figure></div></div>
+</div></section>
+
+<section class="tel" id="telao" data-tel>
+  <div class="screen"><div class="vbox"><div class="vig" aria-hidden="true"></div><div class="grain" aria-hidden="true" style="opacity:.25"></div>
+    <video data-auto muted loop playsinline preload="none" poster="assets/img/poster-telao-1600.webp" src="assets/video/telao.mp4" aria-label="Abertura de telão da cantata Quando o Céu Tocou a Terra"></video>
+    </div>
+    <div class="ov"><div><p class="lab">Capítulo 8 · No telão</p><h2>A tela grande<br>abre a noite.</h2></div><p class="meta">Abertura animada da Cantata de Natal 2026 “Quando o Céu Tocou a Terra”, Renascer Jundiaí. Produzida em 4K para o telão.</p></div>
+  </div>
+</section>
+
+<section class="brands" id="marcas"><div class="wrap">
+  <p class="lab rv">Capítulo 9 · Outras marcas</p>
+  <h2 class="rv"><span class="mask"><span>Fora do palco,</span></span><span class="mask"><span style="--d:.1s">o mesmo cuidado.</span></span></h2>
+  <article class="br">
+    <div class="rv"><p class="k">Identidade · Manual de 28 páginas</p><h3>Chazak</h3><p>Limpeza pós-obra em Jundiaí. “Força para o trabalho pesado. Cuidado no detalhe.” Preto e verde-limão, do uniforme ao carro.</p></div>
+    <div class="chz" data-on><span class="lime" aria-hidden="true"></span><span class="tape" aria-hidden="true"></span><div class="wide shn"><img srcset="assets/img/chazak-capa-640.webp 640w, assets/img/chazak-capa-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/chazak-capa-1287.webp" alt="Chazak: capa do manual" loading="lazy"></div><img srcset="assets/img/chazak-p03-640.webp 640w, assets/img/chazak-p03-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--d:0.1s" src="assets/img/chazak-p03-1287.webp" alt="Chazak: a marca: força e cuidado" loading="lazy"><img srcset="assets/img/chazak-p05-640.webp 640w, assets/img/chazak-p05-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--d:0.2s" src="assets/img/chazak-p05-1287.webp" alt="Chazak: anatomia do logo" loading="lazy"><img srcset="assets/img/chazak-paleta-640.webp 640w, assets/img/chazak-paleta-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--d:0.0s" src="assets/img/chazak-paleta-1287.webp" alt="Chazak: paleta" loading="lazy"><img srcset="assets/img/chazak-cracha-640.webp 640w, assets/img/chazak-cracha-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--d:0.1s" src="assets/img/chazak-cracha-1287.webp" alt="Chazak: cartão de visita" loading="lazy"><img srcset="assets/img/chazak-p21-640.webp 640w, assets/img/chazak-p21-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--d:0.2s" src="assets/img/chazak-p21-1287.webp" alt="Chazak: brindes" loading="lazy"><img srcset="assets/img/chazak-veiculo-640.webp 640w, assets/img/chazak-veiculo-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--d:0.0s" src="assets/img/chazak-veiculo-1287.webp" alt="Chazak: veículo" loading="lazy"><img srcset="assets/img/chazak-p28-640.webp 640w, assets/img/chazak-p28-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="wide rv zoom" style="--d:0.1s" src="assets/img/chazak-p28-1287.webp" alt="Chazak: encerramento" loading="lazy"></div>
+  </article>
+</div></section>
+
+<section class="sites" id="sites" data-h><div class="st"><div class="sdots" id="sdots" aria-hidden="true"></div><div class="strk" data-track>
+  <div class="sintro"><p class="lab">Capítulo 10 · Sites</p>
+  <h2 class="rv"><span class="mask"><span>Sites que vendem</span></span><span class="mask"><span style="--d:.1s">e agendam pelo WhatsApp.</span></span></h2><p style="color:#c9c9cc;margin-top:16px">Role para passar pelos sites →</p></div>
+<article class="site">
+    <div class="rv"><p class="k">Vitrine · Catálogo · Pedido pelo WhatsApp</p><h3>Sene Supply Co.</h3>
+      <p>Marca de camisetas feitas sob encomenda, com a cultura de moto, garagem e estrada. “Vista a sua próxima história.”</p>
+      <ul><li>Coleção com filtros: Moto Culture, Food &amp; Booze, Clássicas</li><li>Cada peça abre com tamanho (P ao XGG) e modelagem</li><li>Pedido direto no WhatsApp, com mensagem pronta: sem checkout, sem cadastro</li></ul></div>
+    <div class="shots rv" style="--d:.15s"><div class="bw"><div class="bar"><i></i><i></i><i></i><span>sene-supply-co / vitrine</span></div><div class="scr"><img srcset="assets/img/site-sene-1-640.webp 640w, assets/img/site-sene-1-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/site-sene-1-800.webp" alt="Site Sene Supply Co.: abertura" loading="lazy"><img srcset="assets/img/site-sene-2-640.webp 640w, assets/img/site-sene-2-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/site-sene-2-800.webp" alt="Site Sene Supply Co.: coleção de camisetas" loading="lazy"></div></div><div class="ph"><img srcset="assets/img/site-sene-m-640.webp 640w, assets/img/site-sene-m-750.webp 750w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/site-sene-m-750.webp" alt="Site Sene Supply Co. no celular" loading="lazy"></div></div>
+  </article>
+<article class="site ysh"><div><p class="k">Configurador de camisetas</p><h3>Yeshuah Estamparia</h3></div><div class="shots"><div class="bw"><div class="bar"><i></i><i></i><i></i><span>yeshuah · coleção</span></div><div class="scr"><video style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" data-auto muted loop playsinline preload="none" poster="assets/img/poster-yeshuah-1000.webp" src="assets/video/yeshuah.mp4" aria-label="Catálogo Yeshuah em uso" style="width:100%"></video></div></div></div></article>
+<article class="site">
+    <div class="rv"><p class="k">Site pessoal · Aulas · Produto digital</p><h3>Matheus WKey</h3>
+      <p>Professor de teclado e músico de palco. “Seu próximo nível começa aqui.”</p>
+      <ul><li>Aulas presenciais e online, com o método em 6 frentes</li><li>Vídeos de performance e experiência em bandas e igrejas</li><li>Venda da apostila Teclado Simples e contato pelo WhatsApp</li></ul></div>
+    <div class="shots rv" style="--d:.15s"><div class="bw"><div class="bar"><i></i><i></i><i></i><span>matheuswkey.com.br</span></div><div class="scr"><img srcset="assets/img/site-wkey-1-640.webp 640w, assets/img/site-wkey-1-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/site-wkey-1-800.webp" alt="Site Matheus WKey: abertura" loading="lazy"><img srcset="assets/img/site-wkey-2-640.webp 640w, assets/img/site-wkey-2-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/site-wkey-2-800.webp" alt="Site Matheus WKey: apostila Teclado Simples" loading="lazy"></div></div><div class="ph"><img srcset="assets/img/site-wkey-m-640.webp 640w, assets/img/site-wkey-m-750.webp 750w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/site-wkey-m-750.webp" alt="Site Matheus WKey no celular" loading="lazy"></div></div>
+  </article>
+<article class="site">
+    <div class="rv"><p class="k">Site mobile · Agendamento · WhatsApp</p><h3>Luccas Barbeiro</h3>
+      <p>Barbeiro que atende em casa, em Jundiaí e região. “Corte e barba no conforto da sua casa.”</p>
+      <ul><li>Agendamento em uma tela: nome, serviço, data, horário e endereço</li><li>Seis serviços para escolher, do corte masculino ao corte + barba</li><li>O pedido vira uma mensagem pronta no WhatsApp, sem guardar dados no site</li></ul></div>
+    <div class="shots dual rv" style="--d:.15s"><div class="ph p1"><img srcset="assets/img/site-luccas-1-640.webp 640w, assets/img/site-luccas-1-750.webp 750w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/site-luccas-1-750.webp" alt="Site Luccas Barbeiro: abertura" loading="lazy"></div><div class="ph p2"><img src="assets/img/site-luccas-2-469.webp" alt="Site Luccas Barbeiro: formulário de agendamento" loading="lazy"></div></div>
+  </article>
+</div></div></section>
+
 <section class="end" id="contato"><div class="wrap">
   <div class="svc" id="servicos">
     <div class="rv" style="--c:var(--bl)"><h3>Identidade e manual</h3><p>Símbolo, logotipo, cores, tipografia e regras de uso.</p></div>
@@ -776,6 +723,7 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
   <a class="cta rv" href="https://wa.me/5511915111736"><i class="g" aria-hidden="true"></i><span>Chamar no WhatsApp</span><b>→</b></a>
   <div class="ways rv" style="--d:.2s"><div><span>WhatsApp</span><a href="https://wa.me/5511915111736" style="color:inherit">(11) 91511-1736</a></div><div><span>Instagram</span><a href="https://www.instagram.com/fal.binhoo/" style="color:inherit">@fal.binhoo</a></div></div>
 </div></section>
+
 <footer>© 2026 Fábinho Amaral</footer>
 
 <style>
@@ -835,7 +783,7 @@ const hFit=()=>{const room=innerHeight-120,wr=innerWidth*.92;hk.forEach(c=>{c.st
 const rp=document.querySelector('[data-rp]');const rpP=()=>{const r=rp.getBoundingClientRect(),pr=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));rp.style.setProperty('--p',Math.min(1,pr/0.8).toFixed(3))};
 const rsec=document.querySelector('[data-ring]'),ringEl=document.getElementById('ring'),rst=document.getElementById('ringst');let drag=0,vel=0,dragging=false,lx=0,spin=0;
 const RN=ringEl.children.length;const ring=ringEl;
-const ringSize=()=>{const cw=innerWidth<=820?Math.min(innerWidth*.64,(innerHeight-300)/1.7):Math.max(160,Math.min(480,Math.max(220,innerWidth*0.3),(innerHeight-260)/1.95));const R=(cw/2)/Math.tan(Math.PI/RN)*1.04;ringEl.style.setProperty('--cw',cw+'px');ringEl.style.setProperty('--R',R+'px')};
+const ringSize=()=>{const cw=innerWidth<=820?Math.min(innerWidth*.72,(innerHeight-400)/1.55):Math.max(200,Math.min(560,innerWidth*0.34,(innerHeight-310)/1.5));const R=(cw/2)/Math.tan(Math.PI/RN)*1.04;ringEl.style.setProperty('--cw',cw+'px');ringEl.style.setProperty('--R',R+'px')};
 const ringP=()=>{const r=rsec.getBoundingClientRect(),pr=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));const stp=360/RN,t=0,n=Math.floor(t),fr=t-n,u=Math.min(1,Math.max(0,(fr-.3)/.4)),e=u*u*(3-2*u);const a=-(n+e)*stp+drag;ringEl.style.setProperty('--a',a.toFixed(2)+'deg');for(let i=0;i<RN;i++){let rel=((i*360/RN+a)%360+540)%360-180;const f=Math.pow(Math.max(0,Math.cos(rel*Math.PI/180)),6);const c=ringEl.children[i];c.style.setProperty('--s',(0.62+0.68*f).toFixed(3));c.style.setProperty('--b',(0.35+0.65*f).toFixed(3));c.style.setProperty('--f',f.toFixed(3));c.style.zIndex=Math.round(f*10)}};
 let d0=0,tgt=null,anim=0;const STP=360/RN;
 const goTo=tg=>{tgt=tg;if(anim)return;const sn=()=>{if(dragging){anim=0;return}drag+=(tgt-drag)*.16;ringP();if(Math.abs(tgt-drag)>.05)anim=requestAnimationFrame(sn);else{drag=tgt;ringP();anim=0}};anim=requestAnimationFrame(sn)};
