@@ -20,12 +20,13 @@
 .links a{min-height:48px;padding:0 18px;border-radius:999px;border:1px solid #ffffff40;display:inline-flex;align-items:center;text-decoration:none;font-weight:700;font-size:15px}
 .links a:hover{background:var(--ink);color:var(--bk)}
 @media(min-width:900px){.pj-body{grid-template-columns:1.4fr 1fr;gap:64px}}
-.gal{columns:1;column-gap:14px;padding-top:44px}
+.gal{columns:1;column-gap:14px;padding-top:44px;max-width:1040px;margin-inline:auto}
 .gal figure{margin:0 0 14px;break-inside:avoid;border-radius:14px;overflow:hidden;background:var(--g1);cursor:zoom-in}
 .gal img{width:100%;height:auto}
 @media(min-width:600px){.gal{columns:2}}
 @media(min-width:1000px){.gal{columns:3}}
-.vids{display:grid;gap:14px;padding-top:44px}
+.vids{display:grid;gap:14px;padding-top:44px;max-width:1040px;margin-inline:auto}
+.vids .vid[style*='9/16']{max-width:360px;margin-inline:auto}
 .vids figure{margin:0}
 .vids figcaption{color:var(--g3);font-size:14px;margin-top:8px}
 @media(min-width:700px){.vids{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}}

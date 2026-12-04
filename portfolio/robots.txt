@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /portfolio/summit/
+
+Sitemap: https://site-proj.github.io/portfolio/sitemap.xml
