@@ -16,7 +16,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@800;900&family=Fredoka:wght@500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Fredoka:wght@500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: um filme curto sobre como um evento nasce; frases secas, trabalho grande
    IDEA: o reel da SUMMIT virado página: cada capítulo entra, segura e sai com a rolagem
@@ -47,10 +47,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 .op-intro.out{opacity:0;visibility:hidden;pointer-events:none}
 html.op-intro-on,html.op-intro-on body{overflow:hidden}
 .op-intro canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-.op-intro-skip{position:absolute;right:max(16px,3vw);top:max(16px,3vh);z-index:2;font:800 12px/1 Montserrat,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;background:transparent;color:#0a0a0a;border:1px solid currentColor;border-radius:99px;padding:10px 16px;cursor:pointer;opacity:.6;transition:opacity .2s,color .3s}
+.op-intro-skip{position:absolute;right:max(16px,3vw);top:max(16px,3vh);z-index:2;font:700 12px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;background:transparent;color:#0a0a0a;border:1px solid currentColor;border-radius:99px;padding:10px 16px;cursor:pointer;opacity:.6;transition:opacity .2s,color .3s}
 .op-intro-skip:hover,.op-intro-skip:focus-visible{opacity:1}
 .op-intro.dark .op-intro-skip{color:#f5f5f2}
-.op-intro-cta{position:absolute;left:50%;bottom:max(7svh,28px);z-index:2;transform:translate(-50%,30px) scale(.85);opacity:0;pointer-events:none;font:900 clamp(20px,2.6vw,34px)/1 Montserrat,system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;background:#d4ff3a;color:#0a0a0a;border-radius:999px;padding:clamp(20px,2.4vw,30px) clamp(38px,4.8vw,66px);display:inline-flex;gap:.55em;align-items:center;white-space:nowrap;transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .25s ease}
+.op-intro-cta{position:absolute;left:50%;bottom:max(7svh,28px);z-index:2;transform:translate(-50%,30px) scale(.85);opacity:0;pointer-events:none;font:800 clamp(20px,2.6vw,34px)/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;background:#d4ff3a;color:#0a0a0a;border-radius:999px;padding:clamp(20px,2.4vw,30px) clamp(38px,4.8vw,66px);display:inline-flex;gap:.55em;align-items:center;white-space:nowrap;transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .25s ease}
 .op-intro-cta.on{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto;animation:introPulse 2.2s ease-out .6s infinite}
 .op-intro-cta:hover{transform:translate(-50%,0) scale(1.04)}
 .op-intro-cta .ar{display:inline-block;animation:introBob 1.1s ease-in-out infinite}
