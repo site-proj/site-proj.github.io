@@ -3,7 +3,9 @@
   // ---------- palco: 16:9 no desktop, 9:16 no celular ----------
   const c=document.getElementById('intro-c'), g=c.getContext('2d',{alpha:false});
   const land = innerWidth >= innerHeight;
-  const W = land?1920:1080, H = land?1080:1920; c.width=W; c.height=H;
+  const clamp0=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const AR=(root.clientWidth||innerWidth)/(root.clientHeight||innerHeight);  // palco no formato exato da tela (sem faixas)
+  const W = land?Math.round(1080*clamp0(AR,1.33,2.4)):1080, H = land?1080:Math.round(1080/clamp0(AR,0.42,0.75)); c.width=W; c.height=H;
   // encaixe exato (contain) calculado aqui: nada de esticar/achatar em navegador nenhum
   function fitCanvas(){ const vw=root.clientWidth||innerWidth, vh=root.clientHeight||innerHeight, k=Math.min(vw/W,vh/H);
     c.style.width=(W*k)+'px'; c.style.height=(H*k)+'px'; c.style.left=((vw-W*k)/2)+'px'; c.style.top=((vh-H*k)/2)+'px'; }
@@ -164,21 +166,36 @@
 
   // ---------- timeline + corte diagonal entre cenas ----------
   const SC=[{d:3.45,bg:WHITE,f:s1},{d:3.25,bg:BLACK,f:s2},{d:4.4,bg:WHITE,f:s3},{d:4.0,bg:BLACK,f:s4,last:true}];
-  const WIPE=0.24, TOTAL=SC.reduce((a,s)=>a+s.d,0), CTA_T=TOTAL-0.75;
+  const TOTAL=SC.reduce((a,s)=>a+s.d,0), CTA_T=TOTAL-0.75;
   function at(t){ let a=0,i=0; for(;i<SC.length-1;i++){ if(t<a+SC[i].d)break; a+=SC[i].d; } return {i,tl:t-a}; }
+  // tela dividida preto | verde: entra fechando, sai cada cor para um lado
+  const TIN=0.2, TOUT=0.32, OPEN=0.42;
+  function split(q,out){ const p=g; q=clamp(q); if(!out&&q<=0||out&&q>=1)return; p.setTransform(1,0,0,1,0,0); p.globalAlpha=1;
+    const e=out?eio(q):eio(q);
+    if(land){ const hw=W/2+2;
+      const by= out?0:-(1-e)*H, gy= out?0:(1-e)*H, bx= out?-e*hw:0, gx= out?e*hw:0;
+      p.fillStyle=BLACK; p.fillRect(bx-1,by,hw,H); p.fillStyle=ACID; p.fillRect(W/2+gx-1,gy,hw+1,H);
+    } else { const hh=H/2+2;
+      const bx= out?0:-(1-e)*W, gx= out?0:(1-e)*W, by= out?-e*hh:0, gy= out?e*hh:0;
+      p.fillStyle=BLACK; p.fillRect(bx,by-1,W,hh); p.fillStyle=ACID; p.fillRect(gx,H/2+gy-1,W,hh+1);
+    }
+  }
   function render(t){
     t=clamp(t,0,TOTAL); const {i,tl}=at(t), s=SC[i];
     p.setTransform(1,0,0,1,0,0); p.globalAlpha=1; p.fillStyle=s.bg; p.fillRect(0,0,W,H);
     s.f(tl);
-    if(!s.last && tl>s.d-WIPE){ const q=eio((tl-(s.d-WIPE))/WIPE), e=mix(-0.4*W,1.4*W,q), sl=0.25*W;
-      p.setTransform(1,0,0,1,0,0); const bw=0.07*W; p.fillStyle=ACID; p.beginPath(); p.moveTo(-10,-10); p.lineTo(e+sl+bw,-10); p.lineTo(e-sl+bw,H+10); p.lineTo(-10,H+10); p.closePath(); p.fill();
-      p.fillStyle=SC[i+1].bg; p.beginPath(); p.moveTo(-10,-10); p.lineTo(e+sl,-10); p.lineTo(e-sl,H+10); p.lineTo(-10,H+10); p.closePath(); p.fill(); }
+  }
+  function panels(t){   // desenhado por cima, sem motion blur: borda limpa
+    t=clamp(t,0,TOTAL); const {i,tl}=at(t), s=SC[i];
+    if(i===0 && tl<OPEN+0.08) split((tl-0.08)/OPEN,true);           // abre o filme
+    else if(i>0 && tl<TOUT) split(tl/TOUT,true);                     // sai: preto p/ um lado, verde p/ o outro
+    if(!s.last && tl>s.d-TIN) split((tl-(s.d-TIN))/TIN,false);       // fecha a cena
   }
   // motion blur real: média de sub-frames (obturador), como no After Effects
-  const N=7, SHUT=0.042, SPEED=1.3;   // ritmo geral (1 = original)
+  const N=7, SHUT=0.042, SPEED=1.6;   // ritmo geral (1 = original)
   function frame(t){
     for(let k=0;k<N;k++){ render(Math.max(0,t-SHUT*(k/(N-1)))); g.globalAlpha=1/(k+1); g.drawImage(L,0,0); }
-    g.globalAlpha=1;
+    g.globalAlpha=1; panels(t);
   }
 
   // ---------- controle (site) ----------
