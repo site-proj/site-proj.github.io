@@ -22,7 +22,8 @@
   const eio=x=>{x=clamp(x);return x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2};
 
   function font(sz,wt=700){ p.font=`${wt} ${sz}px ${F}`; }
-  const TRK=-0.02;  // espaçamento -20
+  const TRK=-0.02, BOLD=0.045;  // BOLD: engrossa o traço (fração do tamanho)
+   // espaçamento -20
   function tw(s,sz){ font(sz); return p.measureText(s).width+TRK*sz*(s.length-1); }
   function fit(s,maxW,cap){ const w=tw(s,cap); return w>maxW?Math.floor(cap*maxW/w):cap; }
 
@@ -41,7 +42,8 @@
         else if(mode==='pop'){ sc=mix(0.15,1,e); dy=(1-e)*sz*0.25; }
         else if(mode==='roll'){ dx=(1-e)*sz*1.0; rot=(1-eoExpo(lt/dur))*1.6; }
         p.save(); p.globalAlpha=a; p.translate(x+cw/2+dx, y+dy); if(rot)p.rotate(rot); p.scale(sc,sc*YS);
-        p.fillStyle=(ch==='.'&&o.dot)?o.dot:col; p.fillText(ch,-cw/2,0); p.restore();
+        p.fillStyle=(ch==='.'&&o.dot)?o.dot:col; p.fillText(ch,-cw/2,0);
+        if(BOLD){ p.strokeStyle=p.fillStyle; p.lineWidth=sz*BOLD; p.lineJoin='round'; p.strokeText(ch,-cw/2,0); } p.restore();
       }
       x+=cw+TRK*sz;
     }
@@ -109,7 +111,7 @@
     const wN=Math.max(tw('Fábinho',szN),tw('Amaral',szN));
     const szR=fit('criativa', land?W*0.25:MAXW*0.52, 125*S), lineR=szR*0.98*YS, hR=lineR*4;
     const wR=Math.max(...ROLE.map(s=>tw(s,szR)));
-    const lsc=(hR*0.96)/wN, thick=szN*2.05*lsc*0.92*YS, gap=szR*0.14;
+    const lsc=(hR*0.96)/wN, thick=szN*1.72*lsc*0.92*YS, gap=szR*0.14;
     const compW=thick+gap+wR, left=gx-compW/2;
     const k=eio((t-1.05)/0.55), corner=eio((t-3.0)/0.5);
     let erot=0,edx=0,edy=0,esc=1; const te=t-3.8; if(te>0){ const q=eiExpo(te/0.48); erot=q*-1.7; edx=q*-W*0.55; edy=q*H*0.45; esc=mix(1,0.55,q); }
@@ -131,8 +133,8 @@
     p.save(); p.translate(gx+edx,gy+edy); p.rotate(erot); p.scale(esc,esc); p.translate(-gx,-gy);
       const nx=mix(gx,left+thick/2,k), nr=-k*Math.PI/2, ns=mix(1,lsc,k);
       p.save(); p.translate(nx,gy); p.transform(1,corner*0.17,0,1,0,0); p.rotate(nr); p.scale(ns,ns);
-        line('Fábinho',-szN*0.53*YS,szN,BLACK,t,0.05,{mode:'roll',stg:0.05});
-        line('Amaral',szN*0.53*YS,szN,BLACK,t,0.4,{mode:'roll',stg:0.05});
+        line('Fábinho',-szN*0.4*YS,szN,BLACK,t,0.05,{mode:'roll',stg:0.05});
+        line('Amaral',szN*0.4*YS,szN,BLACK,t,0.4,{mode:'roll',stg:0.05});
       p.restore();
       p.save(); p.translate(left+thick+gap,gy); p.transform(1,-corner*0.13,0,1,0,0);
         ROLE.forEach((s,i)=>line(s,(i-1.5)*lineR,szR,BLACK,t,1.45+i*0.2,{mode:'roll',stg:0.035,align:'left',dur:0.36}));
