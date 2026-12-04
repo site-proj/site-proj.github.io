@@ -150,13 +150,12 @@
     if(te<0.52){ p.save(); p.translate(CX+dx,CY+dy); p.rotate(rot); p.scale(sc,sc);
       const fA=()=>line('VEJA O',0,szA,WHITE,t,0.05,{mode:'drop'}), fB=()=>line('TRABALHO',0,szB,ACID,99,0);
       if(roll<=0) fA(); else box(fA,fB,fh,fh,roll); p.restore(); }
-    const szP=fit('PORTFÓLIO',MAXW,300*S), py= land? CY-60*S : CY-120*S;
+    const szP=fit('PORTFÓLIO',MAXW,300*S), py= CY-60*S;
     const tw2=t-2.7, wob= tw2>0 ? -0.075*Math.sin(tw2*9)*Math.exp(-tw2*3.2) : 0;
-    if(!land){ const fe=eoBack((t-2.05)/0.55,1.2); if(t>2.05) photo(fig2, CX, H+(1-fe)*H*0.5, H*0.5, clamp((t-2.05)/0.1)); }  // celular: foto preenche a base
     p.save(); p.translate(CX,py); p.rotate(wob); line('PORTFÓLIO',0,szP,WHITE,t,2.15,{mode:'drop',stg:0.06,dur:0.4}); p.restore();
     const ma=clamp((t-2.9)/0.4);
     if(ma>0){ p.save(); p.globalAlpha=ma*0.75; font(Math.round(24*S),800); if('letterSpacing' in p)p.letterSpacing=Math.round(6*S)+'px';
-      p.textAlign='center'; p.textBaseline='middle'; p.fillStyle=WHITE; p.fillText('FÁBINHO AMARAL  ·  ALÉM DO ÓBVIO',CX,py-szP*(0.47*YS+0.3));
+      p.textAlign='center'; p.textBaseline='middle'; p.fillStyle=WHITE; p.fillText('FÁBINHO AMARAL  ·  ALÉM DO ÓBVIO',CX,py-szP*(0.47*YS+(land?0.3:0.5)));
       if('letterSpacing' in p)p.letterSpacing='0px'; p.restore(); }
   }
 
