@@ -159,12 +159,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
   <img loading="lazy" decoding="async" srcset="assets/img/cv-nuvem2-640.webp 640w, assets/img/cv-nuvem2-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="cl cl2" src="assets/img/cv-nuvem2-1600.webp" alt="" aria-hidden="true">
   <img loading="lazy" decoding="async" srcset="assets/img/cv-nuvem1-640.webp 640w, assets/img/cv-nuvem1-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="cl cl3" src="assets/img/cv-nuvem1-1600.webp" alt="" aria-hidden="true">
   <div class="shade" aria-hidden="true"></div>
-  <div class="ttl"><p class="lab">Capítulo 1 · Convidar</p></div>
+  
   <p class="hint2" aria-hidden="true">ROLE PARA ABRIR O CÉU ↓</p>
 </div></section>
 <section class="conv"><div class="wrap">
   <div class="head">
-    <div><h2 class="rv"><span class="mask"><span>Um site que</span></span><span class="mask"><span style="--d:.1s">vira convite.</span></span></h2></div>
+    <div><p class="lab rv">Capítulo 1 · Convidar</p><h2 class="rv"><span class="mask"><span>Um site que</span></span><span class="mask"><span style="--d:.1s">vira convite.</span></span></h2></div>
     <ul class="rv" style="--d:.2s"><li>Cantata Celebrai, “Uma eternidade feliz”, Renascer Hall</li><li>Convite com o nome do convidado, pronto para o WhatsApp</li><li>Elenco, vídeo dos solistas, agenda e mapa</li><li>Arte própria para computador e para celular</li></ul>
   </div>
   <div class="show">
@@ -840,6 +840,14 @@ html{scroll-snap-type:y proximity}
 body section{scroll-snap-align:start;scroll-snap-stop:normal}
 .strk .site,.chz>img,.chz>.shn,.cst{scroll-snap-align:center}
 }
+/* Texto nunca por cima de arte */
+.cvi .hint2{background:#0a0a0bb8;padding:9px 16px;border-radius:99px;white-space:nowrap}
+.conv .tag{margin-top:28px!important;position:relative}
+.st-t{opacity:clamp(0,calc(1 - var(--p,0)*7),1)!important}
+.reel .cap2{display:none!important}
+.rc figcaption{opacity:clamp(0,calc(var(--f,0)*1.6 - .6),1)}
+@media(max-width:1000px){.tvs{gap:44px!important}}
+@media(max-width:820px){.cst .stage{max-height:62svh}.cst .sl .phone{height:min(52svh,470px)!important}.cst .cap{bottom:26px}}
 /* Capítulo 10: o anel só gira no toque */
 [data-ring]{height:100svh!important}
 .ring-nav{position:relative;display:flex;justify-content:center;gap:14px;z-index:20;padding:10px 0 max(18px,env(safe-area-inset-bottom))}
