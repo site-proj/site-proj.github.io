@@ -12,7 +12,7 @@
   const S=Math.min(W,H)/1080, CX=W/2, CY=H/2, MAXW=W*0.84; let YS=1;  // celular: tipo alto/condensado
   const ACID='#d4ff3a';
   const WHITE='#f5f5f2', BLACK='#0a0a0a';
-  const F='"Bricolage Grotesque", "Schibsted Grotesk", system-ui, sans-serif';
+  const F='"Space Grotesk", "Schibsted Grotesk", system-ui, sans-serif';
 
   // ---------- easing ----------
   const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), mix=(a,b,x)=>a+(b-a)*x;
@@ -21,7 +21,7 @@
   const eoBack=(x,s=1.7)=>{x=clamp(x);const c3=s+1;return 1+c3*Math.pow(x-1,3)+s*Math.pow(x-1,2)};
   const eio=x=>{x=clamp(x);return x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2};
 
-  function font(sz,wt=800){ p.font=`${wt} ${sz}px ${F}`; }
+  function font(sz,wt=700){ p.font=`${wt} ${sz}px ${F}`; }
   function tw(s,sz){ font(sz); return p.measureText(s).width; }
   function fit(s,maxW,cap){ const w=tw(s,cap); return w>maxW?Math.floor(cap*maxW/w):cap; }
 
@@ -154,7 +154,7 @@
     const tw2=t-2.7, wob= tw2>0 ? -0.075*Math.sin(tw2*9)*Math.exp(-tw2*3.2) : 0;
     p.save(); p.translate(CX,py); p.rotate(wob); line('PORTFÓLIO',0,szP,WHITE,t,2.15,{mode:'drop',stg:0.06,dur:0.4}); p.restore();
     const ma=clamp((t-2.9)/0.4);
-    if(ma>0){ p.save(); p.globalAlpha=ma*0.75; font(Math.round(32*S),700); if('letterSpacing' in p)p.letterSpacing=Math.round(2*S)+'px';
+    if(ma>0){ p.save(); p.globalAlpha=ma*0.75; font(Math.round(32*S),500); if('letterSpacing' in p)p.letterSpacing=Math.round(2*S)+'px';
       p.textAlign='center'; p.textBaseline='middle'; p.fillStyle=WHITE; p.fillText('Fábinho Amaral  ·  Além do óbvio',CX,py-szP*(0.47*YS+(land?0.3:0.5)));
       if('letterSpacing' in p)p.letterSpacing='0px'; p.restore(); }
   }
@@ -197,7 +197,7 @@
   root.addEventListener('touchmove',e=>{ if(ended&&ty-e.touches[0].clientY>40) done(); },{passive:true});
   document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(playing){ cancelAnimationFrame(raf); playing='paused'; } } else if(playing==='paused'){ playing=true; start=performance.now()-elapsed*1000/SPEED; raf=requestAnimationFrame(tick); } });
   if(location.search.indexOf('introtest')>-1){ window.__btSeek=t=>{ cancelAnimationFrame(raf); playing=false; paint(t); }; window.__btTotal=TOTAL; }
-  const fontsReady=document.fonts&&document.fonts.load ? Promise.all([document.fonts.load(`800 100px "Bricolage Grotesque"`),document.fonts.load(`700 24px "Bricolage Grotesque"`)]).catch(()=>{}) : Promise.resolve();
+  const fontsReady=document.fonts&&document.fonts.load ? Promise.all([document.fonts.load(`700 100px "Space Grotesk"`),document.fonts.load(`500 24px "Space Grotesk"`)]).catch(()=>{}) : Promise.resolve();
   const imgReady=Promise.all([figImg,fig2Img].map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve())).then(()=>{ fig=fadeBottom(figImg,0.24); fig2=fadeBottom(fig2Img,0.24); });
   Promise.all([fontsReady,imgReady]).then(()=>{
     if(window.__introOver)return;
