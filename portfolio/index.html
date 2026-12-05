@@ -576,7 +576,7 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
 .mf{--mono:"Space Mono",ui-monospace,monospace;--disp:"Archivo Black","Schibsted Grotesk",sans-serif;background:var(--bk);color:var(--ink);position:relative}
 .mf-k{font:700 13px/1 var(--mono);letter-spacing:.02em;text-transform:lowercase;color:var(--li);margin:0}
 /* dobra 0: identidade */
-.mf-id .mf-in{min-height:min(100svh,940px);box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(14px,2vw,26px);padding:clamp(88px,10vw,140px) max(4vw,16px) clamp(40px,6vw,80px);max-width:1600px;margin:0 auto;position:relative}
+.mf-id .mf-in{min-height:min(100svh,940px);box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(14px,2vw,26px);padding:calc(clamp(80px,9vw,120px) + 48px) max(4vw,16px) clamp(40px,6vw,80px);max-width:1600px;margin:0 auto;position:relative}
 .mf-rule{position:absolute;left:max(4vw,16px);right:max(4vw,16px);top:clamp(80px,9vw,120px);display:flex;justify-content:space-between;font:400 12px/1 var(--mono);color:var(--g3);padding-top:12px;text-transform:lowercase}
 .mf-rule::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:#ffffff40;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.7,0,.2,1)}
 .mf-id.on .mf-rule::before{transform:none}
