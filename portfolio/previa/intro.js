@@ -12,7 +12,7 @@
   fitCanvas(); addEventListener('resize',fitCanvas);
   const L=document.createElement('canvas'); L.width=W; L.height=H; const p=L.getContext('2d',{alpha:false});
   const S=Math.min(W,H)/1080, CX=W/2, CY=H/2, MAXW=W*0.84; let YS=1;  // celular: tipo alto/condensado
-  const ACID='#d4ff3a';
+  const ACID='#00e5c3';
   const WHITE='#f5f5f2', BLACK='#0a0a0a';
   const F='"Space Mono", ui-monospace, monospace';
 
