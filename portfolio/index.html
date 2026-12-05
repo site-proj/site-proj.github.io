@@ -482,10 +482,11 @@ html.op-intro-on,html.op-intro-on body{overflow:hidden}
 .arts .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 .arts h2{font-size:clamp(32px,4vw,60px)}
 .arts .hint3{color:#c9c9cc;font-size:15px;margin:0}
+.arts .st.ov{grid-template-rows:1fr}.arts .st.ov .hd{position:absolute;left:max(4vw,16px);top:calc(70px + 3vh);width:min(21vw,340px);flex-direction:column;align-items:flex-start;gap:12px;z-index:30;pointer-events:none}.arts .st.ov h2{font-size:clamp(28px,2.7vw,48px)}
 .scene{position:relative;perspective:1800px;display:grid;place-items:center}
-.ring{position:relative;width:var(--cw);height:calc(var(--cw)*1.25);transform-style:preserve-3d;transform:translateZ(calc(var(--R)*-1)) rotateX(-7deg) rotateY(var(--a,0deg))}
+.ring{position:relative;width:var(--cw);height:calc(var(--cw)*1.25);transform-style:preserve-3d;transform:translateY(calc(var(--sh,0px)*-1)) translateZ(calc(var(--R)*-1)) rotateX(-7deg) rotateY(var(--a,0deg))}
 .rc{position:absolute;inset:0;margin:0;transform:rotateY(calc(var(--i)*51.4286deg)) translateZ(calc(var(--R) + var(--f,0)*var(--cw)*.18)) scale(var(--s,1));backface-visibility:hidden;will-change:transform}
-.rc{display:flex;flex-direction:column;align-items:center;justify-content:center}.rc img{filter:brightness(var(--b,1));outline:2px solid rgba(255,138,0,calc(var(--f,0)*.9));outline-offset:-1px;width:auto;height:auto;max-width:100%;max-height:calc(100% - 34px);object-fit:contain;border-radius:14px;box-shadow:0 40px 80px -30px #000,0 0 calc(var(--f,0)*40px) rgba(255,138,0,calc(var(--f,0)*.45));-webkit-user-drag:none;user-select:none}
+.rc{display:flex;flex-direction:column;align-items:center;justify-content:center}.rc img{filter:brightness(var(--b,1));outline:2px solid rgba(255,138,0,calc(var(--f,0)*.9));outline-offset:-1px;width:auto;height:auto;max-width:min(100%,var(--imw,100%));max-height:calc(100% - 34px);object-fit:contain;border-radius:14px;box-shadow:0 40px 80px -30px #000,0 0 calc(var(--f,0)*40px) rgba(255,138,0,calc(var(--f,0)*.45));-webkit-user-drag:none;user-select:none}
 .rc figcaption{font-size:14px;color:color-mix(in srgb,var(--ink) calc(var(--f,0)*100%),var(--g3));font-weight:calc(400 + var(--f,0)*300);padding-top:10px;text-align:center}
 @media (prefers-reduced-motion:reduce){.arts{height:auto}.arts .st{position:relative}}
 </style>
@@ -551,8 +552,8 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
   <div class="mf-rule" aria-hidden="true"><span>Manifesto criativo</span><span>N° 00</span></div>
   <p class="mf-k">Creative identity / 2026</p>
   <h1 class="mf-name" aria-label="Fábinho Amaral."><span data-mfsplit>FÁBINHO</span> <span data-mfsplit>AMARAL<i>.</i></span></h1>
-  <p class="mf-role">Creative Director &amp; Multidisciplinary Designer</p>
-  <p class="mf-hint" aria-hidden="true">role ↓</p>
+  <div class="mf-foot"><p class="mf-role">Creative Director &amp; Multidisciplinary Designer</p>
+  <p class="mf-hint" aria-hidden="true">role ↓</p></div>
 </div></section>
 <section class="mf mf-s mf-1" data-mf aria-labelledby="mf1"><div class="mf-st">
   <span class="mf-num" aria-hidden="true">01</span>
@@ -589,7 +590,8 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
 .mf-id.on .mf-name .c{transform:none;clip-path:inset(-10% -5% -10% -5%)}
 .mf-role{font-size:clamp(17px,1.6vw,24px);font-weight:600;letter-spacing:-.01em;margin:0;color:#d6d6d9;opacity:0;transition:opacity .45s .2s}
 .mf-id.on .mf-role{opacity:1}
-.mf-hint{position:absolute;right:max(4vw,16px);bottom:clamp(40px,6vw,80px);font:400 12px/1 var(--mono);color:var(--g3);margin:0}
+.mf-foot{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap}
+.mf-hint{font:400 12px/1 var(--mono);color:var(--g3);margin:0 0 0 auto;white-space:nowrap}
 /* dobras com rolagem */
 .mf-s{height:135vh;--p:0}
 .mf-st{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vw,36px);padding:0 max(4vw,16px);box-sizing:border-box}
@@ -828,7 +830,7 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
   <h2 class="rv"><span class="mask"><span>Fora do palco,</span></span><span class="mask"><span style="--d:.1s">o mesmo cuidado.</span></span></h2>
   <article class="br">
     <div class="rv"><p class="k">Identidade · Manual de 28 páginas</p><h3>Chazak</h3><p>Limpeza pós-obra em Jundiaí. “Força para o trabalho pesado. Cuidado no detalhe.” Preto e verde-limão, do uniforme ao carro.</p></div>
-    <div class="chz" data-on><span class="lime" aria-hidden="true"></span><span class="tape" aria-hidden="true"></span><div class="wide shn"><img srcset="assets/img/chazak-capa-640.webp 640w, assets/img/chazak-capa-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/chazak-capa-1287.webp" alt="Chazak: capa do manual" loading="lazy"></div><img srcset="assets/img/chazak-p03-640.webp 640w, assets/img/chazak-p03-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--d:0.1s" src="assets/img/chazak-p03-1287.webp" alt="Chazak: a marca: força e cuidado" loading="lazy"><img srcset="assets/img/chazak-p05-640.webp 640w, assets/img/chazak-p05-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--d:0.2s" src="assets/img/chazak-p05-1287.webp" alt="Chazak: anatomia do logo" loading="lazy"><img srcset="assets/img/chazak-paleta-640.webp 640w, assets/img/chazak-paleta-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--d:0.0s" src="assets/img/chazak-paleta-1287.webp" alt="Chazak: paleta" loading="lazy"><img srcset="assets/img/chazak-cracha-640.webp 640w, assets/img/chazak-cracha-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--d:0.1s" src="assets/img/chazak-cracha-1287.webp" alt="Chazak: cartão de visita" loading="lazy"><img srcset="assets/img/chazak-p21-640.webp 640w, assets/img/chazak-p21-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--d:0.2s" src="assets/img/chazak-p21-1287.webp" alt="Chazak: brindes" loading="lazy"><img srcset="assets/img/chazak-veiculo-640.webp 640w, assets/img/chazak-veiculo-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--d:0.0s" src="assets/img/chazak-veiculo-1287.webp" alt="Chazak: veículo" loading="lazy"><img srcset="assets/img/chazak-p28-640.webp 640w, assets/img/chazak-p28-1287.webp 1287w" sizes="(max-width:820px) 100vw, 60vw" class="wide rv zoom" style="--d:0.1s" src="assets/img/chazak-p28-1287.webp" alt="Chazak: encerramento" loading="lazy"></div>
+    <div class="chz" data-on><span class="lime" aria-hidden="true"></span><span class="tape" aria-hidden="true"></span><div class="wide shn"><img srcset="assets/img/chazak-capa-640.webp 640w, assets/img/chazak-capa-1287.webp 1287w" sizes="100vw" class="zoom" src="assets/img/chazak-capa-1287.webp" alt="Chazak: capa do manual" loading="lazy"></div><img srcset="assets/img/chazak-p03-640.webp 640w, assets/img/chazak-p03-1287.webp 1287w" sizes="100vw" class="zoom" style="--d:0.1s" src="assets/img/chazak-p03-1287.webp" alt="Chazak: a marca: força e cuidado" loading="lazy"><img srcset="assets/img/chazak-p05-640.webp 640w, assets/img/chazak-p05-1287.webp 1287w" sizes="100vw" class="zoom" style="--d:0.2s" src="assets/img/chazak-p05-1287.webp" alt="Chazak: anatomia do logo" loading="lazy"><img srcset="assets/img/chazak-paleta-640.webp 640w, assets/img/chazak-paleta-1287.webp 1287w" sizes="100vw" class="zoom" style="--d:0.0s" src="assets/img/chazak-paleta-1287.webp" alt="Chazak: paleta" loading="lazy"><img srcset="assets/img/chazak-cracha-640.webp 640w, assets/img/chazak-cracha-1287.webp 1287w" sizes="100vw" class="zoom" style="--d:0.1s" src="assets/img/chazak-cracha-1287.webp" alt="Chazak: cartão de visita" loading="lazy"><img srcset="assets/img/chazak-p21-640.webp 640w, assets/img/chazak-p21-1287.webp 1287w" sizes="100vw" class="zoom" style="--d:0.2s" src="assets/img/chazak-p21-1287.webp" alt="Chazak: brindes" loading="lazy"><img srcset="assets/img/chazak-veiculo-640.webp 640w, assets/img/chazak-veiculo-1287.webp 1287w" sizes="100vw" class="zoom" style="--d:0.0s" src="assets/img/chazak-veiculo-1287.webp" alt="Chazak: veículo" loading="lazy"><img srcset="assets/img/chazak-p28-640.webp 640w, assets/img/chazak-p28-1287.webp 1287w" sizes="100vw" class="wide rv zoom" style="--d:0.1s" src="assets/img/chazak-p28-1287.webp" alt="Chazak: encerramento" loading="lazy"></div>
   </article>
 </div></section>
 <aside class="case" style="--c:#b6f000" aria-label="Case Chazak"><div class="case-in">
@@ -942,7 +944,27 @@ const hFit=()=>{const room=innerHeight-120,wr=innerWidth*.92;hk.forEach(c=>{c.st
 const rp=document.querySelector('[data-rp]');const rpP=()=>{const r=rp.getBoundingClientRect(),pr=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));rp.style.setProperty('--p',Math.min(1,pr/0.8).toFixed(3))};
 const rsec=document.querySelector('[data-ring]'),ringEl=document.getElementById('ring'),rst=document.getElementById('ringst');let drag=0,vel=0,dragging=false,lx=0,spin=0;
 const RN=ringEl.children.length;const ring=ringEl;
-const ringSize=()=>{const cw=innerWidth<=820?Math.min(innerWidth*.72,(innerHeight-400)/1.55):Math.max(200,Math.min(560,innerWidth*0.34,(innerHeight-310)/1.5));const R=(cw/2)/Math.tan(Math.PI/RN)*1.04;ringEl.style.setProperty('--cw',cw+'px');ringEl.style.setProperty('--R',R+'px')};
+// tamanho do anel: o card da frente ocupa todo o espaço livre (entre o título e as setas/rodapé), sem cobrir nem cortar textos
+const ringSize=()=>{const vw=innerWidth,mob=vw<=820,cs=getComputedStyle(rst),hd=rst.querySelector('.hd'),nav=rst.querySelector('.ring-nav');
+  const padT=parseFloat(cs.paddingTop)||0,padB=parseFloat(cs.paddingBottom)||0,padX=parseFloat(cs.paddingLeft)||0;
+  const ars=[...ringEl.querySelectorAll('img')].map(i=>i.naturalWidth&&i.naturalHeight?i.naturalWidth/i.naturalHeight:.8).filter(a=>a<1);const ar=ars.length?Math.max(...ars):.8;
+  const F=1.3,P=1800,SIN=Math.sin(7*Math.PI/180);
+  const fit=(H,W)=>{let cw=300;for(let i=0;i<8;i++){const k=P/(P-.18*cw),wf=Math.min(1,(1.25-34/cw)*ar);cw=Math.min(H/(1.25*F*k),W/(F*k*wf))*.98}return cw};
+  const navH=mob?(nav?nav.offsetHeight:80):0,gap=mob?10:Math.min(24,innerHeight*.025);
+  const arrowsW=vw-2*(Math.max(vw*.06,24)+60+24);
+  // 1) título em cima, card embaixo
+  rst.classList.remove('ov');
+  let cw=fit(rst.clientHeight-padT-padB-(hd?hd.offsetHeight:0)-navH-gap*2, mob?vw-2*padX+8:arrowsW);
+  // 2) desktop: título no canto, card com a altura toda (só se sobrar lateral para o título)
+  if(!mob&&hd){rst.classList.add('ov');const side=hd.offsetWidth+padX+32;
+    const cwO=fit(rst.clientHeight-padT-padB-gap*2,Math.min(arrowsW,vw-2*side));
+    if(cwO>cw*1.04)cw=cwO;else rst.classList.remove('ov')}
+  cw=Math.max(110,cw);const R=(cw/2)/Math.tan(Math.PI/RN)*1.04;
+  // artes horizontais: nunca mais largas que o espaço útil
+  const usableW=mob?vw-2*padX:Math.min(arrowsW,rst.classList.contains('ov')?vw-2*(hd.offsetWidth+padX+32):arrowsW);ringEl.style.setProperty('--imw',(usableW/(F*P/(P-.18*cw))).toFixed(1)+'px');
+  ringEl.style.setProperty('--cw',cw.toFixed(1)+'px');ringEl.style.setProperty('--R',R.toFixed(1)+'px');ringEl.style.setProperty('--sh',(R*SIN).toFixed(1)+'px')};
+window.__ringSize=()=>ringSize();
+ringEl.querySelectorAll('img').forEach(i=>i.complete&&i.naturalWidth||i.addEventListener('load',()=>ringSize(),{once:true}));
 const ringP=()=>{const r=rsec.getBoundingClientRect(),pr=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));const stp=360/RN,t=0,n=Math.floor(t),fr=t-n,u=Math.min(1,Math.max(0,(fr-.3)/.4)),e=u*u*(3-2*u);const a=-(n+e)*stp+drag;ringEl.style.setProperty('--a',a.toFixed(2)+'deg');for(let i=0;i<RN;i++){let rel=((i*360/RN+a)%360+540)%360-180;const f=Math.pow(Math.max(0,Math.cos(rel*Math.PI/180)),6);const c=ringEl.children[i];c.style.setProperty('--s',(0.62+0.68*f).toFixed(3));c.style.setProperty('--b',(0.35+0.65*f).toFixed(3));c.style.setProperty('--f',f.toFixed(3));c.style.zIndex=Math.round(f*10)}};
 let d0=0,tgt=null,anim=0;const STP=360/RN;
 const goTo=tg=>{tgt=tg;if(anim)return;const sn=()=>{if(dragging){anim=0;return}drag+=(tgt-drag)*.16;ringP();if(Math.abs(tgt-drag)>.05)anim=requestAnimationFrame(sn);else{drag=tgt;ringP();anim=0}};anim=requestAnimationFrame(sn)};
@@ -953,7 +975,7 @@ const endDrag=()=>{if(!dragging)return;dragging=false;rst.classList.remove('drag
 if(Math.abs(mv)<3){const i=+rst.dataset.t;if(i>=0){let want=-i*STP;const diff=((want-drag)%360+540)%360-180;goTo(drag+diff);return}goTo(base);return}
 goTo(Math.abs(mv)>STP*.12?base+Math.sign(mv)*STP:base)};
 rst.addEventListener('pointerup',endDrag);rst.addEventListener('pointercancel',endDrag);
-ringSize();addEventListener('resize',ringSize);
+ringSize();addEventListener('resize',ringSize);addEventListener('load',ringSize);document.fonts&&document.fonts.ready.then(ringSize);
 const sc=document.querySelector('[data-scale]');const scale=()=>{const r=sc.getBoundingClientRect(),pr=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));sc.style.setProperty('--p',Math.min(1,pr/0.6).toFixed(3))};
 const topEl=document.querySelector('.top');let lastY=scrollY;
 let raf=0;const onScroll=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const y=scrollY;topEl.classList.toggle('solid',y>40);if(y>innerHeight*.6&&y>lastY+2)topEl.classList.add('hide');if(y<lastY-2||y<innerHeight*.6)topEl.classList.remove('hide');lastY=y;pins.forEach(lay);scale();fit();heroP();cviP();hP();rpP();ringP();telP();
@@ -1068,6 +1090,7 @@ body section{scroll-snap-align:start;scroll-snap-stop:normal}
 .st-t{opacity:clamp(0,calc(1 - var(--p,0)*7),1)!important}
 .reel .cap2{display:none!important}
 .rc figcaption{opacity:clamp(0,calc(var(--f,0)*1.6 - .6),1)}
+@media(max-width:820px){.rc img{max-height:calc(100% - 44px)!important}.rc figcaption{font-size:12px;line-height:1.25;padding-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}}
 @media(max-width:1000px){.tvs{gap:44px!important}}
 @media(max-width:820px){.cst .stage{max-height:62svh}.cst .sl .phone{height:min(52svh,470px)!important}.cst .cap{bottom:26px}}
 /* Capítulo 10: o anel só gira no toque */
@@ -1109,13 +1132,26 @@ if(sf&&sf.dataset.src){new IntersectionObserver((es,o)=>{if(es[0].isIntersecting
 const ring=document.getElementById('ring'),st=document.getElementById('ringst');
 if(ring&&st&&window.__ringGo){
   const nav=document.createElement('div');nav.className='ring-nav';nav.innerHTML='<button type="button" aria-label="Arte anterior">←</button><button type="button" aria-label="Próxima arte">→</button>';
-  st.appendChild(nav);const [b1,b2]=nav.querySelectorAll('button');
+  st.appendChild(nav);window.__ringSize&&window.__ringSize();const [b1,b2]=nav.querySelectorAll('button');
   b1.addEventListener('pointerdown',e=>e.stopPropagation());b2.addEventListener('pointerdown',e=>e.stopPropagation());
   b1.addEventListener('click',()=>__ringGo(-1));b2.addEventListener('click',()=>__ringGo(1));
 }
 })();
 </script>
 <style>
+/* Chazak no desktop: cada página do manual em tela cheia, vindo para a frente */
+@media(min-width:821px){
+.brands .br{grid-template-columns:1fr;gap:clamp(28px,4vh,48px)}
+.brands .br>div:first-child{display:grid;grid-template-columns:auto 1fr;column-gap:clamp(24px,4vw,64px);align-items:end;max-width:1100px}
+.brands .br>div:first-child .k{grid-column:1/-1}.brands .br>div:first-child h3{margin:0}.brands .br>div:first-child p:last-child{margin:0}
+.chz{max-width:none!important;width:100vw;margin-left:calc(50% - 50vw);display:grid;grid-template-columns:1fr!important;justify-items:center;gap:clamp(28px,5vh,64px)!important;padding-bottom:12px}
+.chz .wide{grid-column:auto!important}
+.chz>img,.chz>.shn{width:min(calc(100vw - 2*max(4vw,24px)),calc((100svh - 110px)*1287/909));aspect-ratio:1287/909;border-radius:14px;clip-path:none!important;transition:none!important;
+  transform:perspective(1200px) translateZ(calc((1 - var(--e,1))*-220px)) translateY(calc((1 - var(--e,1))*50px)) rotateX(calc((1 - var(--e,1))*10deg));opacity:calc(.15 + var(--e,1)*.85)}
+.chz>.shn img{width:100%;height:100%}
+.chz .lime{left:0;right:0;top:3%!important;height:min(24%,60svh)!important}
+.chz .tape{left:-4%;right:-4%}
+}
 /* ===== Portfólio 2.0 ===== */
 .brand{white-space:nowrap}
 .dnav .talk{padding:9px 16px;border-radius:99px;background:var(--li);color:#0a0a0b!important;font-weight:800;text-shadow:none}
@@ -1242,6 +1278,12 @@ document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey
     setTimeout(()=>['wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,quit,{capture:true,passive:true})),0);
     const fix=()=>{if(stop)return;const off=dest()-scrollY;if(Math.abs(off)>8&&n++<4){window.__snapBuild&&window.__snapBuild();go(dest(),false);setTimeout(fix,350)}else quit()};
     setTimeout(fix,650)})});})();
+</script>
+<script>
+// Chazak (desktop): progresso de entrada de cada página
+(()=>{if(matchMedia('(max-width:820px)').matches)return;const els=[...document.querySelectorAll('.chz>img,.chz>.shn')];if(!els.length)return;let raf=0;
+const up=()=>{raf=0;const H=innerHeight;els.forEach(el=>{const r=el.getBoundingClientRect();if(r.top>H*1.5||r.bottom<-H*.5)return;el.style.setProperty('--e',Math.min(1,Math.max(0,(H-r.top)/(H*.55))).toFixed(3))})};
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(up)},{passive:true});addEventListener('resize',up);up()})();
 </script>
 </body>
 </html>
