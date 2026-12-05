@@ -117,11 +117,13 @@
     let szR=fit('criativa', land?W*0.25:MAXW*0.52, 125*S);
     // retrato: o conjunto (cargo + nome/papéis) precisa caber acima da foto; em tablet de pé reduz proporcionalmente
     if(!land){ const est=szR*0.98*YS*4 + szN*0.24*3.6; const sc=Math.min(1,(H*0.35)/est); szN*=sc; szR*=sc; }
-    const wN=Math.max(tw('Fábinho',szN),tw('Amaral',szN));
-    const lineR=szR*0.98*YS, hR=lineR*4;
-    const wR=Math.max(...ROLE.map(s=>tw(s,szR)));
-    const lsc=(hR*0.96)/wN, thick=szN*1.72*lsc*0.92*YS, gap=szR*0.14;
-    const compW=thick+gap+wR, left=gx-compW/2;
+    // geometria do conjunto; o isótipo (acima do nome) vira uma coluna à esquerda quando o nome gira e entra na largura
+    const geo=()=>{ const wN=Math.max(tw('Fábinho',szN),tw('Amaral',szN)), lineR=szR*0.98*YS, hR=lineR*4, wR=Math.max(...ROLE.map(s=>tw(s,szR)));
+      const lsc=(hR*0.96)/wN, thick=szN*1.72*lsc*0.92*YS, gap=szR*0.14, lh=szN*0.34*YS, yL=szN*0.9*YS+lh*0.7;
+      const ext=Math.max(0,(yL+lh/2)*lsc-thick/2); return {wN,lineR,hR,wR,lsc,thick,gap,lh,yL,ext,compW:ext+thick+gap+wR}; };
+    let G=geo();
+    if(!land&&G.compW>W*0.94){ const sc=W*0.94/G.compW; szN*=sc; szR*=sc; G=geo(); }   // só se não couber: reduz tudo por igual
+    const {wN,lineR,hR,wR,lsc,thick,gap,lh:LH,yL:YL,ext}=G, compW=G.compW, left=gx-compW/2+ext;
     const k=eio((t-1.05)/0.55), corner=eio((t-3.0)/0.5);
     let erot=0,edx=0,edy=0,esc=1; const te=t-3.8; if(te>0){ const q=eiExpo(te/0.48); erot=q*-1.7; edx=q*-W*0.55; edy=q*H*0.45; esc=mix(1,0.55,q); }
     // ---- choque das fotos ----
@@ -145,7 +147,7 @@
         line('Fábinho',-szN*0.4*YS,szN,BLACK,t,0.05,{mode:'roll',stg:0.05});
         line('Amaral',szN*0.4*YS,szN,BLACK,t,0.4,{mode:'roll',stg:0.05});
         // isótipo discreto acima do nome: entra depois do nome, cai suave
-        { const la=eoExpo(clamp((t-0.55)/0.45)), lh=szN*0.34*YS; fal(0,-szN*0.4*YS-szN*0.52*YS-lh*0.85-(1-la)*lh*0.6,lh,BLACK,ACID,la*(land?1:1-clamp(k*2.5))); }
+        { const la=eoExpo(clamp((t-0.55)/0.45)); fal(0,-YL-(1-la)*LH*0.6,LH,BLACK,ACID,la); }
       p.restore();
       // cargo abaixo do nome: acompanha o conjunto (embaixo do nome; depois, embaixo dos papéis)
       { const ST=land?['Creative Director & Multidisciplinary Designer']:['Creative Director &','Multidisciplinary Designer'];
