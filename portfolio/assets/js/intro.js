@@ -86,6 +86,13 @@
     const roll=eio((t-1.75)/0.6);
     let rot=mix(0,-0.15,roll), sc=1, dx=0, dy=0;
     const te=t-2.75; if(te>0){ const q=eiExpo(te/0.5); rot+=q*-2.6; sc=mix(1,0.25,q); dx=q*-W*0.2; dy=q*H*0.65; }
+    // o cubo inclina as faces: no celular em pé a face de cima escapava pela esquerda.
+    // mede o contorno girado e, só se precisar, recentraliza e reduz o conjunto por igual (letra mantém a proporção)
+    if(roll>0){ const e=roll, wA=Math.max(tw('imaginação',sz),tw('identidade',sz)), wB=tw('movimento.',szB);
+      const hA=fh*mix(1,0.42,e), hB=fhB*e, shA=mix(0,0.9,e), shB=mix(-0.55,0,e), bS=mix(fh/2,-fhB/2,e), tp=bS-hA;
+      const pts=[]; for(const sx of [-1,1]){ pts.push([sx*wA/2-shA*hA,tp],[sx*wA/2,bS],[sx*wB/2,bS],[sx*wB/2+shB*hB,bS+hB]); }
+      const r0=mix(0,-0.15,roll), cr=Math.cos(r0), sr=Math.sin(r0), xs=pts.map(([x,y])=>x*cr-y*sr), mn=Math.min(...xs), mx=Math.max(...xs);
+      const k=Math.min(1,(W*0.92)/(mx-mn)); sc*=k; dx-=(mn+mx)/2*sc; }
     p.save(); p.translate(CX+dx,CY+dy); p.rotate(rot); p.scale(sc,sc);
     const fA=()=>{ line('imaginação',-gap/2,sz,BLACK,t,0.05,{mode:'drop'}); line('identidade',gap/2,sz,BLACK,t,0.72,{mode:'drop',stg:0.05}); };
     const fB=()=>{ p.save(); p.scale(1,SYB); line('movimento.',0,szB,BLACK,99,0); p.restore(); };
@@ -188,8 +195,18 @@
     p.restore();
     const ma=clamp((t-2.75)/0.4), szM=Math.round((land?30:40)*S);
     if(ma>0){ p.save(); p.globalAlpha=ma; font(szM,700); if('letterSpacing' in p)p.letterSpacing=(-0.03*szM).toFixed(1)+'px';
-      p.textAlign='center'; p.textBaseline='middle'; p.fillStyle=ACID;
-      p.fillText('Fábinho Amaral  ·  direção criativa',CX,py-szP*(0.5*YS)-szM*1.4);
+      p.textAlign='center'; p.textBaseline='middle';
+      // nome (maior, centralizado, mais acima) + cargo embaixo; depois "portfólio"
+      const RL= land? ['Creative Director & Multidisciplinary Designer'] : ['Creative Director &','Multidisciplinary Designer'];
+      font(10,400); const szC=Math.min(Math.round(szM*(land?0.9:1.08)), Math.floor(10*MAXW/Math.max(...RL.map(x=>p.measureText(x).width))));
+      const szNm=Math.min(Math.round(szM*(land?1.9:2.5)), fit('Fábinho Amaral',MAXW,999));
+      const yRoleEnd=py-szP*(0.5*YS)-szM*(land?2.2:2.6), yRole0=yRoleEnd-(RL.length-1)*szC*1.35, yName=yRole0-szC*0.9-szNm*0.85, lim=H*0.13+szNm*0.5, dn=Math.max(0,lim-yName);
+      const up=(1-eoExpo(ma))*szM*0.8;
+      p.fillStyle=ACID; font(szNm,700); if('letterSpacing' in p)p.letterSpacing=(-0.04*szNm).toFixed(1)+'px';
+      p.fillText('Fábinho Amaral',CX,yName+dn+up);
+      p.globalAlpha=ma*0.85; p.fillStyle=WHITE; font(szC,400); if('letterSpacing' in p)p.letterSpacing=(-0.02*szC).toFixed(1)+'px';
+      RL.forEach((x,i)=>p.fillText(x,CX,yRole0+dn*0.6+i*szC*1.35+up));
+      if('letterSpacing' in p)p.letterSpacing=(-0.03*szM).toFixed(1)+'px';
       p.globalAlpha=ma*0.8; p.fillStyle=WHITE; font(szM,400);
       const yS=py+(TL.length-1)*lh+szP*(0.5*YS)+szM*1.6;
       if(land) p.fillText('marcas com identidade. experiências com propósito.',CX,yS);
