@@ -753,6 +753,56 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
   </div>
 </section>
 
+<section class="wmc" id="worship-conference" aria-labelledby="wmc-t">
+  <p class="lab">Capítulo 3 · Identificar</p>
+  <h2 id="wmc-t" class="wmc-t">Worship Movement <span>Conference 2027</span></h2>
+  <div class="wmc-art" role="img" aria-label="Logo animado: worship MOVEMENT Conference 2027, janeiro de 2027">
+    <p class="wmc-date" aria-hidden="true"><span>Janeiro</span><i></i><span>2027</span></p>
+    <div class="wmc-logo" aria-hidden="true">
+      <img class="l1" src="assets/img/wmc-worship.webp" alt="" width="1639" height="796" loading="lazy" decoding="async">
+      <img class="l2" src="assets/img/wmc-movement.webp" alt="" width="1639" height="796" loading="lazy" decoding="async">
+      <img class="l3" src="assets/img/wmc-conference.webp" alt="" width="1596" height="290" loading="lazy" decoding="async">
+    </div>
+  </div>
+  <p class="wmc-cap">Worship Movement Conference 2027 · logo animado <a href="projetos/worship-movement/">ver o case →</a></p>
+</section>
+<style>
+.wmc{background:#0a0a0b;text-align:center;padding:clamp(64px,7vw,104px) max(4vw,16px) clamp(56px,6vw,90px);overflow:hidden}
+.wmc .lab{justify-content:center}
+.wmc-t{font-size:clamp(15px,1.4vw,19px);font-weight:700;letter-spacing:-.01em;margin:0 0 clamp(28px,5vw,64px);color:#d6d6d9}
+.wmc-t span{color:#8b8b90;font-weight:600}
+.wmc-art{width:min(100%,900px,(100svh - 400px)*1.6);margin:0 auto;position:relative}
+.wmc-date{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,34px);margin:0 0 clamp(26px,4vw,52px);font:italic 600 clamp(15px,2.2vw,30px)/1 var(--font,"Schibsted Grotesk",sans-serif);letter-spacing:.06em;text-transform:uppercase;color:#efe3d3}
+.wmc-date i{display:block;width:clamp(70px,15vw,170px);height:1.5px;background:#efe3d3;transform-origin:center}
+.wmc-logo{position:relative;aspect-ratio:1120/700;perspective:900px}
+.wmc-logo img{position:absolute;display:block;height:auto;max-width:none}
+.wmc-logo .l1,.wmc-logo .l2{left:1.25%;top:2.857%;width:96.88%}
+.wmc-logo .l3{left:2.5%;top:71%;width:94.9%;transform-origin:50% 0}
+.wmc-cap{margin:clamp(24px,4vw,44px) 0 0;font-size:14px;color:#8b8b90}
+.wmc-cap a{color:var(--li);font-weight:700;text-decoration:none;margin-left:6px}
+.wmc-cap a:hover{text-decoration:underline}
+@media (prefers-reduced-motion:no-preference){
+  .wmc.arm .l1,.wmc.arm .l2,.wmc.arm .l3,.wmc.arm .wmc-date span{opacity:0}
+  .wmc.arm .wmc-date i{transform:scaleX(0)}
+  .wmc.play .l1{animation:wmcDrop .75s cubic-bezier(.2,.85,.2,1) both}
+  .wmc.play .l2{animation:wmcMove .85s cubic-bezier(.16,1,.3,1) .32s both,wmcIdle 3.2s ease-in-out 1.6s infinite}
+  .wmc.play .l3{animation:wmcFold .9s cubic-bezier(.2,.9,.25,1.15) .78s both}
+  .wmc.play .wmc-date span:first-child{animation:wmcL .6s cubic-bezier(.2,.8,.2,1) 1.25s both}
+  .wmc.play .wmc-date span:last-child{animation:wmcR .6s cubic-bezier(.2,.8,.2,1) 1.25s both}
+  .wmc.play .wmc-date i{animation:wmcLine .7s cubic-bezier(.7,0,.2,1) 1.15s both}
+}
+@keyframes wmcDrop{0%{opacity:1;transform:translateY(-16%);clip-path:inset(0 0 100% 0)}100%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes wmcMove{0%{opacity:0;transform:translateX(26%) skewX(-14deg);filter:blur(16px)}60%{opacity:1}100%{opacity:1;transform:none;filter:none}}
+@keyframes wmcIdle{0%,100%{transform:none}50%{transform:translateX(.9%)}}
+@keyframes wmcFold{0%{opacity:0;transform:rotateX(-92deg)}55%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes wmcL{0%{opacity:0;transform:translateX(30%)}100%{opacity:1;transform:none}}
+@keyframes wmcR{0%{opacity:0;transform:translateX(-30%)}100%{opacity:1;transform:none}}
+@keyframes wmcLine{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+</style>
+<script>
+(()=>{const w=document.getElementById('worship-conference');if(!w||!('IntersectionObserver' in window))return;w.classList.add('arm');
+ new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&e.intersectionRatio>.3)w.classList.add('play');else if(!e.isIntersecting)w.classList.remove('play')}},{threshold:[0,.3]}).observe(w.querySelector('.wmc-art'))})();
+</script>
 <section class="ravi" id="ravi">
   <div class="cloud" style="--w:220px;top:12%;--t:38s;--dl:-6s"></div>
   <div class="cloud" style="--w:150px;top:34%;--t:30s;--dl:-20s"></div>
