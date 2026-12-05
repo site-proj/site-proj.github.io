@@ -217,13 +217,7 @@
   }
 
   // ===== CENA 4 · preto · BuildImpact + CTA =====
-  function s4(t){ YS=land?1:1.9;
-    const szA=fit('veja o',MAXW*0.6,200*S), szB=fit('trabalho',W*0.76,200*S), fh=Math.max(szA,szB)*1.2*YS;
-    const roll=eio((t-0.75)/0.55);
-    let rot=mix(0,-0.16,roll), sc=1, dx=0, dy=0; const te=t-1.65; if(te>0){ const q=eiExpo(te/0.5); rot+=q*2.9; sc=mix(1,0.2,q); dx=q*W*0.35; dy=q*-H*0.3; }
-    if(te<0.52){ p.save(); p.translate(CX+dx,CY+dy); p.rotate(rot); p.scale(sc,sc);
-      const fA=()=>line('veja o',0,szA,WHITE,t,0.05,{mode:'drop'}), fB=()=>line('trabalho',0,szB,ACID,99,0);
-      if(roll<=0) fA(); else box(fA,fB,fh,fh,roll); p.restore(); }
+  function s4(t){ YS=land?1:1.9; t+=1.7;   // sem o "veja o trabalho": a cena começa direto em "portfólio"
     // tela final: PORTFÓLIO em destaque + nome, área e apoio (CTAs em HTML)
     const TL=['portfólio'];   // o "além do óbvio" fica para o fim do Manifesto, sem repetir
     const szP=Math.min(...TL.map(s=>fit(s,MAXW,300*S)), H*(land?0.3:0.4)/(TL.length*0.98*YS)), lh=szP*(land?1:0.98)*YS;
@@ -239,7 +233,7 @@
   }
 
   // ---------- timeline + corte diagonal entre cenas ----------
-  const SC=[{d:3.4,bg:BLACK,f:s0},{d:3.45,bg:WHITE,f:s1},{d:3.25,bg:BLACK,f:s2},{d:4.4,bg:WHITE,f:s3},{d:4.0,bg:BLACK,f:s4,last:true}];
+  const SC=[{d:3.4,bg:BLACK,f:s0},{d:3.45,bg:WHITE,f:s1},{d:3.25,bg:BLACK,f:s2},{d:4.4,bg:WHITE,f:s3},{d:2.3,bg:BLACK,f:s4,last:true}];
   const TOTAL=SC.reduce((a,s)=>a+s.d,0), CTA_T=TOTAL-0.75;
   function at(t){ let a=0,i=0; for(;i<SC.length-1;i++){ if(t<a+SC[i].d)break; a+=SC[i].d; } return {i,tl:t-a}; }
   // tela dividida preto | verde: entra fechando, sai cada cor para um lado
