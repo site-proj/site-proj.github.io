@@ -155,12 +155,22 @@
     if(te<0.52){ p.save(); p.translate(CX+dx,CY+dy); p.rotate(rot); p.scale(sc,sc);
       const fA=()=>line('veja o',0,szA,WHITE,t,0.05,{mode:'drop'}), fB=()=>line('trabalho',0,szB,ACID,99,0);
       if(roll<=0) fA(); else box(fA,fB,fh,fh,roll); p.restore(); }
-    const szP=fit('portfólio',MAXW,300*S), py= CY-60*S;
-    const tw2=t-2.7, wob= tw2>0 ? -0.075*Math.sin(tw2*9)*Math.exp(-tw2*3.2) : 0;
-    p.save(); p.translate(CX,py); p.rotate(wob); line('portfólio',0,szP,WHITE,t,2.15,{mode:'drop',stg:0.06,dur:0.4}); p.restore();
-    const ma=clamp((t-2.9)/0.4);
-    if(ma>0){ p.save(); p.globalAlpha=ma*0.75; font(Math.round(30*S),400); if('letterSpacing' in p)p.letterSpacing=(-0.04*Math.round(30*S)).toFixed(1)+'px';
-      p.textAlign='center'; p.textBaseline='middle'; p.fillStyle=WHITE; p.fillText('Fábinho Amaral  ·  além do óbvio',CX,py-szP*(0.47*YS+(land?0.3:0.5)));
+    // tela final: ALÉM DO ÓBVIO em destaque + nome, área e apoio (CTAs em HTML)
+    const TL= land? ['além do óbvio.'] : ['além do','óbvio.'];
+    const szP=Math.min(...TL.map(s=>fit(s,MAXW,(land?230:300)*S)), H*(land?0.3:0.4)/(TL.length*0.98*YS)), lh=szP*(land?1:0.98)*YS;
+    const py= (land? CY-70*S : CY-H*0.07) - (TL.length-1)*lh/2;
+    const tw2=t-2.7, wob= tw2>0 ? -0.06*Math.sin(tw2*9)*Math.exp(-tw2*3.2) : 0;
+    p.save(); p.translate(CX,py+(TL.length-1)*lh/2); p.rotate(wob); p.translate(0,-(TL.length-1)*lh/2);
+      TL.forEach((s,k)=>line(s,k*lh,szP,WHITE,t,2.15+k*0.3,{mode:'drop',stg:0.05,dur:0.4,dot:ACID}));
+    p.restore();
+    const ma=clamp((t-2.75)/0.4), szM=Math.round((land?30:40)*S);
+    if(ma>0){ p.save(); p.globalAlpha=ma; font(szM,700); if('letterSpacing' in p)p.letterSpacing=(-0.03*szM).toFixed(1)+'px';
+      p.textAlign='center'; p.textBaseline='middle'; p.fillStyle=ACID;
+      p.fillText('Fábinho Amaral  ·  direção criativa',CX,py-szP*(0.5*YS)-szM*1.4);
+      p.globalAlpha=ma*0.8; p.fillStyle=WHITE; font(szM,400);
+      const yS=py+(TL.length-1)*lh+szP*(0.5*YS)+szM*1.6;
+      if(land) p.fillText('marcas com identidade. experiências com propósito.',CX,yS);
+      else { p.fillText('marcas com identidade.',CX,yS); p.fillText('experiências com propósito.',CX,yS+szM*1.35); }
       if('letterSpacing' in p)p.letterSpacing='0px'; p.restore(); }
   }
 
@@ -199,18 +209,19 @@
   }
 
   // ---------- controle (site) ----------
-  const cta=document.getElementById('intro-cta'), skip=document.getElementById('intro-skip');
+  const cta=document.getElementById('intro-cta'), acts=document.getElementById('intro-actions'), talk=document.getElementById('intro-talk'), skip=document.getElementById('intro-skip');
   let start=0, raf=0, elapsed=0, playing=false, lastBg='', ended=false;
   function paint(t){
     frame(t);
     const bg=SC[at(clamp(t,0,TOTAL-1e-4)).i].bg;
     if(bg!==lastBg){ root.style.background=bg; root.classList.toggle('dark',bg===BLACK); lastBg=bg; }
-    cta.classList.toggle('on', t>=CTA_T);
+    acts.classList.toggle('on', t>=CTA_T);
   }
   function tick(now){ if(!playing)return; elapsed=(now-start)/1000*SPEED; if(elapsed>=TOTAL){ paint(TOTAL); playing=false; ended=true; return; } paint(elapsed); raf=requestAnimationFrame(tick); }
   function done(){ playing=false; cancelAnimationFrame(raf); window.__introDone(); }
   skip.addEventListener('click',done);
   cta.addEventListener('click',e=>{ e.preventDefault(); done(); });
+  talk.addEventListener('click',()=>{ done(); });   // abre o WhatsApp e já libera o site por trás
   addEventListener('keydown',e=>{ if(e.key==='Escape'||(ended&&(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'||e.key==='PageDown'))) done(); });
   root.addEventListener('wheel',e=>{ if(ended&&e.deltaY>0) done(); },{passive:true});
   let ty=0; root.addEventListener('touchstart',e=>{ ty=e.touches[0].clientY; },{passive:true});
