@@ -754,9 +754,9 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
 </section>
 
 <section class="wmc" id="worship-conference" aria-labelledby="wmc-t">
-  <p class="lab">Capítulo 3 · Identificar</p>
-  <h2 id="wmc-t" class="wmc-t">Worship Movement <span>Conference 2027</span> <em class="wmc-soon">Em breve</em></h2>
-  <p class="wmc-sub">Identidade da próxima conferência, que ainda vai acontecer.</p>
+  <p class="wmc-soon">Vem aí</p>
+  <h2 id="wmc-t" class="wmc-t">Worship Movement <span>Conference 2027</span></h2>
+  <p class="wmc-sub">A próxima conferência ainda vai acontecer. A identidade já está pronta.</p>
   <div class="wmc-art" role="img" aria-label="Logo animado: worship MOVEMENT Conference 2027">
     <div class="wmc-logo" aria-hidden="true">
       <i class="glow"></i>
@@ -778,11 +778,6 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
       </div></div>
     </div>
   </div>
-  <a class="wmc-case" href="projetos/worship-movement/" data-ev="project_open" aria-label="Ver o case do Worship Movement de agosto, evento já realizado e diferente da Conference 2027: posts dos preletores, contagem regressiva, crachá e credencial">
-    <span class="wmc-thumbs" aria-hidden="true"><img class="wc wc1" src="assets/img/wm-leo-640.webp" alt="" width="640" height="800" loading="lazy" decoding="async"><img class="wc wc2" src="assets/img/wm-camila-640.webp" alt="" width="640" height="800" loading="lazy" decoding="async"><img class="wc wc3" src="assets/img/wm-1dia-640.webp" alt="" width="640" height="800" loading="lazy" decoding="async"><img class="wc wc4" src="assets/img/wm-hoje-640.webp" alt="" width="640" height="800" loading="lazy" decoding="async"><img class="wc wc5" src="assets/img/wm-cracha-640.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></span>
-    <span class="wmc-txt"><span class="wmc-k">Case anterior · evento já realizado</span><span class="wmc-l">Worship Movement de agosto, não a Conference 2027. 13 peças: posts dos preletores, contagem regressiva, crachá e credencial</span></span>
-    <span class="btn wmc-btn">Ver o case do evento realizado <span aria-hidden="true">→</span></span>
-  </a>
 </section>
 <style>
 .wmc{background:#0a0a0b;text-align:center;padding:clamp(96px,10vw,160px) max(4vw,16px) clamp(64px,7vw,110px);overflow:hidden}
@@ -790,7 +785,10 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
 .wmc-t{font-size:clamp(15px,1.4vw,19px);font-weight:700;letter-spacing:-.01em;margin:0 0 clamp(18px,3vw,36px);color:#d6d6d9}
 .wmc-t span{color:#8b8b90;font-weight:600}
 .wmc-t{margin-bottom:8px}
-.wmc-soon{display:inline-block;vertical-align:.12em;margin-left:8px;padding:3px 10px;border:1px solid var(--li);border-radius:999px;color:var(--li);font-style:normal;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.wmc-soon{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 14px;border:1px solid var(--li);border-radius:999px;color:var(--li);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.wmc-soon::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--li);animation:wmcDot 1.6s ease-in-out infinite}
+@keyframes wmcDot{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.wmc-soon::before{animation:none}}
 .wmc-sub{margin:0 0 clamp(18px,3vw,36px);font-size:clamp(13px,1.2vw,15px);color:#8b8b90}
 .wmc-art{width:min(100%,960px,(100svh - 300px)*1.6);margin:0 auto;position:relative}
 .wmc-logo{position:relative;aspect-ratio:1120/700;perspective:800px}
@@ -810,17 +808,6 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
 .wmc-logo .l3r .d1{transform:translateZ(-7px)}.wmc-logo .l3r .d2{transform:translateZ(-14px);filter:brightness(.3) sepia(1) saturate(9) hue-rotate(-28deg)}
 .wmc-logo .l3r .d3{transform:translateZ(-21px);filter:brightness(.2) sepia(1) saturate(9) hue-rotate(-28deg)}.wmc-logo .l3r .d4{transform:translateZ(-28px);filter:brightness(.12) sepia(1) saturate(9) hue-rotate(-28deg)}
 .wmc-logo .l3r .f{position:relative}
-.wmc-case{display:flex;flex-direction:column;align-items:center;gap:18px;margin:clamp(28px,4vw,48px) auto 0;max-width:720px;padding:clamp(22px,3vw,32px) clamp(18px,3vw,36px);border:1px solid #2a2a2e;border-radius:24px;background:linear-gradient(180deg,#141416,#0e0e10);color:inherit;text-decoration:none;transition:border-color .25s,transform .25s}
-.wmc-case:hover,.wmc-case:focus-visible{border-color:var(--li);transform:translateY(-3px)}
-.wmc-thumbs{display:flex;justify-content:center;height:clamp(96px,14vw,150px);padding-top:6px}
-.wmc-thumbs .wc{height:100%;width:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.55);margin:0 -10px;transition:transform .35s cubic-bezier(.16,1,.3,1)}
-.wmc-thumbs .wc1{transform:rotate(-9deg) translateY(10px)}.wmc-thumbs .wc2{transform:rotate(-4deg) translateY(2px)}.wmc-thumbs .wc3{position:relative;z-index:1;transform:translateY(-4px) scale(1.06)}.wmc-thumbs .wc4{transform:rotate(4deg) translateY(2px)}.wmc-thumbs .wc5{transform:rotate(9deg) translateY(10px)}
-.wmc-case:hover .wc1{transform:rotate(-14deg) translate(-14px,8px)}.wmc-case:hover .wc2{transform:rotate(-6deg) translate(-6px,-2px)}.wmc-case:hover .wc3{transform:translateY(-10px) scale(1.1)}.wmc-case:hover .wc4{transform:rotate(6deg) translate(6px,-2px)}.wmc-case:hover .wc5{transform:rotate(14deg) translate(14px,8px)}
-.wmc-txt{display:flex;flex-direction:column;gap:6px}
-.wmc-k{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--li)}
-.wmc-l{font-size:clamp(15px,1.5vw,18px);color:#d6d6d9;line-height:1.4}
-.wmc-btn{pointer-events:none}
-@media(max-width:520px){.wmc-thumbs .wc1,.wmc-thumbs .wc5{display:none}.wmc-thumbs .wc{margin:0 -8px}}
 @media (prefers-reduced-motion:no-preference){
   .wmc.arm .l1,.wmc.arm .mvC,.wmc.arm .l3{opacity:0}
   .wmc.play .wmc-logo{animation:wmcCam 1.3s cubic-bezier(.16,1,.3,1) both,wmcHit .45s linear 1.72s both}
@@ -924,6 +911,7 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
       <p class="lab rv">Capítulo 6 · Convocar</p>
       <h2 class="rv"><span class="mask"><span>Um post por voz,</span></span><span class="mask"><span style="--d:.1s">até o dia.</span></span></h2>
       <p class="rv hide-m" style="--d:.2s">Worship Movement. Campanha do movimento de louvor Nacional e Internacional: cada preletor confirmado ganha seu post, a contagem aperta e a equipe chega credenciada.</p>
+      <p class="acts rv wm-acts" style="--d:.25s"><a class="lnk" href="projetos/worship-movement/" data-ev="project_open">Ver case completo <span aria-hidden="true">→</span></a></p>
       <div class="cap" id="capC" aria-live="polite"></div>
       <div class="count" id="cntC"></div>
     </div>
