@@ -113,9 +113,12 @@
   const ROLE=['direção','criativa','motion','design'];
   function s3(t){ YS=land?1:1.5;
     const gx= land? W*0.33 : CX, gy= land? CY : H*0.29;
-    const szN=fit('Fábinho', land?W*0.4:MAXW, 175*S);
+    let szN=fit('Fábinho', land?W*0.4:MAXW, 175*S);
+    let szR=fit('criativa', land?W*0.25:MAXW*0.52, 125*S);
+    // retrato: o conjunto (cargo + nome/papéis) precisa caber acima da foto; em tablet de pé reduz proporcionalmente
+    if(!land){ const est=szR*0.98*YS*4 + szN*0.24*3.6; const sc=Math.min(1,(H*0.35)/est); szN*=sc; szR*=sc; }
     const wN=Math.max(tw('Fábinho',szN),tw('Amaral',szN));
-    const szR=fit('criativa', land?W*0.25:MAXW*0.52, 125*S), lineR=szR*0.98*YS, hR=lineR*4;
+    const lineR=szR*0.98*YS, hR=lineR*4;
     const wR=Math.max(...ROLE.map(s=>tw(s,szR)));
     const lsc=(hR*0.96)/wN, thick=szN*1.72*lsc*0.92*YS, gap=szR*0.14;
     const compW=thick+gap+wR, left=gx-compW/2;
@@ -144,6 +147,18 @@
         // isótipo discreto acima do nome: entra depois do nome, cai suave
         { const la=eoExpo(clamp((t-0.55)/0.45)), lh=szN*0.34*YS; fal(0,-szN*0.4*YS-szN*0.52*YS-lh*0.85-(1-la)*lh*0.6,lh,BLACK,ACID,la*(land?1:1-clamp(k*2.5))); }
       p.restore();
+      // cargo abaixo do nome: acompanha o conjunto (embaixo do nome; depois, embaixo dos papéis)
+      { const ST=land?['Creative Director & Multidisciplinary Designer']:['Creative Director &','Multidisciplinary Designer'];
+        const maxS=land?Math.min(compW*1.15,MAXW):MAXW*0.92; font(10,400); const w10=Math.max(...ST.map(x=>p.measureText(x).width));
+        const szS=Math.min(szN*(land?0.17:0.24), 10*maxS/w10), sa=eoExpo(clamp((t-0.7)/0.4));
+        const drop=(1-sa)*szS*0.6;
+        // paisagem: desliza de baixo do nome para baixo dos papéis; retrato: troca para cima do conjunto (embaixo fica o retrato)
+        const spots= land ? [[gy+mix(szN*0.98*YS, hR*0.56, k)+szS*0.9, 1]]
+                          : [[gy+szN*0.98*YS+szS*0.9, 1-clamp(k*2)], [gy-hR*0.5-szS*(ST.length*1.3+0.8), clamp(k*2-1)]];
+        if(sa>0){ p.save(); font(szS,400); p.fillStyle=BLACK; p.textAlign='center'; p.textBaseline='middle';
+          if('letterSpacing' in p)p.letterSpacing=(-0.02*szS).toFixed(1)+'px';
+          spots.forEach(([y,al])=>{ if(al<=0)return; p.globalAlpha=sa*0.82*al; ST.forEach((x,i)=>p.fillText(x,gx,y+drop+i*szS*1.3)); });
+          if('letterSpacing' in p)p.letterSpacing='0px'; p.restore(); } }
       p.save(); p.translate(left+thick+gap,gy); p.transform(1,-corner*0.13,0,1,0,0);
         ROLE.forEach((s,i)=>line(s,(i-1.5)*lineR,szR,BLACK,t,1.45+i*0.2,{mode:'roll',stg:0.035,align:'left',dur:0.36}));
       p.restore();
