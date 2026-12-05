@@ -29,6 +29,10 @@
   function tw(s,sz){ font(sz); return p.measureText(s).width+TRK*sz*(s.length-1); }
   function fit(s,maxW,cap){ const w=tw(s,cap); return w>maxW?Math.floor(cap*maxW/w):cap; }
 
+  // ---------- isótipo faL. (vetor; 979×405) ----------
+  const FAL=new Path2D('M0,134h55v-8C55,56,104,0,170,0h435v93H210c-20,0-35,15-35,41h350c46,0,74,27,74,65v110h23V0h107v309h133v96H289c-45,0-73-26-73-67v-25c0-38,33-64,73-64h198v-31H175v187H55v-187H0v-84ZM331,304h156v38h-156v-38Z');
+  function fal(cx,cy,h,col,dot,a=1){ if(a<=0||h<=0)return; const s=h/405; p.save(); p.globalAlpha*=a; p.translate(cx-979*s/2,cy-h/2); p.scale(s,s); p.fillStyle=col; p.fill(FAL,'evenodd'); p.fillStyle=dot; p.fillRect(883,309,96,96); p.restore(); }
+
   // ---------- letra a letra (drop / pop / roll) ----------
   function line(s,y,sz,col,t,t0,o={}){
     const stg=o.stg??0.055, dur=o.dur??0.42, mode=o.mode||'drop', align=o.align||'center';
@@ -137,6 +141,8 @@
       p.save(); p.translate(nx,gy); p.transform(1,corner*0.17,0,1,0,0); p.rotate(nr); p.scale(ns,ns);
         line('Fábinho',-szN*0.4*YS,szN,BLACK,t,0.05,{mode:'roll',stg:0.05});
         line('Amaral',szN*0.4*YS,szN,BLACK,t,0.4,{mode:'roll',stg:0.05});
+        // isótipo discreto acima do nome: entra depois do nome, cai suave
+        { const la=eoExpo(clamp((t-0.55)/0.45)), lh=szN*0.34*YS; fal(0,-szN*0.4*YS-szN*0.52*YS-lh*0.85-(1-la)*lh*0.6,lh,BLACK,ACID,la*(land?1:1-clamp(k*2.5))); }
       p.restore();
       p.save(); p.translate(left+thick+gap,gy); p.transform(1,-corner*0.13,0,1,0,0);
         ROLE.forEach((s,i)=>line(s,(i-1.5)*lineR,szR,BLACK,t,1.45+i*0.2,{mode:'roll',stg:0.035,align:'left',dur:0.36}));
