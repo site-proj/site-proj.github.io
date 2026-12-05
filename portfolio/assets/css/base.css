@@ -1,5 +1,5 @@
 /* Fábinho Amaral · base mobile-first. Estilos base = celular; @media (min-width) cresce. */
-:root{--bk:#0a0a0b;--g1:#141416;--g2:#1f1f23;--g3:#8b8b93;--tx:#c9c9cc;--ink:#f2f2f0;--or:#ec4d01;--bl:#3d7bff;--li:#b6f000;--pad:20px;--r:20px;--font:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--disp:"Archivo Black","Arial Black",var(--font)}
+:root{--bk:#0a0a0b;--g1:#141416;--g2:#1f1f23;--g3:#8b8b93;--tx:#c9c9cc;--ink:#f2f2f0;--or:#ec4d01;--bl:#3d7bff;--li:#00e5c3;--pad:20px;--r:20px;--font:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--disp:"Archivo Black","Arial Black",var(--font)}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bk);color:var(--ink);font:400 17px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
