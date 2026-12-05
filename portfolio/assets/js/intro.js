@@ -146,12 +146,32 @@
     const cap=szB*0.74*YS, lsc=cap/wA, thick=szA*lsc*0.8*YS, gap=szB*0.09;
     const compW=thick+gap+wB, left=CX-compW/2;
     const k=eio((t-0.8)/0.65);
-    let erot=0,esc=1,edx=0; const te=t-2.55; if(te>0){ const q=eiExpo(te/0.5); erot=q*3.4; esc=mix(1,0.12,q); edx=q*W*0.08; }
+    // complemento: "além do óbvio." vira "o óbvio é só o começo." (o "óbvio" e o ponto são reaproveitados)
+    const PH=2.4, m=eio((t-PH)/0.5), gone=eio((t-PH)/0.35);
+    const off=(str,sz)=> str? tw(str,sz)+TRK*sz : 0;
+    const L= land? ['o óbvio é','só o começo.'] : ['o óbvio','é só o','começo.'];
+    const szF=Math.min(fit(L.reduce((a,x)=>tw(x,szB)>tw(a,szB)?x:a),MAXW*0.94,szB), H*(land?0.62:0.7)/(L.length*0.95*YS)), lhF=szF*0.95*YS;
+    const yF=i=>CY+(i-(L.length-1)/2)*lhF, xF=i=>CX-tw(L[i],szF)/2;
+    let erot=0,esc=1,edx=0; const te=t-(PH+1.3); if(te>0){ const q=eiExpo(te/0.5); erot=q*3.4; esc=mix(1,0.12,q); edx=q*W*0.08; }
     const tw2=t-1.95, wob= tw2>0 ? 0.08*Math.sin(tw2*6.5)*Math.exp(-tw2*0.9) : 0;
     p.save(); p.translate(CX+edx,CY); p.rotate(erot+wob); p.scale(esc,esc); p.translate(-CX,-CY);
       const lx=mix(CX,left+thick/2,k), lr=-k*(Math.PI*2+Math.PI/2), ls=mix(1,lsc,k);
-      p.save(); p.translate(lx,CY); p.rotate(lr); p.scale(ls,ls); line('além do',0,szA,WHITE,t,0.05,{mode:'pop',stg:0.06}); p.restore();
-      p.save(); p.translate(left+thick+gap,CY); line('óbvio.',0,szB,WHITE,t,1.2,{mode:'pop',stg:0.07,align:'left',dur:0.45,dot:ACID}); p.restore();
+      if(gone<1){ p.save(); p.globalAlpha=1-gone; p.translate(lx,CY+gone*szB*0.12*YS); p.rotate(lr); p.scale(ls,ls); line('além do',0,szA,WHITE,t,0.05,{mode:'pop',stg:0.06}); p.restore(); p.globalAlpha=1; }
+      if(t<PH){ p.save(); p.translate(left+thick+gap,CY); line('óbvio.',0,szB,WHITE,t,1.2,{mode:'pop',stg:0.07,align:'left',dur:0.45,dot:ACID}); p.restore(); }
+      else {
+        // "óbvio" desliza e se ajusta ao seu lugar na frase
+        const x0=left+thick+gap, x1=xF(0)+off('o ',szF), sc=mix(1,szF/szB,m);
+        p.save(); p.translate(mix(x0,x1,m),mix(CY,yF(0),m)); p.scale(sc,sc); line('óbvio',0,szB,WHITE,99,0,{align:'left'}); p.restore();
+        // o ponto turquesa sai do "óbvio." e vai fechar o "começo."
+        const li=L.length-1, cx0=xF(li)+(land?off('só o ',szF):0), d0x=x0+off('óbvio',szB), d1x=cx0+off('começo',szF), dq=eoExpo((t-(PH+0.2))/0.75), dsc=mix(1,szF/szB,dq);
+        p.save(); p.translate(mix(d0x,d1x,dq),mix(CY,yF(li),dq)+Math.sin(Math.PI*dq)*-lhF*0.35); p.scale(dsc,dsc); line('.',0,szB,ACID,99,0,{align:'left'}); p.restore();
+        // entrada breve das palavras novas
+        p.save(); p.translate(xF(0),yF(0)); line('o',0,szF,WHITE,t,PH+0.3,{mode:'pop',align:'left',dur:0.35}); p.restore();
+        if(land){ p.save(); p.translate(xF(0)+off('o óbvio ',szF),yF(0)); line('é',0,szF,WHITE,t,PH+0.38,{mode:'drop',align:'left',dur:0.35}); p.restore();
+          p.save(); p.translate(xF(1),yF(1)); line('só o',0,szF,WHITE,t,PH+0.44,{mode:'drop',stg:0.04,align:'left',dur:0.35}); p.restore(); }
+        else { p.save(); p.translate(xF(1),yF(1)); line('é só o',0,szF,WHITE,t,PH+0.38,{mode:'drop',stg:0.04,align:'left',dur:0.35}); p.restore(); }
+        p.save(); p.translate(cx0,yF(li)); line('começo',0,szF,ACID,t,PH+0.55,{mode:'drop',stg:0.045,align:'left',dur:0.38}); p.restore();
+      }
     p.restore();
   }
 
@@ -233,7 +253,7 @@
   }
 
   // ---------- timeline + corte diagonal entre cenas ----------
-  const SC=[{d:3.4,bg:BLACK,f:s0},{d:3.45,bg:WHITE,f:s1},{d:3.25,bg:BLACK,f:s2},{d:4.4,bg:WHITE,f:s3},{d:2.3,bg:BLACK,f:s4,last:true}];
+  const SC=[{d:3.4,bg:BLACK,f:s0},{d:3.45,bg:WHITE,f:s1},{d:4.45,bg:BLACK,f:s2},{d:4.4,bg:WHITE,f:s3},{d:2.3,bg:BLACK,f:s4,last:true}];
   const TOTAL=SC.reduce((a,s)=>a+s.d,0), CTA_T=TOTAL-0.75;
   function at(t){ let a=0,i=0; for(;i<SC.length-1;i++){ if(t<a+SC[i].d)break; a+=SC[i].d; } return {i,tl:t-a}; }
   // tela dividida preto | verde: entra fechando, sai cada cor para um lado
