@@ -1,0 +1,239 @@
+(() => {
+  const root=document.getElementById('intro'); if(!root||!window.__intro||window.__introOver)return;
+  // ---------- palco: 16:9 no desktop, 9:16 no celular ----------
+  const c=document.getElementById('intro-c'), g=c.getContext('2d',{alpha:false});
+  const land = innerWidth >= innerHeight;
+  const clamp0=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const AR=(root.clientWidth||innerWidth)/(root.clientHeight||innerHeight);  // palco no formato exato da tela (sem faixas)
+  const W = land?Math.round(1080*clamp0(AR,1.33,2.4)):1080, H = land?1080:Math.round(1080/clamp0(AR,0.42,0.75)); c.width=W; c.height=H;
+  // encaixe exato (contain) calculado aqui: nada de esticar/achatar em navegador nenhum
+  function fitCanvas(){ const vw=root.clientWidth||innerWidth, vh=root.clientHeight||innerHeight, k=Math.min(vw/W,vh/H);
+    c.style.width=(W*k)+'px'; c.style.height=(H*k)+'px'; c.style.left=((vw-W*k)/2)+'px'; c.style.top=((vh-H*k)/2)+'px'; }
+  fitCanvas(); addEventListener('resize',fitCanvas);
+  const L=document.createElement('canvas'); L.width=W; L.height=H; const p=L.getContext('2d',{alpha:false});
+  const S=Math.min(W,H)/1080, CX=W/2, CY=H/2, MAXW=W*0.84; let YS=1;  // celular: tipo alto/condensado
+  const ACID='#d4ff3a';
+  const WHITE='#f5f5f2', BLACK='#0a0a0a';
+  const F='"Space Mono", ui-monospace, monospace';
+
+  // ---------- easing ----------
+  const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), mix=(a,b,x)=>a+(b-a)*x;
+  const eoExpo=x=>{x=clamp(x);return x>=1?1:1-Math.pow(2,-10*x)};
+  const eiExpo=x=>{x=clamp(x);return x<=0?0:Math.pow(2,10*x-10)};
+  const eoBack=(x,s=1.7)=>{x=clamp(x);const c3=s+1;return 1+c3*Math.pow(x-1,3)+s*Math.pow(x-1,2)};
+  const eio=x=>{x=clamp(x);return x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2};
+
+  function font(sz,wt=700){ p.font=`${wt} ${sz}px ${F}`; }
+  const TRK=-0.085, BOLD=0;  // BOLD: engrossa o traço (fração do tamanho)
+   // espaçamento -20
+  function tw(s,sz){ font(sz); return p.measureText(s).width+TRK*sz*(s.length-1); }
+  function fit(s,maxW,cap){ const w=tw(s,cap); return w>maxW?Math.floor(cap*maxW/w):cap; }
+
+  // ---------- letra a letra (drop / pop / roll) ----------
+  function line(s,y,sz,col,t,t0,o={}){
+    const stg=o.stg??0.055, dur=o.dur??0.42, mode=o.mode||'drop', align=o.align||'center';
+    font(sz); p.textBaseline='middle'; p.textAlign='left';
+    const total=p.measureText(s).width+TRK*sz*(s.length-1);
+    let x = align==='center' ? -total/2 : align==='left' ? 0 : -total;
+    for(let i=0;i<s.length;i++){
+      const ch=s[i], cw=p.measureText(ch).width, lt=t-(t0+i*stg);
+      if(lt>0){
+        const e=eoBack(lt/dur,1.5), a=clamp(lt/0.05);
+        let dx=0,dy=0,sc=1,rot=0;
+        if(mode==='drop'){ dy=(1-e)*-sz*1.1; sc=mix(1.7,1,eoExpo(lt/dur)); }
+        else if(mode==='pop'){ sc=mix(0.15,1,e); dy=(1-e)*sz*0.25; }
+        else if(mode==='roll'){ dx=(1-e)*sz*1.0; rot=(1-eoExpo(lt/dur))*1.6; }
+        p.save(); p.globalAlpha=a; p.translate(x+cw/2+dx, y+dy); if(rot)p.rotate(rot); p.scale(sc,sc*YS);
+        p.fillStyle=(ch==='.'&&o.dot)?o.dot:col; p.fillText(ch,-cw/2,0);
+        if(BOLD){ p.strokeStyle=p.fillStyle; p.lineWidth=sz*BOLD; p.lineJoin='round'; p.strokeText(ch,-cw/2,0); } p.restore();
+      }
+      x+=cw+TRK*sz;
+    }
+    return total;
+  }
+
+  // ---------- cubo 3D: face A sobe pro topo, face B entra na frente ----------
+  function face(top,h,fh,sh,anchorBottom,fn){
+    if(h<0.5)return; p.save(); p.translate(anchorBottom?-sh*h:0, top); p.transform(1,0,sh,1,0,0); p.scale(1,h/fh); p.translate(0,fh/2); fn(); p.restore();
+  }
+  function box(fA,fB,fhA,fhB,e){
+    const hA=fhA*mix(1,0.42,e), hB=fhB*e, shA=mix(0,0.9,e), shB=mix(-0.55,0,e);
+    const bStart=mix(fhA/2,-fhB/2,e), top=bStart-hA;
+    face(top,hA,fhA,shA,true,fA); face(bStart,hB,fhB,shB,false,fB);
+  }
+
+  // ---------- foto ----------
+  const figImg=new Image(); figImg.src='../../assets/img/intro-cruzado.webp';      // braços cruzados
+  const fig2Img=new Image(); fig2Img.src='../../assets/img/intro-aberto.webp'; // braços abertos
+  let fig=figImg, fig2=fig2Img;
+  // base da foto dissolve (sem corte seco)
+  function fadeBottom(img,frac){ if(!img.naturalWidth)return img; const cv=document.createElement('canvas'); cv.width=img.naturalWidth; cv.height=img.naturalHeight; const x=cv.getContext('2d'); x.drawImage(img,0,0);
+    x.globalCompositeOperation='destination-out'; const y0=cv.height*(1-frac), gr=x.createLinearGradient(0,y0,0,cv.height); gr.addColorStop(0,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(0,0,0,1)'); x.fillStyle=gr; x.fillRect(0,y0,cv.width,cv.height-y0); return cv; }
+  function photo(img,cx,bottom,h,a,rot=0,sc=1,bright=1){
+    const iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height; if(!iw||a<=0)return; const w=h*iw/ih;
+    p.save(); p.globalAlpha=clamp(a); p.translate(cx,bottom-h/2); if(rot)p.rotate(rot); if(sc!==1)p.scale(sc,sc);
+    if(bright!==1)p.filter=`brightness(${bright.toFixed(2)})`; p.drawImage(img,-w/2,-h/2,w,h); p.restore();
+  }
+
+  // ===== CENA 1 · branco · Ricochet + cubo =====
+  function s1(t){ YS=land?1:2.1;
+    const sz=fit('imaginação',MAXW,200*S), gap=sz*1.0*YS, fh=gap*2;
+    const szB=fit('movimento.',MAXW*0.94,999), SYB=1.45, fhB=szB*0.8*SYB*YS;
+    const roll=eio((t-1.75)/0.6);
+    let rot=mix(0,-0.15,roll), sc=1, dx=0, dy=0;
+    const te=t-2.75; if(te>0){ const q=eiExpo(te/0.5); rot+=q*-2.6; sc=mix(1,0.25,q); dx=q*-W*0.2; dy=q*H*0.65; }
+    p.save(); p.translate(CX+dx,CY+dy); p.rotate(rot); p.scale(sc,sc);
+    const fA=()=>{ line('imaginação',-gap/2,sz,BLACK,t,0.05,{mode:'drop'}); line('identidade',gap/2,sz,BLACK,t,0.72,{mode:'drop',stg:0.05}); };
+    const fB=()=>{ p.save(); p.scale(1,SYB); line('movimento.',0,szB,BLACK,99,0); p.restore(); };
+    if(roll<=0) fA(); else box(fA,fB,fh,fhB,roll);
+    p.restore();
+  }
+
+  // ===== CENA 2 · preto · TwistReveal =====
+  function s2(t){ YS=land?1:2.3;
+    const szA=fit('além do',MAXW*0.7,150*S), szB=fit('óbvio.',land?W*0.62:MAXW*0.78,340*S);
+    const wA=tw('além do',szA), wB=tw('óbvio.',szB);
+    const cap=szB*0.74*YS, lsc=cap/wA, thick=szA*lsc*0.8*YS, gap=szB*0.09;
+    const compW=thick+gap+wB, left=CX-compW/2;
+    const k=eio((t-0.8)/0.65);
+    let erot=0,esc=1,edx=0; const te=t-2.55; if(te>0){ const q=eiExpo(te/0.5); erot=q*3.4; esc=mix(1,0.12,q); edx=q*W*0.08; }
+    const tw2=t-1.95, wob= tw2>0 ? 0.08*Math.sin(tw2*6.5)*Math.exp(-tw2*0.9) : 0;
+    p.save(); p.translate(CX+edx,CY); p.rotate(erot+wob); p.scale(esc,esc); p.translate(-CX,-CY);
+      const lx=mix(CX,left+thick/2,k), lr=-k*(Math.PI*2+Math.PI/2), ls=mix(1,lsc,k);
+      p.save(); p.translate(lx,CY); p.rotate(lr); p.scale(ls,ls); line('além do',0,szA,WHITE,t,0.05,{mode:'pop',stg:0.06}); p.restore();
+      p.save(); p.translate(left+thick+gap,CY); line('óbvio.',0,szB,WHITE,t,1.2,{mode:'pop',stg:0.07,align:'left',dur:0.45,dot:ACID}); p.restore();
+    p.restore();
+  }
+
+  // ===== CENA 3 · branco · RollingOut + foto =====
+  const ROLE=['direção','criativa','motion','design'];
+  function s3(t){ YS=land?1:1.5;
+    const gx= land? W*0.33 : CX, gy= land? CY : H*0.29;
+    const szN=fit('Fábinho', land?W*0.4:MAXW, 175*S);
+    const wN=Math.max(tw('Fábinho',szN),tw('Amaral',szN));
+    const szR=fit('criativa', land?W*0.25:MAXW*0.52, 125*S), lineR=szR*0.98*YS, hR=lineR*4;
+    const wR=Math.max(...ROLE.map(s=>tw(s,szR)));
+    const lsc=(hR*0.96)/wN, thick=szN*1.72*lsc*0.92*YS, gap=szR*0.14;
+    const compW=thick+gap+wR, left=gx-compW/2;
+    const k=eio((t-1.05)/0.55), corner=eio((t-3.0)/0.5);
+    let erot=0,edx=0,edy=0,esc=1; const te=t-3.8; if(te>0){ const q=eiExpo(te/0.48); erot=q*-1.7; edx=q*-W*0.55; edy=q*H*0.45; esc=mix(1,0.55,q); }
+    // ---- choque das fotos ----
+    const HIT=2.6, dt=t-HIT;
+    const shake= dt>0 ? 16*S*Math.exp(-dt*16)*Math.sin(dt*95) : 0;          // tranco de câmera
+    p.save(); p.translate(shake, shake*0.6);
+    const px= land? W*0.77 : CX, ph= land? H*0.95 : H*0.54, pb= H;
+    // A (cruzado): sobe, e no impacto estoura em luz e é arremessado
+    const pe=eoBack((t-0.25)/0.7,1.15), pa=clamp((t-0.25)/0.12);
+    if(dt<0.45){ const kk= dt>0 ? eoExpo(dt/0.32) : 0;
+      photo(fig, px - kk*W*0.16, pb+(1-pe)*ph*0.8 - kk*H*0.06, ph, pa*(1-kk), -kk*0.4, 1+kk*0.18, 1+kk*14); }
+    // B (aberto): entra voando acelerando, bate, recua e assenta; depois sai
+    if(t>2.3){ const q=clamp((t-2.3)/(HIT-2.3)), start=W+ph*0.6;
+      let bx = dt<0 ? mix(start, px-W*0.02, Math.pow(q,2.6)) : px - W*0.02*Math.exp(-dt*9)*Math.cos(dt*20);
+      let brot = dt<0 ? mix(0.25,0,q) : 0.05*Math.exp(-dt*7)*Math.sin(dt*16);
+      const tp=t-3.8; if(tp>0) bx+=eiExpo(tp/0.45)*W*0.75;
+      photo(fig2, bx, pb, ph, 1, brot); }
+    p.save(); p.translate(gx+edx,gy+edy); p.rotate(erot); p.scale(esc,esc); p.translate(-gx,-gy);
+      const nx=mix(gx,left+thick/2,k), nr=-k*Math.PI/2, ns=mix(1,lsc,k);
+      p.save(); p.translate(nx,gy); p.transform(1,corner*0.17,0,1,0,0); p.rotate(nr); p.scale(ns,ns);
+        line('Fábinho',-szN*0.4*YS,szN,BLACK,t,0.05,{mode:'roll',stg:0.05});
+        line('Amaral',szN*0.4*YS,szN,BLACK,t,0.4,{mode:'roll',stg:0.05});
+      p.restore();
+      p.save(); p.translate(left+thick+gap,gy); p.transform(1,-corner*0.13,0,1,0,0);
+        ROLE.forEach((s,i)=>line(s,(i-1.5)*lineR,szR,BLACK,t,1.45+i*0.2,{mode:'roll',stg:0.035,align:'left',dur:0.36}));
+      p.restore();
+    p.restore();
+    p.restore(); // tranco
+    // flash do impacto (estoura em branco e some)
+    if(dt>0 && dt<0.35){ p.save(); p.setTransform(1,0,0,1,0,0); p.globalAlpha=0.95*Math.exp(-dt*12); p.fillStyle= dt<0.07 ? ACID : '#ffffff'; p.fillRect(0,0,W,H); p.restore(); }
+  }
+
+  // ===== CENA 4 · preto · BuildImpact + CTA =====
+  function s4(t){ YS=land?1:1.9;
+    const szA=fit('veja o',MAXW*0.6,200*S), szB=fit('trabalho',W*0.76,200*S), fh=Math.max(szA,szB)*1.2*YS;
+    const roll=eio((t-0.75)/0.55);
+    let rot=mix(0,-0.16,roll), sc=1, dx=0, dy=0; const te=t-1.65; if(te>0){ const q=eiExpo(te/0.5); rot+=q*2.9; sc=mix(1,0.2,q); dx=q*W*0.35; dy=q*-H*0.3; }
+    if(te<0.52){ p.save(); p.translate(CX+dx,CY+dy); p.rotate(rot); p.scale(sc,sc);
+      const fA=()=>line('veja o',0,szA,WHITE,t,0.05,{mode:'drop'}), fB=()=>line('trabalho',0,szB,ACID,99,0);
+      if(roll<=0) fA(); else box(fA,fB,fh,fh,roll); p.restore(); }
+    // tela final: ALÉM DO ÓBVIO em destaque + nome, área e apoio (CTAs em HTML)
+    const TL= land? ['além do óbvio.'] : ['além do','óbvio.'];
+    const szP=Math.min(...TL.map(s=>fit(s,MAXW,(land?230:300)*S)), H*(land?0.3:0.4)/(TL.length*0.98*YS)), lh=szP*(land?1:0.98)*YS;
+    const py= (land? CY-70*S : CY-H*0.07) - (TL.length-1)*lh/2;
+    const tw2=t-2.7, wob= tw2>0 ? -0.06*Math.sin(tw2*9)*Math.exp(-tw2*3.2) : 0;
+    p.save(); p.translate(CX,py+(TL.length-1)*lh/2); p.rotate(wob); p.translate(0,-(TL.length-1)*lh/2);
+      TL.forEach((s,k)=>line(s,k*lh,szP,WHITE,t,2.15+k*0.3,{mode:'drop',stg:0.05,dur:0.4,dot:ACID}));
+    p.restore();
+    const ma=clamp((t-2.75)/0.4), szM=Math.round((land?30:40)*S);
+    if(ma>0){ p.save(); p.globalAlpha=ma; font(szM,700); if('letterSpacing' in p)p.letterSpacing=(-0.03*szM).toFixed(1)+'px';
+      p.textAlign='center'; p.textBaseline='middle'; p.fillStyle=ACID;
+      p.fillText('Fábinho Amaral  ·  direção criativa',CX,py-szP*(0.5*YS)-szM*1.4);
+      p.globalAlpha=ma*0.8; p.fillStyle=WHITE; font(szM,400);
+      const yS=py+(TL.length-1)*lh+szP*(0.5*YS)+szM*1.6;
+      if(land) p.fillText('marcas com identidade. experiências com propósito.',CX,yS);
+      else { p.fillText('marcas com identidade.',CX,yS); p.fillText('experiências com propósito.',CX,yS+szM*1.35); }
+      if('letterSpacing' in p)p.letterSpacing='0px'; p.restore(); }
+  }
+
+  // ---------- timeline + corte diagonal entre cenas ----------
+  const SC=[{d:3.45,bg:WHITE,f:s1},{d:3.25,bg:BLACK,f:s2},{d:4.4,bg:WHITE,f:s3},{d:4.0,bg:BLACK,f:s4,last:true}];
+  const TOTAL=SC.reduce((a,s)=>a+s.d,0), CTA_T=TOTAL-0.75;
+  function at(t){ let a=0,i=0; for(;i<SC.length-1;i++){ if(t<a+SC[i].d)break; a+=SC[i].d; } return {i,tl:t-a}; }
+  // tela dividida preto | verde: entra fechando, sai cada cor para um lado
+  const TIN=0.2, TOUT=0.32, OPEN=0.42;
+  function split(q,out){ const p=g; q=clamp(q); if(!out&&q<=0||out&&q>=1)return; p.setTransform(1,0,0,1,0,0); p.globalAlpha=1;
+    const e=out?eio(q):eio(q);
+    if(land){ const hw=W/2+2;
+      const by= out?0:-(1-e)*H, gy= out?0:(1-e)*H, bx= out?-e*hw:0, gx= out?e*hw:0;
+      p.fillStyle=BLACK; p.fillRect(bx-1,by,hw,H); p.fillStyle=ACID; p.fillRect(W/2+gx-1,gy,hw+1,H);
+    } else { const hh=H/2+2;
+      const bx= out?0:-(1-e)*W, gx= out?0:(1-e)*W, by= out?-e*hh:0, gy= out?e*hh:0;
+      p.fillStyle=BLACK; p.fillRect(bx,by-1,W,hh); p.fillStyle=ACID; p.fillRect(gx,H/2+gy-1,W,hh+1);
+    }
+  }
+  function render(t){
+    t=clamp(t,0,TOTAL); const {i,tl}=at(t), s=SC[i];
+    p.setTransform(1,0,0,1,0,0); p.globalAlpha=1; p.fillStyle=s.bg; p.fillRect(0,0,W,H);
+    s.f(tl);
+  }
+  function panels(t){   // desenhado por cima, sem motion blur: borda limpa
+    t=clamp(t,0,TOTAL); const {i,tl}=at(t), s=SC[i];
+    if(i===0 && tl<OPEN+0.08) split((tl-0.08)/OPEN,true);           // abre o filme
+    else if(i>0 && tl<TOUT) split(tl/TOUT,true);                     // sai: preto p/ um lado, verde p/ o outro
+    if(!s.last && tl>s.d-TIN) split((tl-(s.d-TIN))/TIN,false);       // fecha a cena
+  }
+  // motion blur real: média de sub-frames (obturador), como no After Effects
+  const N=7, SHUT=0.042, SPEED=1.6;   // ritmo geral (1 = original)
+  function frame(t){
+    for(let k=0;k<N;k++){ render(Math.max(0,t-SHUT*(k/(N-1)))); g.globalAlpha=1/(k+1); g.drawImage(L,0,0); }
+    g.globalAlpha=1; panels(t);
+  }
+
+  // ---------- controle (site) ----------
+  const cta=document.getElementById('intro-cta'), acts=document.getElementById('intro-actions'), talk=document.getElementById('intro-talk'), skip=document.getElementById('intro-skip');
+  let start=0, raf=0, elapsed=0, playing=false, lastBg='', ended=false;
+  function paint(t){
+    frame(t);
+    const bg=SC[at(clamp(t,0,TOTAL-1e-4)).i].bg;
+    if(bg!==lastBg){ root.style.background=bg; root.classList.toggle('dark',bg===BLACK); lastBg=bg; }
+    acts.classList.toggle('on', t>=CTA_T);
+  }
+  function tick(now){ if(!playing)return; elapsed=(now-start)/1000*SPEED; if(elapsed>=TOTAL){ paint(TOTAL); playing=false; ended=true; return; } paint(elapsed); raf=requestAnimationFrame(tick); }
+  function done(){ playing=false; cancelAnimationFrame(raf); window.__introDone(); }
+  skip.addEventListener('click',done);
+  cta.addEventListener('click',e=>{ e.preventDefault(); done(); });
+  talk.addEventListener('click',()=>{ done(); });   // abre o WhatsApp e já libera o site por trás
+  addEventListener('keydown',e=>{ if(e.key==='Escape'||(ended&&(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'||e.key==='PageDown'))) done(); });
+  root.addEventListener('wheel',e=>{ if(ended&&e.deltaY>0) done(); },{passive:true});
+  let ty=0; root.addEventListener('touchstart',e=>{ ty=e.touches[0].clientY; },{passive:true});
+  root.addEventListener('touchmove',e=>{ if(ended&&ty-e.touches[0].clientY>40) done(); },{passive:true});
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(playing){ cancelAnimationFrame(raf); playing='paused'; } } else if(playing==='paused'){ playing=true; start=performance.now()-elapsed*1000/SPEED; raf=requestAnimationFrame(tick); } });
+  if(location.search.indexOf('introtest')>-1){ window.__btSeek=t=>{ cancelAnimationFrame(raf); playing=false; paint(t); }; window.__btTotal=TOTAL; }
+  const fontsReady=document.fonts&&document.fonts.load ? Promise.all([document.fonts.load(`700 100px "Space Mono"`),document.fonts.load(`400 24px "Space Mono"`)]).catch(()=>{}) : Promise.resolve();
+  const imgReady=Promise.all([figImg,fig2Img].map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve())).then(()=>{ fig=fadeBottom(figImg,0.24); fig2=fadeBottom(fig2Img,0.24); });
+  Promise.all([fontsReady,imgReady]).then(()=>{
+    if(window.__introOver)return;
+    window.__introStarted=true; root.classList.add('run');
+    if(location.search.indexOf('introtest')>-1){ paint(0); return; }
+    playing=true; start=performance.now(); raf=requestAnimationFrame(tick);
+  });
+})();
