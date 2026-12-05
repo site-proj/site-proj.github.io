@@ -155,13 +155,13 @@
     if(te<0.52){ p.save(); p.translate(CX+dx,CY+dy); p.rotate(rot); p.scale(sc,sc);
       const fA=()=>line('veja o',0,szA,WHITE,t,0.05,{mode:'drop'}), fB=()=>line('trabalho',0,szB,ACID,99,0);
       if(roll<=0) fA(); else box(fA,fB,fh,fh,roll); p.restore(); }
-    // tela final: ALÉM DO ÓBVIO em destaque + nome, área e apoio (CTAs em HTML)
-    const TL= land? ['além do óbvio.'] : ['além do','óbvio.'];
-    const szP=Math.min(...TL.map(s=>fit(s,MAXW,(land?230:300)*S)), H*(land?0.3:0.4)/(TL.length*0.98*YS)), lh=szP*(land?1:0.98)*YS;
+    // tela final: PORTFÓLIO em destaque + nome, área e apoio (CTAs em HTML)
+    const TL=['portfólio'];   // o "além do óbvio" fica para o fim do Manifesto, sem repetir
+    const szP=Math.min(...TL.map(s=>fit(s,MAXW,300*S)), H*(land?0.3:0.4)/(TL.length*0.98*YS)), lh=szP*(land?1:0.98)*YS;
     const py= (land? CY-70*S : CY-H*0.07) - (TL.length-1)*lh/2;
     const tw2=t-2.7, wob= tw2>0 ? -0.06*Math.sin(tw2*9)*Math.exp(-tw2*3.2) : 0;
     p.save(); p.translate(CX,py+(TL.length-1)*lh/2); p.rotate(wob); p.translate(0,-(TL.length-1)*lh/2);
-      TL.forEach((s,k)=>line(s,k*lh,szP,WHITE,t,2.15+k*0.3,{mode:'drop',stg:0.05,dur:0.4,dot:ACID}));
+      TL.forEach((s,k)=>line(s,k*lh,szP,WHITE,t,2.15+k*0.3,{mode:'drop',stg:0.05,dur:0.4}));
     p.restore();
     const ma=clamp((t-2.75)/0.4), szM=Math.round((land?30:40)*S);
     if(ma>0){ p.save(); p.globalAlpha=ma; font(szM,700); if('letterSpacing' in p)p.letterSpacing=(-0.03*szM).toFixed(1)+'px';
