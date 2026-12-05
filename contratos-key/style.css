@@ -19,3 +19,5 @@ hr{border:0;border-top:1px solid var(--line);margin:25px 0 23px}.help,.privacy{f
 /* Gerador direto: formulário imediatamente após o cabeçalho */
 .workspace{padding-top:24px}
 @media(max-width:640px){.workspace{padding-top:14px}.section-head{margin-bottom:18px}.topbar{justify-content:flex-start}}
+
+.fixed .prof{margin-top:12px}.prof-note{font-size:11px!important;margin-top:8px!important}
