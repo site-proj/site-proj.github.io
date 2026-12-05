@@ -79,6 +79,45 @@
     if(bright!==1)p.filter=`brightness(${bright.toFixed(2)})`; p.drawImage(img,-w/2,-h/2,w,h); p.restore();
   }
 
+  // ===== CENA 0 · preto · isótipo FAL com grid de construção =====
+  const FX=[0,55,175,210,289,331,487,525,599,622,729,862,883,979], FY=[0,93,134,199,218,249,309,342,405];
+  const FE=[[170,126,115,126],[210,134,35,41],[525,199,74,65],[289,338,73,67],[289,313,73,64]];
+  function s0(t){
+    const wF= land? Math.min(W*0.36,H*0.62*979/405) : W*0.64, s=wF/979, ox=CX-wF/2, oy=CY-405*s/2, EXT=150;
+    const lw=Math.max(1.2,1.6*S)/s;
+    p.save(); p.translate(ox,oy); p.scale(s,s);
+    // módulo de fundo (1u = 96, o tamanho do ponto)
+    const mg=clamp((t-0.1)/0.6)*(1-clamp((t-2.6)/0.5)*0.6);
+    if(mg>0){ p.globalAlpha=0.07*mg; p.strokeStyle=WHITE; p.lineWidth=lw*0.8; p.beginPath();
+      const x0=-ox/s, x1=(W-ox)/s, y0=-oy/s, y1=(H-oy)/s;
+      for(let x=883-96*Math.ceil((883-x0)/96);x<=x1;x+=96){ p.moveTo(x,y0); p.lineTo(x,y1); }
+      for(let y=309-96*Math.ceil((309-y0)/96);y<=y1;y+=96){ p.moveTo(x0,y); p.lineTo(x1,y); }
+      p.stroke(); }
+    // linhas de construção: desenham a partir do centro
+    const fade=1-clamp((t-2.55)/0.55)*0.55;
+    p.strokeStyle=ACID; p.lineWidth=lw;
+    FX.forEach((x,i)=>{ const q=eoExpo((t-0.25-i*0.035)/0.7); if(q<=0)return; const h=(405/2+EXT)*q;
+      p.globalAlpha=0.55*fade; p.beginPath(); p.moveTo(x,405/2-h); p.lineTo(x,405/2+h); p.stroke(); });
+    FY.forEach((y,i)=>{ const q=eoExpo((t-0.35-i*0.04)/0.7); if(q<=0)return; const w2=(979/2+EXT)*q;
+      p.globalAlpha=0.55*fade; p.beginPath(); p.moveTo(979/2-w2,y); p.lineTo(979/2+w2,y); p.stroke(); });
+    // curvas (elipses) e diagonais do ponto
+    p.strokeStyle=WHITE; FE.forEach(([x,y,rx,ry],i)=>{ const q=eio((t-0.7-i*0.07)/0.7); if(q<=0)return;
+      p.globalAlpha=0.4*fade; p.beginPath(); p.ellipse(x,y,rx,ry,0,-Math.PI/2,-Math.PI/2+Math.PI*2*q); p.stroke(); });
+    { const q=eoExpo((t-1.0)/0.5); if(q>0){ p.globalAlpha=0.5*fade; p.strokeStyle=ACID; p.beginPath();
+      p.moveTo(883,309); p.lineTo(883+96*q,309+96*q); p.moveTo(979,309); p.lineTo(979-96*q,309+96*q); p.stroke(); } }
+    // contorno do isótipo se desenhando, depois o preenchimento e o ponto
+    const qo=clamp((t-0.95)/0.75), qf=eoExpo((t-1.65)/0.45);
+    if(qo>0){ const L=7000; p.globalAlpha=1-qf*0.999; p.strokeStyle=WHITE; p.lineWidth=lw*1.3; p.setLineDash([L,L]); p.lineDashOffset=L*(1-eio(qo)); p.stroke(FAL); p.setLineDash([]); }
+    if(qf>0){ p.globalAlpha=qf; p.fillStyle=WHITE; p.fill(FAL,'evenodd'); }
+    { const q=clamp((t-1.95)/0.4); if(q>0){ const k=eoBack(q,2.2); p.globalAlpha=Math.min(1,q*3); p.fillStyle=ACID;
+      p.save(); p.translate(931,357); p.scale(k,k); p.fillRect(-48,-48,96,96); p.restore(); } }
+    // cotas discretas
+    const ql=clamp((t-1.2)/0.4)*fade; if(ql>0){ p.globalAlpha=0.6*ql; p.fillStyle=ACID; p.font=`400 ${Math.round((land?16:30)/s)}px ${F}`;
+      p.textAlign='center'; p.textBaseline='bottom'; p.fillText('1u',931,309-14);
+      p.textAlign='left'; p.textBaseline='top'; p.fillStyle=WHITE; p.globalAlpha=0.45*ql; p.fillText('fal. / grid de construção', -EXT, 405+EXT*0.55); }
+    p.restore(); p.globalAlpha=1;
+  }
+
   // ===== CENA 1 · branco · Ricochet + cubo =====
   function s1(t){ YS=land?1:2.1;
     const sz=fit('imaginação',MAXW,200*S), gap=sz*1.0*YS, fh=gap*2;
@@ -200,7 +239,7 @@
   }
 
   // ---------- timeline + corte diagonal entre cenas ----------
-  const SC=[{d:3.45,bg:WHITE,f:s1},{d:3.25,bg:BLACK,f:s2},{d:4.4,bg:WHITE,f:s3},{d:4.0,bg:BLACK,f:s4,last:true}];
+  const SC=[{d:3.4,bg:BLACK,f:s0},{d:3.45,bg:WHITE,f:s1},{d:3.25,bg:BLACK,f:s2},{d:4.4,bg:WHITE,f:s3},{d:4.0,bg:BLACK,f:s4,last:true}];
   const TOTAL=SC.reduce((a,s)=>a+s.d,0), CTA_T=TOTAL-0.75;
   function at(t){ let a=0,i=0; for(;i<SC.length-1;i++){ if(t<a+SC[i].d)break; a+=SC[i].d; } return {i,tl:t-a}; }
   // tela dividida preto | verde: entra fechando, sai cada cor para um lado
