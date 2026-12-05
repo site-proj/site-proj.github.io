@@ -561,7 +561,7 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
   <p class="mf-k">01 — Imaginação</p>
   <h2 class="mf-ph" id="mf1" aria-label="Imagino o que ainda não existe."><span class="ln" data-mfsplit>IMAGINO O QUE</span><span class="ln" data-mfsplit>AINDA NÃO</span><span class="ln lime" data-mfsplit>EXISTE.</span></h2>
 </div></section>
-<section class="mf mf-s mf-2" data-mf aria-labelledby="mf2"><div class="mf-st">
+<section class="mf mf-s mf-2" data-mf aria-labelledby="mf2"><div class="mf-st"><div class="mf-grid" aria-hidden="true"></div>
   <span class="mf-num" aria-hidden="true">02</span>
   <p class="mf-k">02 — Identidade</p>
   <h2 class="mf-ph" id="mf2" aria-label="Dou identidade ao que tem propósito."><span class="ln" data-mfsplit>DOU</span><span class="ln"><b class="mark" data-mfsplit>IDENTIDADE</b></span><span class="ln" data-mfsplit>AO QUE TEM</span><span class="ln" data-mfsplit>PROPÓSITO.</span></h2>
@@ -571,7 +571,7 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
   <p class="mf-k">03 — Movimento</p>
   <h2 class="mf-ph" id="mf3" aria-label="Coloco ideias em movimento."><span class="ln l1">COLOCO IDEIAS</span><span class="ln l2">EM <span class="mv" data-echo="MOVIMENTO.">MOVIMENTO.</span></span></h2>
 </div></section>
-<section class="mf mf-s mf-4" data-mf aria-labelledby="mf4"><div class="mf-st">
+<section class="mf mf-s mf-4" data-mf aria-labelledby="mf4"><div class="mf-st"><div class="mf-grid" aria-hidden="true"></div>
   <h2 class="mf-end" id="mf4" aria-label="Além do óbvio."><span data-mfsplit>ALÉM DO</span> <span data-mfsplit>ÓBVIO<i>.</i></span></h2>
   <p class="mf-sig"><span>Mais que uma assinatura.</span> <span>Minha maneira de criar.</span></p>
 </div></section>
@@ -607,9 +607,9 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
 .mf-1 .mf-ph::after{content:"";position:absolute;left:0;bottom:-.12em;height:4px;width:100%;background:var(--li);transform-origin:left;transform:scaleX(clamp(0,calc(var(--p)*1.7 - .2),1))}
 /* 02 identidade: letras soltas se travam numa marca; depois o carimbo */
 .mf-2 .c{--t:clamp(0,calc((var(--p)*2.1 - .15 - var(--i)/var(--n)*.25)*2.4),1);--e:calc(1 - var(--t));transform:translate(calc(var(--rx)*var(--e)*1em),calc(var(--ry)*var(--e)*1em)) rotate(calc(var(--rr)*var(--e)*1deg));color:rgb(242 242 240/calc(.25 + var(--t)*.75))}
-.mf-2 .mark{position:relative;display:inline-block;font-weight:inherit;padding:0 .06em;margin-left:-.06em;isolation:isolate;--h:clamp(0,calc((var(--p) - .52)*5),1)}
+.mf-2 .mark{position:relative;display:inline-block;font-weight:inherit;padding:0 .06em;margin-left:-.06em;isolation:isolate;--h:clamp(0,calc((var(--p) - .4)*5),1)}
 .mf-2 .mark::before{content:"";position:absolute;inset:.04em 0 .02em;background:var(--li);z-index:-1;transform-origin:left;transform:scaleX(var(--h))}
-.mf-2 .mark .c{color:color-mix(in srgb,#0a0a0b calc(var(--h)*100%),rgb(242 242 240/calc(.25 + var(--t)*.75)))}
+.mf-2 .mark .c{--k:clamp(0,calc((var(--h)*var(--mn,10) - var(--mi,0))*1.4),1);color:color-mix(in srgb,#0a0a0b calc(var(--k)*100%),rgb(242 242 240/calc(.25 + var(--t)*.75)))}
 /* 03 movimento: linhas correm em sentidos opostos, inclinam com a velocidade e deixam rastro */
 .mf-3{--v:0}
 .mf-3 .l1{transform:translateX(calc((.55 - var(--p))*44vw)) skewX(calc(var(--v)*-12deg))}
@@ -627,6 +627,21 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
 .mf-sig{text-align:center;margin:0;font:700 clamp(15px,1.4vw,20px)/1.5 var(--mono);letter-spacing:-.02em;text-transform:lowercase;color:#d6d6d9}
 .mf-sig span{display:inline-block;opacity:clamp(0,calc((var(--p) - .5)*6),1);transform:translateY(calc((1 - clamp(0,calc((var(--p) - .5)*6),1))*14px))}
 .mf-sig span+span{opacity:clamp(0,calc((var(--p) - .6)*6),1);color:var(--li)}
+/* grids de construção: aparecem onde se forma um retângulo (marca de IDENTIDADE e o quadro de ALÉM DO ÓBVIO) */
+.mf-grid{position:absolute;inset:0;pointer-events:none;--cell:max(56px,calc(100vw/16));background-image:linear-gradient(90deg,rgb(255 255 255/.075) 1px,transparent 1px),linear-gradient(rgb(255 255 255/.075) 1px,transparent 1px);background-size:var(--cell) var(--cell);background-position:max(4vw,16px) 0;clip-path:inset(0 calc((1 - var(--gr,0))*100%) 0 0);-webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 50%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 75% 70% at 50% 50%,#000 35%,transparent 100%)}
+.mf-2 .mf-grid{--gr:clamp(0,calc((var(--p) - .05)*4),1)}
+.mf-4 .mf-grid{--gr:clamp(0,calc((var(--p) - .25)*4),1)}
+.mf-st>.mf-ph,.mf-st>.mf-end,.mf-st>.mf-sig{position:relative}
+.gx{position:absolute;pointer-events:none;z-index:-2}
+.gx::before,.gx::after{content:"";position:absolute;--lc:rgb(0 229 195/.5)}
+.gx::before{left:-100vw;right:-100vw;top:0;bottom:0;border-top:1px solid var(--lc);border-bottom:1px solid var(--lc);transform:scaleX(var(--g,0))}
+.gx::after{top:-100vh;bottom:-100vh;left:0;right:0;border-left:1px solid var(--lc);border-right:1px solid var(--lc);transform:scaleY(var(--g,0))}
+.gx i{position:absolute;inset:0;border:1.5px solid var(--li);opacity:var(--g,0)}
+.mf-2 .mark .gx{inset:.04em 0 .02em;--g:clamp(0,calc((var(--p) - .3)*5),1)}
+.mf-end{align-self:center;position:relative;isolation:isolate}
+.mf-end .gx{inset:-.12em -.24em -.3em;--g:clamp(0,calc((var(--p) - .5)*4),1)}
+.mf-end .gx i{border-color:rgb(0 229 195/.8)}
+.mf-4 .mf-sig{margin-top:clamp(30px,4.5vw,64px)}
 @media(max-width:820px){.mf-s{height:125vh}.mf-ph{font-size:min(10.4vw,16svh)}.mf-name{font-size:min(17.5vw,26svh)}.mf-end{font-size:min(16vw,20svh)}.mf-1 .c{filter:none}.mf-3 .l1{transform:translateX(calc((.55 - var(--p))*56vw)) skewX(calc(var(--v)*-12deg))}.mf-3 .l2{transform:translateX(calc((var(--p) - .55)*56vw)) skewX(calc(var(--v)*12deg))}.mf-sig span{display:block}}
 @media (prefers-reduced-motion:reduce){.mf-s{height:auto}.mf-st{position:relative;min-height:100svh}.mf-s{--p:.62!important;--v:0!important}.mf-name .c{transform:none;clip-path:none}.mf-role{opacity:1}}
 </style>
@@ -645,6 +660,8 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
         tgt.appendChild(sp)});
       if(wrap)el.appendChild(wrap)});
   });
+  document.querySelectorAll('.mf-2 .mark').forEach(m=>{const cs=m.querySelectorAll('.c');cs.forEach((c,i)=>{c.style.setProperty('--mi',i);c.style.setProperty('--mn',cs.length)})});
+  document.querySelectorAll('.mf-2 .mark,.mf-4 .mf-end').forEach(el=>{const g=document.createElement('span');g.className='gx';g.setAttribute('aria-hidden','true');g.innerHTML='<i></i>';el.appendChild(g)});
   const id=document.querySelector('.mf-id');new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)id.classList.add('on')}),{threshold:.05}).observe(id);
   const secs=[...document.querySelectorAll('[data-mf]')],mv=document.querySelector('.mf-3');let ly=scrollY,v=0,raf=0;
   const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
