@@ -29,9 +29,11 @@
   function tw(s,sz){ font(sz); return p.measureText(s).width+TRK*sz*(s.length-1); }
   function fit(s,maxW,cap){ const w=tw(s,cap); return w>maxW?Math.floor(cap*maxW/w):cap; }
 
-  // ---------- isótipo faL. (vetor; 979×405) ----------
+  // ---------- logo FAL. STUDIO (vetor; isótipo 979×405 + STUDIO, caixa 979×536) ----------
   const FAL=new Path2D('M0,134h55v-8C55,56,104,0,170,0h435v93H210c-20,0-35,15-35,41h350c46,0,74,27,74,65v110h23V0h107v309h133v96H289c-45,0-73-26-73-67v-25c0-38,33-64,73-64h198v-31H175v187H55v-187H0v-84ZM331,304h156v38h-156v-38Z');
-  function fal(cx,cy,h,col,dot,a=1){ if(a<=0||h<=0)return; const s=h/405; p.save(); p.globalAlpha*=a; p.translate(cx-979*s/2,cy-h/2); p.scale(s,s); p.fillStyle=col; p.fill(FAL,'evenodd'); p.fillStyle=dot; p.fillRect(883,309,96,96); p.restore(); }
+  // STUDIO (logo FAL. STUDIO; caixa 979×536)
+  const STU=new Path2D(); [[294.6596,533,0.03966823,'M1286 406Q1286 199 1132.5 89.5Q979 -20 682 -20Q411 -20 257.0 76.0Q103 172 59 367L344 414Q373 302 457.0 251.5Q541 201 690 201Q999 201 999 389Q999 449 963.5 488.0Q928 527 863.5 553.0Q799 579 616 616Q458 653 396.0 675.5Q334 698 284.0 728.5Q234 759 199.0 802.0Q164 845 144.5 903.0Q125 961 125 1036Q125 1227 268.5 1328.5Q412 1430 686 1430Q948 1430 1079.5 1348.0Q1211 1266 1249 1077L963 1038Q941 1129 873.5 1175.0Q806 1221 680 1221Q412 1221 412 1053Q412 998 440.5 963.0Q469 928 525.0 903.5Q581 879 752 842Q955 799 1042.5 762.5Q1130 726 1181.0 677.5Q1232 629 1259.0 561.5Q1286 494 1286 406Z'],[365.6141,533,0.03966823,'M773 1181V0H478V1181H23V1409H1229V1181Z'],[432.0069,533,0.03966823,'M723 -20Q432 -20 277.5 122.0Q123 264 123 528V1409H418V551Q418 384 497.5 297.5Q577 211 731 211Q889 211 974.0 301.5Q1059 392 1059 561V1409H1354V543Q1354 275 1188.5 127.5Q1023 -20 723 -20Z'],[507.4439,533,0.03966823,'M1393 715Q1393 497 1307.5 334.5Q1222 172 1065.5 86.0Q909 0 707 0H137V1409H647Q1003 1409 1198.0 1229.5Q1393 1050 1393 715ZM1096 715Q1096 942 978.0 1061.5Q860 1181 641 1181H432V228H682Q872 228 984.0 359.0Q1096 490 1096 715Z'],[582.8810,533,0.03966823,'M137 0V1409H432V0Z'],[622.2200,533,0.03966823,'M1507 711Q1507 491 1420.0 324.0Q1333 157 1171.0 68.5Q1009 -20 793 -20Q461 -20 272.5 175.5Q84 371 84 711Q84 1050 272.0 1240.0Q460 1430 795 1430Q1130 1430 1318.5 1238.0Q1507 1046 1507 711ZM1206 711Q1206 939 1098.0 1068.5Q990 1198 795 1198Q597 1198 489.0 1069.5Q381 941 381 711Q381 479 491.5 345.5Q602 212 793 212Q991 212 1098.5 342.0Q1206 472 1206 711Z']].forEach(([x,y,k,d])=>STU.addPath(new Path2D(d),new DOMMatrix([k,0,0,-k*1.0735,x,y])));
+  function fal(cx,cy,h,col,dot,a=1){ if(a<=0||h<=0)return; const s=h/536; p.save(); p.globalAlpha*=a; p.translate(cx-979*s/2,cy-h/2); p.scale(s,s); p.fillStyle=col; p.fill(FAL,'evenodd'); p.fill(STU); p.fillStyle=dot; p.fillRect(883,309,96,96); p.restore(); }
 
   // ---------- letra a letra (drop / pop / roll) ----------
   function line(s,y,sz,col,t,t0,o={}){
@@ -80,10 +82,11 @@
   }
 
   // ===== CENA 0 · preto · isótipo FAL com grid de construção =====
-  const FX=[0,55,175,210,289,331,487,525,599,622,729,862,883,979], FY=[0,93,134,199,218,249,309,342,405];
+  const FX=[0,55,175,210,289,331,487,525,599,622,729,862,883,979], FY=[0,93,134,199,218,249,309,342,405,473,533];
+  const SX=[297,345.7,366.5,414.4,436.9,485.7,512.9,562.7,588.3,600,625.6,682];
   const FE=[[170,126,115,126],[210,134,35,41],[525,199,74,65],[289,338,73,67],[289,313,73,64]];
   function s0(t){
-    const wF= land? Math.min(W*0.36,H*0.62*979/405) : W*0.64, s=wF/979, ox=CX-wF/2, oy=CY-405*s/2, EXT=150;
+    const wF= land? Math.min(W*0.36,H*0.62*979/536) : W*0.64, s=wF/979, ox=CX-wF/2, oy=CY-536*s/2, EXT=150;
     const lw=Math.max(1.2,1.6*S)/s;
     p.save(); p.translate(ox,oy); p.scale(s,s);
     // módulo de fundo (1u = 96, o tamanho do ponto)
@@ -96,8 +99,11 @@
     // linhas de construção: desenham a partir do centro
     const fade=1-clamp((t-2.55)/0.55)*0.55;
     p.strokeStyle=ACID; p.lineWidth=lw;
-    FX.forEach((x,i)=>{ const q=eoExpo((t-0.25-i*0.035)/0.7); if(q<=0)return; const h=(405/2+EXT)*q;
+    FX.forEach((x,i)=>{ const q=eoExpo((t-0.25-i*0.035)/0.7); if(q<=0)return; const h=(405/2+EXT)*q*(x>=297&&x<=682?1.3:1);
       p.globalAlpha=0.55*fade; p.beginPath(); p.moveTo(x,405/2-h); p.lineTo(x,405/2+h); p.stroke(); });
+    // grid do STUDIO: verticais nas bordas das letras, a partir da linha de base
+    SX.forEach((x,i)=>{ const q=eoExpo((t-0.6-i*0.03)/0.6); if(q<=0)return; const h=(536-405+EXT*0.5)*q;
+      p.globalAlpha=0.45*fade; p.beginPath(); p.moveTo(x,503-h/2-30); p.lineTo(x,503+h/2+30); p.stroke(); });
     FY.forEach((y,i)=>{ const q=eoExpo((t-0.35-i*0.04)/0.7); if(q<=0)return; const w2=(979/2+EXT)*q;
       p.globalAlpha=0.55*fade; p.beginPath(); p.moveTo(979/2-w2,y); p.lineTo(979/2+w2,y); p.stroke(); });
     // curvas (elipses) e diagonais do ponto
@@ -107,14 +113,14 @@
       p.moveTo(883,309); p.lineTo(883+96*q,309+96*q); p.moveTo(979,309); p.lineTo(979-96*q,309+96*q); p.stroke(); } }
     // contorno do isótipo se desenhando, depois o preenchimento e o ponto
     const qo=clamp((t-0.95)/0.75), qf=eoExpo((t-1.65)/0.45);
-    if(qo>0){ const L=7000; p.globalAlpha=1-qf*0.999; p.strokeStyle=WHITE; p.lineWidth=lw*1.3; p.setLineDash([L,L]); p.lineDashOffset=L*(1-eio(qo)); p.stroke(FAL); p.setLineDash([]); }
-    if(qf>0){ p.globalAlpha=qf; p.fillStyle=WHITE; p.fill(FAL,'evenodd'); }
+    if(qo>0){ const L=7000; p.globalAlpha=1-qf*0.999; p.strokeStyle=WHITE; p.lineWidth=lw*1.3; p.setLineDash([L,L]); p.lineDashOffset=L*(1-eio(qo)); p.stroke(FAL); p.lineWidth=lw*0.9; p.stroke(STU); p.setLineDash([]); }
+    if(qf>0){ p.globalAlpha=qf; p.fillStyle=WHITE; p.fill(FAL,'evenodd'); p.fill(STU); }
     { const q=clamp((t-1.95)/0.4); if(q>0){ const k=eoBack(q,2.2); p.globalAlpha=Math.min(1,q*3); p.fillStyle=ACID;
       p.save(); p.translate(931,357); p.scale(k,k); p.fillRect(-48,-48,96,96); p.restore(); } }
     // cotas discretas
     const ql=clamp((t-1.2)/0.4)*fade; if(ql>0){ p.globalAlpha=0.6*ql; p.fillStyle=ACID; p.font=`400 ${Math.round((land?16:30)/s)}px ${F}`;
       p.textAlign='center'; p.textBaseline='bottom'; p.fillText('1u',931,309-14);
-      p.textAlign='left'; p.textBaseline='top'; p.fillStyle=WHITE; p.globalAlpha=0.45*ql; p.fillText('fal. / grid de construção', -EXT, 405+EXT*0.55); }
+      p.textAlign='left'; p.textBaseline='top'; p.fillStyle=WHITE; p.globalAlpha=0.45*ql; p.fillText('fal. studio / grid de construção', -EXT, 536+EXT*0.45); }
     p.restore(); p.globalAlpha=1;
   }
 
@@ -217,7 +223,7 @@
         line('Fábinho',-szN*0.4*YS,szN,BLACK,t,0.05,{mode:'roll',stg:0.05});
         line('Amaral',szN*0.4*YS,szN,BLACK,t,0.4,{mode:'roll',stg:0.05});
         // isótipo discreto acima do nome: entra depois do nome, cai suave
-        { const la=eoExpo(clamp((t-0.55)/0.45)); fal(0,-YL-(1-la)*LH*0.6,LH,BLACK,ACID,la); }
+        { const la=eoExpo(clamp((t-0.55)/0.45)); fal(0,-YL-(1-la)*LH*0.6,LH*1.15,BLACK,ACID,la); }
       p.restore();
       // cargo abaixo do nome: acompanha o conjunto (embaixo do nome; depois, embaixo dos papéis)
       { const ST=land?['Creative Director & Multidisciplinary Designer']:['Creative Director &','Multidisciplinary Designer'];
@@ -253,7 +259,7 @@
     // só o isótipo FAL (branco, ponto turquesa) acima de "portfólio"; os botões ficam em HTML
     const ma=clamp((t-2.75)/0.4);
     if(ma>0){ const hF=Math.round((land?62:84)*S), gapF=szP*(land?0.22:0.2), up=(1-eoExpo(ma))*hF*0.5;
-      fal(CX, py-szP*0.52*YS-gapF-hF/2+up, hF, WHITE, ACID, ma); }
+      fal(CX, py-szP*0.52*YS-gapF-hF*0.575+up, hF*1.15, WHITE, ACID, ma); }
   }
 
   // ---------- timeline + corte diagonal entre cenas ----------
