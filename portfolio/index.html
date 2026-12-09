@@ -681,37 +681,28 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
     <ul class="tags rv" style="--d:.22s" aria-label="Especialidades"><li>Branding</li><li>Motion</li><li>Campanhas</li><li>Digital</li></ul>
     <p class="acts rv" style="--d:.28s"><a class="btn" href="https://wa.me/5511915111736?text=Ol%C3%A1%2C%20F%C3%A1binho%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" data-ev="contact_click">Vamos conversar <span aria-hidden="true">↗</span></a><a class="lnk" href="#trabalhos">Explorar projetos <span aria-hidden="true">↓</span></a></p>
   </div>
-  <figure class="sobre-foto"><img src="assets/img/intro-cruzado.webp" width="820" height="1025" alt="Fábinho Amaral, de moletom amarelo e óculos escuros, de braços cruzados" decoding="async" fetchpriority="high"></figure>
-</div></section>
-<section class="heli" id="modo-criacao" aria-label="Fábinho Amaral se transformando: um capacete se monta no rosto e os olhos acendem em turquesa">
-  <div class="heli-v">
-    <video muted playsinline preload="none" poster="assets/img/capacete-poster.webp" aria-hidden="true"><source src="assets/video/capacete.mp4" type="video/mp4"></video>
-  </div>
-  <p class="heli-t" aria-hidden="true"><span>modo criação:</span> ativado<b>.</b></p>
-</section>
+  <figure class="sobre-foto sobre-vid" id="modo-criacao"><video muted playsinline preload="none" poster="assets/img/capacete-poster.webp" aria-label="Fábinho Amaral se transformando: um capacete se monta no rosto e os olhos acendem em turquesa"><source src="assets/video/capacete.mp4" type="video/mp4"></video><figcaption class="heli-t" aria-hidden="true"><span>modo criação:</span> ativado<b>.</b></figcaption></figure>
 <style>
-.heli{position:relative;background:linear-gradient(#141416,#000 clamp(80px,12vw,180px),#000 calc(100% - clamp(80px,12vw,180px)),#0a0a0b);overflow:hidden;padding:clamp(40px,6vw,90px) 0}
-.heli-v{width:min(100%,1180px,(100svh - 80px)*1.75);aspect-ratio:1344/768;position:relative;left:50%;transform:translateX(-50%)}
-.heli-v video{display:block;width:100%;height:100%;object-fit:cover;
-  -webkit-mask-image:radial-gradient(ellipse 52% 60% at 50% 46%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 52% 60% at 50% 46%,#000 52%,transparent 100%)}
-.heli-v::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 62%,#000)}
-.heli-t{position:absolute;left:0;right:0;bottom:clamp(28px,6vw,72px);margin:0;text-align:center;font:700 clamp(16px,2vw,26px)/1 'Space Mono',ui-monospace,monospace;letter-spacing:-.06em;color:#f2f2f0;opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+.sobre-vid{position:relative;aspect-ratio:4/5}
+.sobre-vid video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;
+  -webkit-mask-image:radial-gradient(closest-side ellipse at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side ellipse at 50% 50%,#000 62%,transparent 100%)}
+.heli-t{position:absolute;left:0;right:0;bottom:clamp(20px,4vw,48px);margin:0;text-align:center;font:700 clamp(15px,1.5vw,20px)/1 'Space Mono',ui-monospace,monospace;letter-spacing:-.06em;color:#f2f2f0;opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .8s cubic-bezier(.16,1,.3,1)}
 .heli-t span{color:#8b8b90}.heli-t b{color:var(--li)}
-.heli.lit .heli-t{opacity:1;transform:none}
-@media (orientation:portrait){.heli-v{width:165vw;max-width:none}.heli{padding:40px 0 64px}}
+.sobre-vid.lit .heli-t{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.heli-t{opacity:1;transform:none}}
 </style>
 <script>
 (()=>{const s=document.getElementById('modo-criacao');if(!s)return;const v=s.querySelector('video');
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){return}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  v.addEventListener('timeupdate',()=>{if(v.currentTime>4.1)s.classList.add('lit')});
  if(!('IntersectionObserver' in window)){v.preload='auto';v.play().catch(()=>{});return}
  new IntersectionObserver(es=>{for(const e of es){
-   if(e.isIntersecting&&e.intersectionRatio>=.55){v.preload='auto';if(v.ended||v.currentTime===0||v.paused){if(v.ended)v.currentTime=0;v.play().catch(()=>{})}}
+   if(e.isIntersecting&&e.intersectionRatio>=.5){v.preload='auto';if(v.paused){if(v.ended)v.currentTime=0;v.play().catch(()=>{})}}
    else if(!e.isIntersecting){v.pause();v.currentTime=0;s.classList.remove('lit')}
- }},{threshold:[0,.55]}).observe(s.querySelector('.heli-v'));
+ }},{threshold:[0,.5]}).observe(s);
 })();
 </script>
+</div></section>
 <section class="idx" id="trabalhos"><div class="wrap">
   <div class="hd"><p class="lab rv">Trabalhos selecionados</p><h2 class="rv">Explore por especialidade.</h2></div>
   <div class="cats">
