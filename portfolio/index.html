@@ -782,7 +782,7 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
   <div class="wmc-art" role="img" aria-label="Logo animado: worship MOVEMENT Conference 2027">
     <div class="wmc-logo" aria-hidden="true">
       <i class="glow"></i>
-      <video class="wmv" muted playsinline preload="none" poster="assets/img/wm-logo-poster.webp"><source src="assets/video/wm-logo.mp4" type="video/mp4"></video>
+      <video class="wmv" muted playsinline preload="none" poster="assets/img/wm-logo-poster.webp?v=2"><source src="assets/video/wm-logo.mp4?v=2" type="video/mp4"></video>
       <div class="l3"><div class="l3r">
         <img class="d d4" src="assets/img/wmc-conference.webp" alt="" width="1596" height="290" loading="lazy" decoding="async">
         <img class="d d3" src="assets/img/wmc-conference.webp" alt="" width="1596" height="290" loading="lazy" decoding="async">
@@ -805,12 +805,12 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
 @media (prefers-reduced-motion:reduce){.wmc-soon::before{animation:none}}
 .wmc-sub{margin:0 0 clamp(18px,3vw,36px);font-size:clamp(13px,1.2vw,15px);color:#8b8b90}
 .wmc-art{width:min(100%,960px,(100svh - 300px)*1.6);margin:0 auto;position:relative}
-.wmc-logo{position:relative;aspect-ratio:1120/700;perspective:800px}
+.wmc-logo{position:relative;aspect-ratio:1120/700}
 .wmc-logo img{display:block;height:auto;max-width:none}
 .wmc-logo .glow{position:absolute;left:-10%;right:-10%;top:15%;bottom:-15%;background:radial-gradient(50% 50% at 50% 55%,rgba(236,78,1,.55),rgba(236,78,1,0) 70%);opacity:.22;pointer-events:none}
-.wmc-logo .wmv{position:absolute;left:-4.337%;top:-3.716%;width:110.09%;height:88.08%;object-fit:fill;mix-blend-mode:lighten;pointer-events:none;
-  -webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;
-  mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.wmc-logo .wmv{position:absolute;left:-10.91%;top:-11.603%;width:121.6%;height:103.85%;object-fit:fill;mix-blend-mode:lighten;pointer-events:none;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
 .wmc-logo .l3{position:absolute;left:2.5%;top:71%;width:94.9%;perspective:700px}
 .wmc-logo .l3r{position:relative;transform-style:preserve-3d;transform-origin:50% 40%;transform:rotateY(-26deg)}
 .wmc-logo .l3r img{width:100%}
@@ -820,9 +820,9 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
 .wmc-logo .l3r .f{position:relative}
 @media (prefers-reduced-motion:no-preference){
   .wmc.arm .l3{opacity:0}
-  .wmc.play .wmc-logo{animation:wmcHit .45s linear 1.15s both}
+  .wmc.play .wmv{animation:wmcHit .45s linear 1.15s both}
   .wmc.play .glow{animation:wmcGlow 1.2s ease-out 1.08s both,wmcBreath 4s ease-in-out 2.3s infinite}
-  .wmc.play .l3{animation:wmcIn .2s linear .45s both}
+  .wmc.play .l3{animation:wmcIn .2s linear .45s both,wmcHit .45s linear 1.15s both}
   .wmc.play .l3r{animation:wmcZoom .72s cubic-bezier(.16,1,.3,1) .45s both,wmcSway 3.2s ease-in-out 1.17s infinite alternate}
 }
 @keyframes wmcHit{0%,100%{transform:none}15%{transform:translate(-1.2%,.8%) scale(1.03)}35%{transform:translate(1%,-.6%)}55%{transform:translate(-.5%,.3%)}75%{transform:translate(.25%,0)}}
