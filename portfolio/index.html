@@ -681,7 +681,7 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
     <ul class="tags rv" style="--d:.22s" aria-label="Especialidades"><li>Branding</li><li>Motion</li><li>Campanhas</li><li>Digital</li></ul>
     <p class="acts rv" style="--d:.28s"><a class="btn" href="https://wa.me/5511915111736?text=Ol%C3%A1%2C%20F%C3%A1binho%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" data-ev="contact_click">Vamos conversar <span aria-hidden="true">↗</span></a><a class="lnk" href="#trabalhos">Explorar projetos <span aria-hidden="true">↓</span></a></p>
   </div>
-  <figure class="sobre-foto sobre-vid" id="modo-criacao"><video muted playsinline preload="none" poster="assets/img/capacete-poster.webp?v=2" aria-label="Fábinho Amaral se transformando: um capacete se monta no rosto e os olhos acendem em turquesa"><source src="assets/video/capacete.mp4" type="video/mp4"></video><figcaption class="heli-t" aria-hidden="true"><span>modo criação:</span> ativado<b>.</b></figcaption></figure>
+  <figure class="sobre-foto sobre-vid" id="modo-criacao"><video muted playsinline preload="none" poster="assets/img/capacete-poster.webp?v=2" aria-label="Fábinho Amaral se transformando: um capacete se monta no rosto e os olhos acendem em turquesa"><source src="assets/video/capacete-scrub.mp4" type="video/mp4"></video><figcaption class="heli-t" aria-hidden="true"><span>modo criação:</span> ativado<b>.</b></figcaption></figure>
 <style>
 .sobre-vid{position:relative;aspect-ratio:4/5}
 .sobre-vid video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;mix-blend-mode:lighten;
@@ -696,16 +696,19 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
 <script>
 (()=>{const s=document.getElementById('modo-criacao');if(!s)return;const v=s.querySelector('video');
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- v.addEventListener('timeupdate',()=>{if(v.currentTime>4.1)s.classList.add('lit')});
- v.addEventListener('ended',()=>s.classList.add('idle'));
- const go=()=>{if(v.paused){if(v.ended){v.currentTime=0;s.classList.remove('idle','lit')}v.play().catch(()=>{})}};
- if(!('IntersectionObserver' in window)){v.preload='auto';go();return}
- // carrega antes de chegar e já começa a tocar enquanto o Sobre ainda está entrando na tela
- new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)v.preload='auto'},{rootMargin:'0px 0px 150% 0px'}).observe(s);
- new IntersectionObserver(es=>{for(const e of es){
-   if(e.isIntersecting)go();
-   else{v.pause();v.currentTime=0;s.classList.remove('lit','idle')}
- }},{rootMargin:'0px 0px 30% 0px'}).observe(s);
+ // o capacete acompanha a rolagem: descendo ele monta, subindo ele desmonta
+ v.preload='none';let ready=false,want=0,cur=-1,busy=false,raf=0;
+ const near=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){v.preload='auto';v.load();near.disconnect()}},{rootMargin:'0px 0px 150% 0px'});near.observe(s);
+ v.addEventListener('loadeddata',()=>{ready=true;tick()});
+ v.addEventListener('seeked',()=>{busy=false});
+ const prog=()=>{const r=s.getBoundingClientRect(),vh=innerHeight;return Math.min(1,Math.max(0,(vh-r.top)/(vh*.45+r.height*.5)))};
+ function tick(){raf=0;if(!ready)return;const d=v.duration||6.6,p=prog();want=p*(d-0.05);
+   s.classList.toggle('lit',p>.62);s.classList.toggle('idle',p>=1);
+   if(cur<0)cur=want;else cur+=(want-cur)*.35;
+   if(!busy&&Math.abs(v.currentTime-cur)>1/48){busy=true;v.currentTime=cur}
+   if(Math.abs(want-cur)>.01||busy)raf=requestAnimationFrame(tick)}
+ const req=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
 })();
 </script>
 </div></section>
