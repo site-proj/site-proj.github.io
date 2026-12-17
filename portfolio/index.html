@@ -695,20 +695,25 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
 </style>
 <script>
 (()=>{const s=document.getElementById('modo-criacao');if(!s)return;const v=s.querySelector('video');
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- // o capacete acompanha a rolagem: descendo ele monta, subindo ele desmonta
+ const sec=document.getElementById('sobre'),wrap=sec&&sec.querySelector(':scope>.wrap');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!sec||!wrap)return;
+ // o capacete monta conforme a rolagem; a seção fica presa na tela até ele terminar de montar; voltando, desmonta
+ sec.classList.add('pinh');
+ const lay=()=>{const vh=innerHeight,wh=wrap.offsetHeight;sec.style.setProperty('--wh',wh+'px');sec.style.setProperty('--st',Math.min(0,vh-wh)+'px');sec.style.setProperty('--scrub',Math.round(vh*(vh<700?1.1:1.2))+'px')};
+ lay();
  v.preload='none';let ready=false,want=0,cur=-1,busy=false,raf=0;
- const near=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){v.preload='auto';v.load();near.disconnect()}},{rootMargin:'0px 0px 150% 0px'});near.observe(s);
+ const near=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){v.preload='auto';v.load();near.disconnect()}},{rootMargin:'0px 0px 150% 0px'});near.observe(sec);
  v.addEventListener('loadeddata',()=>{ready=true;tick()});
  v.addEventListener('seeked',()=>{busy=false});
- const prog=()=>{const r=s.getBoundingClientRect(),vh=innerHeight;return Math.min(1,Math.max(0,(vh-r.top)/(vh*.45+r.height*.5)))};
+ const prog=()=>{const r=sec.getBoundingClientRect(),vh=innerHeight,wh=wrap.offsetHeight,st=Math.min(0,vh-wh),end=st+wh-sec.offsetHeight;return Math.min(1,Math.max(0,(vh-r.top)/(vh-end)))};
  function tick(){raf=0;if(!ready)return;const d=v.duration||6.6,p=prog();want=p*(d-0.05);
    s.classList.toggle('lit',p>.62);s.classList.toggle('idle',p>=1);
    if(cur<0)cur=want;else cur+=(want-cur)*.35;
    if(!busy&&Math.abs(v.currentTime-cur)>1/48){busy=true;v.currentTime=cur}
    if(Math.abs(want-cur)>.01||busy)raf=requestAnimationFrame(tick)}
  const req=()=>{if(!raf)raf=requestAnimationFrame(tick)};
- addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',()=>{lay();req()});
+ if(window.ResizeObserver)new ResizeObserver(()=>{lay();req()}).observe(wrap);
 })();
 </script>
 </div></section>
@@ -1295,7 +1300,10 @@ footer{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}footer .fal{h
 .lnk:hover{border-color:var(--ink)}
 .acts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:0}
 /* B. apresentação */
-.sobre{background:var(--g1);position:relative;overflow:hidden}
+.sobre{background:var(--g1);position:relative;overflow:hidden;overflow:clip}
+.sobre.pinh{height:calc(var(--wh,100svh) + var(--scrub,110svh))}
+.sobre.pinh>.wrap{position:sticky;top:var(--st,0px)}
+.sobre.pinh{scroll-snap-align:none}
 .sobre .wrap{max-width:1320px;margin:0 auto;padding:clamp(96px,10vw,140px) max(4vw,16px) 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,80px);align-items:end;min-height:100svh;box-sizing:border-box}
 .sobre .txt{padding-bottom:clamp(48px,7vw,112px);min-width:0}
 .who{font-size:clamp(18px,1.5vw,22px);font-weight:800;letter-spacing:-.01em;line-height:1.2;margin:0 0 20px}
@@ -1376,12 +1384,12 @@ const build=()=>{
   const H=innerHeight,ys=new Set(),add=y=>ys.add(Math.max(0,Math.round(y)));
   const docH=html.scrollHeight;
   // só o começo de cada seção (rolagem natural; encaixe suave, sem travar)
-  document.querySelectorAll('body > section').forEach(sec=>add(sec.getBoundingClientRect().top+scrollY));
+  document.querySelectorAll('body > section:not(.pinh)').forEach(sec=>add(sec.getBoundingClientRect().top+scrollY));
   const fin=[...ys].filter(y=>y>0&&y<=docH-H).sort((a,b)=>a-b);
   box=document.createElement('div');box.setAttribute('aria-hidden','true');
   const PAD=parseFloat(getComputedStyle(html).scrollPaddingTop)||0;
   // destinos de âncora (#contato, #trabalhos...) também viram parada, exatamente onde o link leva
-  const anc=new Set();document.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.getAttribute('href').slice(1);const t=id&&document.getElementById(id);if(t){const y=Math.round(t.getBoundingClientRect().top+scrollY);if(y>0)anc.add(y)}});
+  const anc=new Set();document.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.getAttribute('href').slice(1);const t=id&&document.getElementById(id);if(t&&!t.classList.contains('pinh')){const y=Math.round(t.getBoundingClientRect().top+scrollY);if(y>0)anc.add(y)}});
   box.innerHTML=[...new Set([...fin.filter(y=>![...anc].some(z=>Math.abs(z-y)<4)).map(y=>y+PAD),...anc])].map(y=>`<i class="snapm" style="top:${y}px"></i>`).join('');
   document.body.appendChild(box);html.classList.add('snapx');
 };
