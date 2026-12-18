@@ -167,6 +167,51 @@ html.op-intro-on,html.op-intro-on body{overflow:hidden}
 @keyframes pUp{0%{transform:none;opacity:0}12%{opacity:1}85%{opacity:.8}100%{transform:translate(var(--x),-110vh);opacity:0}}
 .mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.mosaic img{width:100%;border-radius:8px;aspect-ratio:16/9;object-fit:cover}
 @media(max-width:700px){.mosaic{grid-template-columns:1fr}}
+/* Capítulo 8 · O site da cantata: figurino com toque simulado */
+.ctf{--g:#dfbb77;--acc:#dfbb77;background:radial-gradient(ellipse at 70% 0%,#dfbb7714,transparent 60%),#0d0b09;padding:clamp(56px,9vw,120px) 0;overflow:hidden;overflow:clip}
+.ctf-g{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,80px);align-items:center}
+.ctf h2{margin:.1em 0 .45em;font-size:clamp(40px,5.4vw,88px);line-height:.98;letter-spacing:-.02em}
+.ctf-p{color:#b9b2a6;max-width:44ch;font-size:clamp(16px,1.25vw,19px);line-height:1.55;margin:0}
+.ctf-now{margin:28px 0 22px;padding:14px 18px;border-left:2px solid var(--g);background:#dfbb770f;min-height:5.6em;max-width:440px}
+.ctf-now small{display:block;color:#8d867a;font:700 11px/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}
+.ctf-now b{display:block;color:var(--g);font-family:Georgia,serif;font-weight:500;font-size:clamp(18px,1.5vw,22px)}
+.ctf-now span{display:block;color:#efe3cc;font-size:15px;line-height:1.45;margin-top:4px}
+.ctf-dev{border-radius:16px;overflow:hidden;background:#1a1612;box-shadow:0 50px 100px -40px #000,0 0 0 1px #dfbb7740}
+.ctf-dev .bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:#1f1a15;border-bottom:1px solid #dfbb7726}
+.ctf-dev .bar i{width:9px;height:9px;border-radius:50%;background:#ffffff26}
+.ctf-dev .bar span{margin-left:10px;color:#8d867a;font:600 11px/1 system-ui,sans-serif;letter-spacing:.06em}
+.ctf .look-stage{position:relative;width:min(560px,calc((100svh - 200px)*1024/1536),86vw);aspect-ratio:1024/1536;overflow:hidden;isolation:isolate;background:#efe7dc;--look-scale:1.22;-webkit-tap-highlight-color:transparent}
+.ctf .look-base{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctf .look-dim{position:absolute;inset:0;z-index:1;background:#100d0a80;opacity:0;pointer-events:none;transition:opacity .45s ease}
+.ctf .has-front .look-dim{opacity:1}
+.ctf .look-person{position:absolute;z-index:2;margin:0;padding:0;border:0;background:none;cursor:pointer}
+.ctf .look-person img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0;transform-origin:var(--ox,50%) 100%;filter:drop-shadow(0 0 0 #0000);transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .55s ease,opacity 0s linear .55s}
+.ctf .look-person.is-front{z-index:3}
+.ctf .look-person.is-front img{opacity:1;transform:translateY(3%) scale(var(--look-scale));filter:drop-shadow(0 0 1px #ffecbef2) drop-shadow(0 0 5px #f0c878b3) drop-shadow(0 0 14px #dfbb7773) drop-shadow(0 16px 16px #00000073);transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .55s ease,opacity 0s}
+.ctf .look-person:focus-visible{outline:3px solid var(--g);outline-offset:2px;border-radius:8px}
+.ctf .look-card{position:absolute;z-index:6;top:0;left:0;width:180px;padding:12px 14px 13px;border:1px solid #dfbb7799;border-radius:12px;color:#f4ead8;background:linear-gradient(160deg,#221a12f0,#100d0af0);box-shadow:0 14px 34px #00000080;pointer-events:none;opacity:0;visibility:hidden;transform:translateX(var(--cf,10px));transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s linear .35s}
+.ctf .look-card[data-side=left]{--cf:-10px}
+.ctf .look-card.is-open{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease .2s,transform .4s cubic-bezier(.2,.8,.2,1) .2s,visibility 0s}
+.ctf .look-card::before{content:"";position:absolute;top:var(--ay,40px);width:12px;height:12px;border:1px solid #dfbb7799;background:#1f1810;transform:translateY(-50%) rotate(45deg)}
+.ctf .look-card[data-side=right]::before{left:-7px;border-top:0;border-right:0}
+.ctf .look-card[data-side=left]::before{right:-7px;border-bottom:0;border-left:0}
+.ctf .look-card-title{margin:0 0 8px;color:var(--g);font-family:Georgia,serif;font-size:16px;letter-spacing:.06em;line-height:1.2;white-space:nowrap}
+.ctf .look-card-title span{display:block;margin-bottom:2px;color:#a89f90;font:700 10px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.ctf .look-card-items{display:grid;gap:5px;margin:0;padding:0;list-style:none}
+.ctf .look-card-items li{position:relative;padding-left:13px;color:#efe3cc;font-size:13px;line-height:1.35}
+.ctf .look-card-items li::before{content:"";position:absolute;top:.52em;left:0;width:5px;height:5px;border-radius:50%;background:var(--g)}
+.ctf-fin{position:absolute;z-index:8;left:50%;top:96%;width:clamp(46px,12%,64px);aspect-ratio:1;display:grid;place-items:center;color:#fff;pointer-events:none;transform:translate(-30%,-18%);opacity:0;transition:left .85s cubic-bezier(.45,0,.2,1),top .85s cubic-bezier(.45,0,.2,1),opacity .35s}
+.ctf-fin svg{width:78%;height:78%;filter:drop-shadow(0 2px 5px #000c);transition:transform .14s}
+.ctf-fin::before{content:"";position:absolute;left:8%;top:-4%;width:46%;aspect-ratio:1;border-radius:50%;border:2px solid #f6d48f;background:#dfbb7733;opacity:0}
+.ctf-fin.v{opacity:1}.ctf-fin.t svg{transform:scale(.86) translateY(4%)}
+.ctf-fin.t::before{animation:ctfR .7s ease-out}
+@keyframes ctfR{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(2.4)}}
+.ctf-h{position:absolute;z-index:7;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;margin:0;padding:8px 14px;border:1px solid #dfbb77a6;border-radius:99px;background:#16110cd9;color:#f6d48f;font:700 11px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:opacity .4s}
+.ctf-h svg{width:16px;height:16px}
+.ctf .has-front .ctf-h,.ctf .man .ctf-h{opacity:0}
+@media(max-width:820px){.ctf-g{grid-template-columns:1fr}.ctf-dev{justify-self:center;width:min(100%,calc((100svh - 150px)*1024/1536))}.ctf .look-stage{width:100%}.ctf-now{display:none}.ctf .look-card{padding:9px 10px 10px}.ctf .look-card-title{font-size:13px}.ctf .look-card-items li{font-size:11.5px;padding-left:10px}}
+@media(prefers-reduced-motion:reduce){.ctf *{transition:none!important;animation:none!important}}
+
 .conv .wrap{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:clamp(64px,9vw,140px) max(4vw,16px)}
 .conv h2{font-size:clamp(44px,6.4vw,104px);margin-bottom:20px}
 .conv .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:clamp(28px,4vw,56px)}
@@ -957,6 +1002,56 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
   </div>
 </section>
 
+<section class="ctf" id="cantata-site" aria-labelledby="ctf-t"><div class="wrap ctf-g">
+  <div class="ctf-tx">
+    <p class="lab rv">Capítulo 8 · O site da cantata</p>
+    <h2 id="ctf-t" class="rv"><span class="mask"><span>O figurino</span></span><span class="mask"><span style="--d:.1s">ganha vida no toque.</span></span></h2>
+    <p class="ctf-p rv">No site da Cantata de Natal 2026 “Quando o Céu Tocou a Terra”, o guia de looks é interativo: a pessoa tocada dá um passo à frente e mostra o que está vestindo.</p>
+    <p class="ctf-now" aria-live="polite"><small>Agora na frente</small><b>Toque em uma pessoa</b></p>
+    <p class="acts rv"><a class="lnk" href="https://site-proj.github.io/cantata-natal-2026/#figurino" target="_blank" rel="noopener">Abrir o site da cantata <span aria-hidden="true">↗</span></a></p>
+  </div>
+  <div class="ctf-dev rv" style="--d:.12s"><div class="bar"><i></i><i></i><i></i><span>cantata-natal-2026 · figurino</span></div>
+    <div class="look-stage" data-ctf><img class="look-base" src="assets/img/cantata-fig/guia-looks-noite.webp" alt="Guia de looks Sport Chic All Black da Cantata de Natal: seis mulheres e seis homens vestidos de preto, com acessórios dourados" width="2048" height="3072" loading="lazy" decoding="async"><span class="look-dim" aria-hidden="true"></span><button class="look-person" type="button" style="left:2.344%;top:18.945%;width:17.090%;height:36.133%;--ox:22.3%" aria-pressed="false" data-look="Mulheres · Look 1" data-desc="Blazer, blusa e calça pantalona, cinto e acessórios dourados, tênis branco" aria-label="Mulheres, look 1: Blazer, blusa e calça pantalona, cinto e acessórios dourados, tênis branco"><img src="assets/img/cantata-fig/mulheres-1.webp" alt="" width="350" height="1110" loading="lazy" decoding="async"></button><button class="look-person" type="button" style="left:19.531%;top:22.005%;width:17.383%;height:32.617%;--ox:50.0%" aria-pressed="false" data-look="Mulheres · Look 2" data-desc="Vestido midi com manga bufante e sandália de salto" aria-label="Mulheres, look 2: Vestido midi com manga bufante e sandália de salto"><img src="assets/img/cantata-fig/mulheres-2.webp" alt="" width="356" height="1002" loading="lazy" decoding="async"></button><button class="look-person" type="button" style="left:37.207%;top:21.094%;width:13.672%;height:33.268%;--ox:50.0%" aria-pressed="false" data-look="Mulheres · Look 3" data-desc="Blusa sem manga de gola alta, calça pantalona com faixa na cintura e tênis branco" aria-label="Mulheres, look 3: Blusa sem manga de gola alta, calça pantalona com faixa na cintura e tênis branco"><img src="assets/img/cantata-fig/mulheres-3.webp" alt="" width="280" height="1022" loading="lazy" decoding="async"></button><button class="look-person" type="button" style="left:51.465%;top:20.964%;width:13.477%;height:33.594%;--ox:50.0%" aria-pressed="false" data-look="Mulheres · Look 4" data-desc="Vestido envelope midi, bracelete dourado e sandália de salto" aria-label="Mulheres, look 4: Vestido envelope midi, bracelete dourado e sandália de salto"><img src="assets/img/cantata-fig/mulheres-4.webp" alt="" width="276" height="1032" loading="lazy" decoding="async"></button><button class="look-person" type="button" style="left:65.137%;top:19.922%;width:16.309%;height:34.635%;--ox:50.0%" aria-pressed="false" data-look="Mulheres · Look 5" data-desc="Camisa de botão, calça pantalona com faixa na cintura e tênis branco" aria-label="Mulheres, look 5: Camisa de botão, calça pantalona com faixa na cintura e tênis branco"><img src="assets/img/cantata-fig/mulheres-5.webp" alt="" width="334" height="1064" loading="lazy" decoding="async"></button><button class="look-person" type="button" style="left:82.129%;top:21.680%;width:16.016%;height:33.073%;--ox:86.4%" aria-pressed="false" data-look="Mulheres · Look 6" data-desc="Blusa sem manga de gola alta, calça pantalona com cinto dourado e sandália de salto" aria-label="Mulheres, look 6: Blusa sem manga de gola alta, calça pantalona com cinto dourado e sandália de salto"><img src="assets/img/cantata-fig/mulheres-6.webp" alt="" width="328" height="1016" loading="lazy" decoding="async"></button><button class="look-person" type="button" style="left:2.734%;top:63.086%;width:17.090%;height:30.534%;--ox:29.9%" aria-pressed="false" data-look="Homens · Look 1" data-desc="Camisa de botão, calça jeans escura e tênis branco" aria-label="Homens, look 1: Camisa de botão, calça jeans escura e tênis branco"><img src="assets/img/cantata-fig/homens-1.webp" alt="" width="350" height="938" loading="lazy" decoding="async"></button><button class="look-person" type="button" style="left:20.117%;top:60.612%;width:13.770%;height:33.268%;--ox:50.0%" aria-pressed="false" data-look="Homens · Look 2" data-desc="Camisa polo, calça de sarja e tênis preto" aria-label="Homens, look 2: Camisa polo, calça de sarja e tênis preto"><img src="assets/img/cantata-fig/homens-2.webp" alt="" width="282" height="1022" loading="lazy" decoding="async"></button><button class="look-person" type="button" style="left:33.789%;top:61.979%;width:16.016%;height:31.771%;--ox:50.0%" aria-pressed="false" data-look="Homens · Look 3" data-desc="Suéter, calça jeans escura e tênis branco" aria-label="Homens, look 3: Suéter, calça jeans escura e tênis branco"><img src="assets/img/cantata-fig/homens-3.webp" alt="" width="328" height="976" loading="lazy" decoding="async"></button><button class="look-person" type="button" style="left:49.805%;top:61.458%;width:18.164%;height:32.292%;--ox:50.0%" aria-pressed="false" data-look="Homens · Look 4" data-desc="Jaqueta sobre camiseta, calça de sarja e tênis preto" aria-label="Homens, look 4: Jaqueta sobre camiseta, calça de sarja e tênis preto"><img src="assets/img/cantata-fig/homens-4.webp" alt="" width="372" height="992" loading="lazy" decoding="async"></button><button class="look-person" type="button" style="left:68.262%;top:62.891%;width:13.281%;height:30.729%;--ox:50.0%" aria-pressed="false" data-look="Homens · Look 5" data-desc="Blusa de gola alta, calça de sarja e tênis claro" aria-label="Homens, look 5: Blusa de gola alta, calça de sarja e tênis claro"><img src="assets/img/cantata-fig/homens-5.webp" alt="" width="272" height="944" loading="lazy" decoding="async"></button><button class="look-person" type="button" style="left:81.543%;top:61.003%;width:16.602%;height:32.943%;--ox:86.8%" aria-pressed="false" data-look="Homens · Look 6" data-desc="Camisa de botão, calça jeans escura e tênis preto" aria-label="Homens, look 6: Camisa de botão, calça jeans escura e tênis preto"><img src="assets/img/cantata-fig/homens-6.webp" alt="" width="340" height="1012" loading="lazy" decoding="async"></button><div class="look-card" aria-hidden="true"><p class="look-card-title"></p><ul class="look-card-items"></ul></div><span class="ctf-fin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 11.5V5.75a1.75 1.75 0 1 1 3.5 0V11m0-1.25a1.75 1.75 0 1 1 3.5 0V12m0-.75a1.75 1.75 0 1 1 3.5 0v3.5A6.25 6.25 0 0 1 13.25 21h-1.1a6 6 0 0 1-4.6-2.15l-3.03-3.62a1.6 1.6 0 0 1 2.32-2.2L9 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="ctf-h" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 11.5V5.75a1.75 1.75 0 1 1 3.5 0V11m0-1.25a1.75 1.75 0 1 1 3.5 0V12m0-.75a1.75 1.75 0 1 1 3.5 0v3.5A6.25 6.25 0 0 1 13.25 21h-1.1a6 6 0 0 1-4.6-2.15l-3.03-3.62a1.6 1.6 0 0 1 2.32-2.2L9 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Toque nas pessoas</span></p></div>
+  </div>
+</div></section>
+<script>
+(()=>{
+// Capítulo 8: figurino do site da cantata. Um dedo simulado toca nas pessoas e elas dão um passo à frente;
+// um toque de verdade assume o controle (como no site).
+const st=document.querySelector('[data-ctf]');if(!st)return;
+const ppl=[...st.querySelectorAll('.look-person')],card=st.querySelector('.look-card'),tt=card.querySelector('.look-card-title'),ul=card.querySelector('.look-card-items'),fin=st.querySelector('.ctf-fin'),now=document.querySelector('.ctf-now');
+let cur=null,man=false,vis=false,tm=0,step=0;
+const items=d=>{const a=d.split(', '),l=a.pop(),k=l.lastIndexOf(' e ');k>0?a.push(l.slice(0,k),l.slice(k+3)):a.push(l);return a.map(t=>t[0].toUpperCase()+t.slice(1))};
+const place=p=>{const S=st.getBoundingClientRect(),b=p.getBoundingClientRect(),s=1.22,ox=(parseFloat(p.style.getPropertyValue('--ox'))||50)/100;
+  const x=b.left-S.left,y=b.top-S.top,w=b.width,h=b.height,l=x+ox*w*(1-s),r=l+s*w,bt=y+h*1.03,tp=bt-s*h,g=Math.max(6,S.width*.015),m=Math.max(6,S.width*.02);
+  const side=(S.width-r)>=l?'right':'left',sp=side==='right'?S.width-r:l,wd=Math.min(Math.max(sp-g-m,S.width*.34),S.width*.48,240);
+  card.style.width=wd+'px';let cx=side==='right'?r+g:l-g-wd;cx=Math.min(Math.max(cx,m),S.width-wd-m);card.dataset.side=side;card.style.left=cx+'px';
+  const ch=card.offsetHeight,to=tp+(bt-tp)*.3,cy=Math.min(Math.max(to-ch*.3,m),S.height-ch-m);card.style.top=cy+'px';card.style.setProperty('--ay',Math.min(Math.max(to-cy,16),ch-16)+'px')};
+const sel=p=>{cur=p;ppl.forEach(q=>{q.classList.toggle('is-front',q===p);q.setAttribute('aria-pressed',q===p)});st.classList.toggle('has-front',!!p);
+  if(!p){card.classList.remove('is-open');now&&(now.innerHTML='<small>Agora na frente</small><b>Toque em uma pessoa</b>');return}
+  const [g,l]=p.dataset.look.split(' · ');tt.innerHTML='<span>'+g+'</span>'+l;ul.innerHTML=items(p.dataset.desc).map(t=>'<li>'+t+'</li>').join('');place(p);card.classList.add('is-open');
+  now&&(now.innerHTML='<small>Agora na frente · '+g+'</small><b>'+l+'</b><span>'+p.dataset.desc+'</span>')};
+const W=ms=>new Promise(r=>{tm=setTimeout(r,ms)});
+const seq=[1,9,3,6,4,11,0,8];
+async function run(){
+  const my=++step,ok=()=>my===step&&vis&&!man;
+  await W(600);if(!ok())return;fin.classList.add('v');
+  for(let n=0;ok();n++){
+    if(n%5===4){fin.style.left='50%';fin.style.top='96%';await W(700);if(!ok())return;sel(null);await W(1400);continue}
+    const p=ppl[seq[(n-Math.floor(n/5))%seq.length]],S=st.getBoundingClientRect(),b=p.getBoundingClientRect();
+    fin.style.left=(b.left-S.left+b.width*.5)/S.width*100+'%';fin.style.top=(b.top-S.top+b.height*.4)/S.height*100+'%';
+    await W(950);if(!ok())return;fin.classList.add('t');await W(170);fin.classList.remove('t');sel(p);await W(2600);
+  }
+};
+const halt=()=>{step++;clearTimeout(tm);fin.classList.remove('v','t')};
+const take=()=>{if(!man){man=true;st.classList.add('man');halt()}};
+ppl.forEach(p=>p.addEventListener('click',e=>{if(e.isTrusted)take();sel(p===cur?null:p)}));
+st.addEventListener('click',e=>{if(e.isTrusted&&!e.target.closest('.look-person')){take();sel(null)}});
+addEventListener('resize',()=>cur&&place(cur),{passive:true});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+new IntersectionObserver(es=>{vis=es[0].intersectionRatio>.5;if(vis&&!man)run();else{halt();if(!man)sel(null)}},{threshold:[0,.5,.7]}).observe(st);
+})();
+</script>
 <section class="brands" id="marcas"><div class="wrap">
   <p class="lab rv">Capítulo 9 · Outras marcas <span class="star">Destaque</span></p>
   <h2 class="rv"><span class="mask"><span>Fora do palco,</span></span><span class="mask"><span style="--d:.1s">o mesmo cuidado.</span></span></h2>
