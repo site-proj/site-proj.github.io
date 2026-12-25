@@ -3,6 +3,7 @@
   // ---------- palco: 16:9 no desktop, 9:16 no celular ----------
   const c=document.getElementById('intro-c'), g=c.getContext('2d',{alpha:false});
   const land = innerWidth >= innerHeight;
+  const CURTA=!/[?&]intro/.test(location.search);   // primeira visita: versão curta, entra sozinha no site; botão Abertura: filme completo
   const clamp0=(x,a,b)=>Math.max(a,Math.min(b,x));
   const AR=(root.clientWidth||innerWidth)/(root.clientHeight||innerHeight);  // palco no formato exato da tela (sem faixas)
   const W = land?Math.round(1080*clamp0(AR,1.33,2.4)):1080, H = land?1080:Math.round(1080/clamp0(AR,0.42,0.75)); c.width=W; c.height=H;
@@ -69,8 +70,8 @@
   }
 
   // ---------- foto ----------
-  const figImg=new Image(); figImg.src='assets/img/intro-cruzado.webp';      // braços cruzados
-  const fig2Img=new Image(); fig2Img.src='assets/img/intro-aberto.webp'; // braços abertos
+  const figImg=new Image(); if(!CURTA)figImg.src='assets/img/intro-cruzado.webp';      // braços cruzados
+  const fig2Img=new Image(); if(!CURTA)fig2Img.src='assets/img/intro-aberto.webp'; // braços abertos
   let fig=figImg, fig2=fig2Img;
   // base da foto dissolve (sem corte seco)
   function fadeBottom(img,frac){ if(!img.naturalWidth)return img; const cv=document.createElement('canvas'); cv.width=img.naturalWidth; cv.height=img.naturalHeight; const x=cv.getContext('2d'); x.drawImage(img,0,0);
@@ -153,7 +154,7 @@
     const compW=thick+gap+wB, left=CX-compW/2;
     const k=eio((t-0.8)/0.65);
     // complemento: "além do óbvio." vira "o óbvio é só o começo." (o "óbvio" e o ponto são reaproveitados)
-    const PH=2.4, m=eio((t-PH)/0.5), gone=eio((t-PH)/0.35);
+    const PH=CURTA?99:2.4, m=eio((t-PH)/0.5), gone=eio((t-PH)/0.35);
     const off=(str,sz)=> str? tw(str,sz)+TRK*sz : 0;
     const TF= land? TRK0 : -0.135;   // celular: letras mais juntas
     TRK=TF;
@@ -263,8 +264,8 @@
   }
 
   // ---------- timeline + corte diagonal entre cenas ----------
-  const SC=[{d:3.4,bg:BLACK,f:s0},{d:3.45,bg:WHITE,f:s1},{d:4.45,bg:BLACK,f:s2},{d:4.4,bg:WHITE,f:s3},{d:2.3,bg:BLACK,f:s4,last:true}];
-  const TOTAL=SC.reduce((a,s)=>a+s.d,0), CTA_T=TOTAL-0.75;
+  const SC=CURTA?[{d:2.75,bg:BLACK,f:s2},{d:1.95,bg:BLACK,f:s4,last:true}]:[{d:3.4,bg:BLACK,f:s0},{d:3.45,bg:WHITE,f:s1},{d:4.45,bg:BLACK,f:s2},{d:4.4,bg:WHITE,f:s3},{d:2.3,bg:BLACK,f:s4,last:true}];
+  const TOTAL=SC.reduce((a,s)=>a+s.d,0), CTA_T=CURTA?Infinity:TOTAL-0.75;
   function at(t){ let a=0,i=0; for(;i<SC.length-1;i++){ if(t<a+SC[i].d)break; a+=SC[i].d; } return {i,tl:t-a}; }
   // tela dividida preto | verde: entra fechando, sai cada cor para um lado
   const TIN=0.2, TOUT=0.32, OPEN=0.42;
@@ -305,7 +306,7 @@
     if(bg!==lastBg){ root.style.background=bg; root.classList.toggle('dark',bg===BLACK); lastBg=bg; }
     acts.classList.toggle('on', t>=CTA_T);
   }
-  function tick(now){ if(!playing)return; elapsed=(now-start)/1000*SPEED; if(elapsed>=TOTAL){ paint(TOTAL); playing=false; ended=true; return; } paint(elapsed); raf=requestAnimationFrame(tick); }
+  function tick(now){ if(!playing)return; elapsed=(now-start)/1000*SPEED; if(elapsed>=TOTAL){ paint(TOTAL); playing=false; ended=true; if(CURTA)setTimeout(done,350); return; } paint(elapsed); raf=requestAnimationFrame(tick); }
   function done(){ playing=false; cancelAnimationFrame(raf); window.__introDone(); }
   skip.addEventListener('click',done);
   cta.addEventListener('click',e=>{ e.preventDefault(); done(); });
@@ -317,7 +318,7 @@
   document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(playing){ cancelAnimationFrame(raf); playing='paused'; } } else if(playing==='paused'){ playing=true; start=performance.now()-elapsed*1000/SPEED; raf=requestAnimationFrame(tick); } });
   if(location.search.indexOf('introtest')>-1){ window.__btSeek=t=>{ cancelAnimationFrame(raf); playing=false; paint(t); }; window.__btTotal=TOTAL; }
   const fontsReady=document.fonts&&document.fonts.load ? Promise.all([document.fonts.load(`700 100px "Space Mono"`),document.fonts.load(`400 24px "Space Mono"`)]).catch(()=>{}) : Promise.resolve();
-  const imgReady=Promise.all([figImg,fig2Img].map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve())).then(()=>{ fig=fadeBottom(figImg,0.24); fig2=fadeBottom(fig2Img,0.24); });
+  const imgReady=Promise.all((CURTA?[]:[figImg,fig2Img]).map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve())).then(()=>{ fig=fadeBottom(figImg,0.24); fig2=fadeBottom(fig2Img,0.24); });
   Promise.all([fontsReady,imgReady]).then(()=>{
     if(window.__introOver)return;
     window.__introStarted=true; root.classList.add('run');

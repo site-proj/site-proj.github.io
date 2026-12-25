@@ -85,7 +85,7 @@ html.op-intro-on,html.op-intro-on body{overflow:hidden}
   setTimeout(function(){ if(!window.__introStarted) window.__introDone(); },5000);
 })();
 </script>
-<script src="assets/js/intro.js?v=36" defer></script>
+<script src="assets/js/intro.js?v=38" defer></script>
 
 <style>
 .top{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:10px max(4vw,16px);color:#f2f2f0;transition:transform .45s cubic-bezier(.65,0,.35,1),background .3s,backdrop-filter .3s;text-shadow:0 1px 10px #0008}
@@ -661,33 +661,6 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
 .end .rot{height:1.42em;margin-bottom:-.32em}.end .rot span{height:1.42em;line-height:1.2;padding-top:.02em;box-sizing:border-box}.end h2 .mask:last-child{padding-bottom:.34em;margin-bottom:-.24em}
 @media(min-width:821px){.ring-nav{position:absolute!important;left:0;right:0;top:56%;justify-content:space-between!important;padding:0 max(6vw,24px)!important;pointer-events:none}.ring-nav button{pointer-events:auto;width:60px!important;height:60px!important;border-radius:30px!important}}
 </style>
-<section class="mf mf-id" id="manifesto" aria-label="Manifesto criativo"><div class="mf-in">
-  <div class="mf-rule" aria-hidden="true"><span>Manifesto criativo</span><span>N° 00</span></div>
-  <p class="mf-k">Creative identity / 2026</p>
-  <h1 class="mf-name" aria-label="Fábinho Amaral."><span data-mfsplit>FÁBINHO</span> <span data-mfsplit>AMARAL<i>.</i></span></h1>
-  <div class="mf-foot"><p class="mf-role">Creative Director &amp; Multidisciplinary Designer</p>
-  <p class="mf-hint" aria-hidden="true">role ↓</p></div>
-</div></section>
-<section class="mf mf-s mf-1" data-mf aria-labelledby="mf1"><div class="mf-st">
-  <span class="mf-num" aria-hidden="true">01</span>
-  <p class="mf-k">01 — Imaginação</p>
-  <h2 class="mf-ph" id="mf1" aria-label="Imagino o que ainda não existe."><span class="ln" data-mfsplit>IMAGINO O QUE</span><span class="ln" data-mfsplit>AINDA NÃO</span><span class="ln lime" data-mfsplit>EXISTE.</span></h2>
-</div></section>
-<section class="mf mf-s mf-2" data-mf aria-labelledby="mf2"><div class="mf-st"><div class="mf-grid" aria-hidden="true"></div>
-  <span class="mf-num" aria-hidden="true">02</span>
-  <p class="mf-k">02 — Identidade</p>
-  <h2 class="mf-ph" id="mf2" aria-label="Dou identidade ao que tem propósito."><span class="ln" data-mfsplit>DOU</span><span class="ln"><b class="mark" data-mfsplit>IDENTIDADE</b></span><span class="ln" data-mfsplit>AO QUE TEM</span><span class="ln" data-mfsplit>PROPÓSITO.</span></h2>
-</div></section>
-<section class="mf mf-s mf-3" data-mf aria-labelledby="mf3"><div class="mf-st">
-  <span class="mf-num" aria-hidden="true">03</span>
-  <p class="mf-k">03 — Movimento</p>
-  <h2 class="mf-ph" id="mf3" aria-label="Coloco ideias em movimento."><span class="ln l1">COLOCO IDEIAS</span><span class="ln l2">EM <span class="mv" data-echo="MOVIMENTO.">MOVIMENTO.</span></span></h2>
-</div></section>
-<section class="mf mf-s mf-4" data-mf aria-labelledby="mf4"><div class="mf-st"><div class="mf-grid" aria-hidden="true"></div>
-  <h2 class="mf-end" id="mf4" aria-label="Além do óbvio."><span data-mfsplit>ALÉM DO</span> <span data-mfsplit>ÓBVIO<i>.</i></span></h2>
-  <img class="mf-fal" src="assets/img/brand/fal-branco.svg" width="979" height="405" alt="faL., assinatura de Fábinho Amaral" loading="lazy">
-  <p class="mf-sig"><span>Mais que uma assinatura.</span> <span>Minha maneira de criar.</span></p>
-</div></section>
 <style>
 /* ===== Manifesto criativo ===== */
 .mf{--mono:"Space Mono",ui-monospace,monospace;--disp:"Archivo Black","Schibsted Grotesk",sans-serif;background:var(--bk);color:var(--ink);position:relative}
@@ -762,41 +735,6 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
 @media(max-width:820px){.mf-s{height:125vh}.mf-ph{font-size:min(10.4vw,16svh)}.mf-name{font-size:min(17.5vw,26svh)}.mf-end{font-size:min(16vw,20svh)}.mf-1 .c{filter:none}.mf-3 .l1{transform:translateX(calc((.55 - var(--p))*56vw)) skewX(calc(var(--v)*-12deg))}.mf-3 .l2{transform:translateX(calc((var(--p) - .55)*56vw)) skewX(calc(var(--v)*12deg))}.mf-sig span{display:block}}
 @media (prefers-reduced-motion:reduce){.mf-fal{--q:1!important}.mf-s{height:auto}.mf-st{position:relative;min-height:100svh}.mf-s{--p:.62!important;--v:0!important}.mf-name .c{transform:none;clip-path:none}.mf-role{opacity:1}}
 </style>
-<script>
-(()=>{
-  // letras viram spans (o texto completo fica no aria-label do título)
-  document.querySelectorAll('[data-mfsplit]').forEach(el=>{
-    const sec=el.closest('.mf');const all=sec.querySelectorAll('[data-mfsplit]');let base=0;for(const x of all){if(x===el)break;base+=x.textContent.length}
-    const n=[...all].reduce((a,x)=>a+x.textContent.length,0);
-    const nodes=[...el.childNodes];el.textContent='';
-    nodes.forEach(nd=>{const txt=nd.textContent;const wrap=nd.nodeType===1?nd.cloneNode(false):null;const tgt=wrap||el;
-      [...txt].forEach(ch=>{const sp=document.createElement('span');sp.className='c';sp.setAttribute('aria-hidden','true');sp.textContent=ch===' '?'\u00a0':ch;
-        const i=base++;sp.style.setProperty('--i',i);sp.style.setProperty('--n',n);
-        const r=(k)=>{const x=Math.sin((i+1)*k)*43758.5453;return (x-Math.floor(x))*2-1};
-        sp.style.setProperty('--rx',(r(12.9)*1.6).toFixed(2));sp.style.setProperty('--ry',(r(78.2)*1.2).toFixed(2));sp.style.setProperty('--rr',(r(37.7)*70).toFixed(1));
-        tgt.appendChild(sp)});
-      if(wrap)el.appendChild(wrap)});
-  });
-  document.querySelectorAll('.mf-2 .mark').forEach(m=>{const cs=m.querySelectorAll('.c');cs.forEach((c,i)=>{c.style.setProperty('--mi',i);c.style.setProperty('--mn',cs.length)})});
-  document.querySelectorAll('.mf-2 .mark,.mf-4 .mf-end').forEach(el=>{const g=document.createElement('span');g.className='gx';g.setAttribute('aria-hidden','true');g.innerHTML='<i></i>';el.appendChild(g)});
-  const id=document.querySelector('.mf-id');new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)id.classList.add('on')}),{threshold:.05}).observe(id);
-  const secs=[...document.querySelectorAll('[data-mf]')],mv=document.querySelector('.mf-3');let ly=scrollY,v=0,raf=0;
-  const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
-  const upd=()=>{raf=0;const H=innerHeight;secs.forEach(s=>{const r=s.getBoundingClientRect();if(r.bottom<-H||r.top>2*H)return;s.style.setProperty('--p',clamp((H*.55-r.top)/(r.height-H*.45)).toFixed(4))});
-    const dy=scrollY-ly;ly=scrollY;v+=(clamp(dy/60,-1,1)-v)*.25;if(Math.abs(v)<.002)v=0;mv.style.setProperty('--v',v.toFixed(3));mv.style.setProperty('--va',Math.min(1,Math.abs(v)*4).toFixed(3));if(v)raf=requestAnimationFrame(upd)};
-  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();
-})();
-</script>
-<section class="sobre" id="sobre"><div class="wrap">
-  <div class="txt">
-    <p class="lab rv">Por trás das ideias</p>
-    <p class="who rv">Fábinho Amaral <span>Direção criativa · design · motion</span></p>
-    <h2 class="rv" style="--d:.08s">Eu não crio apenas para ser visto. <em>Crio para ser lembrado.</em></h2>
-    <p class="lead rv" style="--d:.16s">Sou Fábinho Amaral. Unindo direção criativa, design, motion e tecnologia, transformo ideias em identidades e experiências que conectam pessoas e marcas.</p>
-    <ul class="tags rv" style="--d:.22s" aria-label="Especialidades"><li>Branding</li><li>Motion</li><li>Campanhas</li><li>Digital</li></ul>
-    <p class="acts rv" style="--d:.28s"><a class="btn" href="https://wa.me/5511915111736?text=Ol%C3%A1%2C%20F%C3%A1binho%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" data-ev="contact_click">Vamos conversar <span aria-hidden="true">↗</span></a><a class="lnk" href="#trabalhos">Explorar projetos <span aria-hidden="true">↓</span></a></p>
-  </div>
-  <figure class="sobre-foto sobre-vid" id="modo-criacao"><video muted playsinline preload="none" poster="assets/img/capacete-poster.webp?v=2" aria-label="Fábinho Amaral se transformando: um capacete se monta no rosto e os olhos acendem em turquesa"><source src="assets/video/capacete-scrub.mp4" type="video/mp4"></video><figcaption class="heli-t" aria-hidden="true"><span>modo criação:</span> ativado<b>.</b></figcaption></figure>
 <style>
 .sobre-vid{position:relative;aspect-ratio:4/5}
 .sobre-vid video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;mix-blend-mode:lighten;
@@ -808,54 +746,6 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
 @keyframes heliFloat{0%,100%{transform:none;filter:none}50%{transform:translateY(-1.2%) scale(1.02);filter:brightness(1.12) saturate(1.15)}}
 @media (prefers-reduced-motion:reduce){.heli-t{opacity:1;transform:none}}
 </style>
-<script>
-(()=>{const s=document.getElementById('modo-criacao');if(!s)return;const v=s.querySelector('video');
- const sec=document.getElementById('sobre'),wrap=sec&&sec.querySelector(':scope>.wrap');
- if(matchMedia('(prefers-reduced-motion: reduce)').matches||!sec||!wrap)return;
- // o capacete monta conforme a rolagem; a seção fica presa na tela até ele terminar de montar; voltando, desmonta
- sec.classList.add('pinh');
- const lay=()=>{const vh=innerHeight,wh=wrap.offsetHeight;sec.style.setProperty('--wh',wh+'px');sec.style.setProperty('--st',Math.min(0,vh-wh)+'px');sec.style.setProperty('--scrub',Math.round(vh*(vh<700?1.1:1.2))+'px')};
- lay();
- v.preload='none';let ready=false,want=0,cur=-1,busy=false,raf=0;
- const near=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){v.preload='auto';v.load();near.disconnect()}},{rootMargin:'0px 0px 150% 0px'});near.observe(sec);
- v.addEventListener('loadeddata',()=>{ready=true;tick()});
- v.addEventListener('seeked',()=>{busy=false});
- const prog=()=>{const r=sec.getBoundingClientRect(),vh=innerHeight,wh=wrap.offsetHeight,st=Math.min(0,vh-wh),end=st+wh-sec.offsetHeight;return Math.min(1,Math.max(0,(vh-r.top)/(vh-end)))};
- function tick(){raf=0;if(!ready)return;const d=v.duration||6.6,p=prog();want=p*(d-0.05);
-   s.classList.toggle('lit',p>.62);s.classList.toggle('idle',p>=1);
-   if(cur<0)cur=want;else cur+=(want-cur)*.35;
-   if(!busy&&Math.abs(v.currentTime-cur)>1/48){busy=true;v.currentTime=cur}
-   if(Math.abs(want-cur)>.01||busy)raf=requestAnimationFrame(tick)}
- const req=()=>{if(!raf)raf=requestAnimationFrame(tick)};
- addEventListener('scroll',req,{passive:true});addEventListener('resize',()=>{lay();req()});
- if(window.ResizeObserver)new ResizeObserver(()=>{lay();req()}).observe(wrap);
-})();
-</script>
-</div></section>
-<section class="idx" id="trabalhos"><div class="wrap">
-  <div class="hd"><p class="lab rv">Trabalhos selecionados</p><h2 class="rv">Explore por especialidade.</h2></div>
-  <div class="cats">
-    <a class="cat rv" href="#marcas" data-ev="category_select" style="--c:#b6f000"><figure><img loading="lazy" decoding="async" src="assets/img/chazak-veiculo-640.webp" srcset="assets/img/chazak-veiculo-640.webp 640w, assets/img/chazak-veiculo-1287.webp 1287w" sizes="(max-width:479px) 40vw, (max-width:1000px) 50vw, 25vw" width="640" height="452" alt="Carro com a identidade visual da Chazak"></figure><div><b>Branding</b><span>Identidades que ganham vida.</span><small>Chazak</small></div></a>
-    <a class="cat rv" href="#telao" data-ev="category_select" style="--c:#f2c35b;--d:.06s"><figure><img loading="lazy" decoding="async" src="assets/img/poster-telao-640.webp" srcset="assets/img/poster-telao-640.webp 640w, assets/img/poster-telao-1600.webp 1600w" sizes="(max-width:479px) 40vw, (max-width:1000px) 50vw, 25vw" width="640" height="360" alt="Abertura da Cantata de Natal Quando o Céu Tocou a Terra"></figure><div><b>Motion</b><span>Ideias em movimento.</span><small>Cantata de Natal · KOMMU · SUMMIT</small></div></a>
-    <a class="cat rv" href="#praise" data-ev="category_select" style="--c:#e7c98a;--d:.12s"><figure><img loading="lazy" decoding="async" src="assets/img/rp-vemai-640.webp" width="640" height="800" alt="Arte Vem aí, Renascer Praise XXVI"></figure><div><b>Campanhas</b><span>Mensagens que mobilizam.</span><small>Renascer Praise · Worship Movement</small></div></a>
-    <a class="cat rv" href="#convidar" data-ev="category_select" style="--c:#7fb4ff;--d:.18s"><figure><img loading="lazy" decoding="async" src="assets/img/celebrai-convite-640.webp" srcset="assets/img/celebrai-convite-640.webp 640w, assets/img/celebrai-convite-1600.webp 1600w" sizes="(max-width:479px) 40vw, (max-width:1000px) 50vw, 25vw" width="640" height="360" alt="Site-convite da Cantata Celebrai"></figure><div><b>Experiências digitais</b><span>Design que aproxima pessoas.</span><small>Celebrai · Renascer Praise · Sites</small></div></a>
-  </div>
-</div></section>
-<span id="inicio" aria-hidden="true"></span>
-<span id="projetos" aria-hidden="true"></span>
-<section class="rp" id="praise" data-rp><div class="st">
-  <div class="bgx" aria-hidden="true"></div>
-  <div class="big" aria-hidden="true">RENASCER PRAISE XXVI</div>
-  <div class="t">
-    <p class="lab rv">Capítulo 1 · Renascer Praise XXVI <span class="star">Destaque</span></p>
-    <h2 class="rv">Gravação Renascer Praise XXVI</h2>
-    <p class="rv" style="--d:.15s">Campanha de lançamento da nova gravação, assinada pela Louvor Nacional e Internacional. O anúncio “Vem aí”, com a Bispa Sônia no palco, abre a série. “Remember!” convoca o grande coral para reviver canções que atravessaram gerações. Tipografia dourada, luz de show e muito contraste.</p>
-  </div>
-  <div class="cards">
-    <figure class="c1"><img loading="lazy" decoding="async" srcset="assets/img/rp-vemai-640.webp 640w, assets/img/rp-vemai-900.webp 900w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/rp-vemai-900.webp" alt="Vem aí: Renascer Praise XXVI, com a Bispa Sônia"></figure>
-    <figure class="c2"><img loading="lazy" decoding="async" srcset="assets/img/rp-remember-640.webp 640w, assets/img/rp-remember-900.webp 900w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/rp-remember-900.webp" alt="Remember! Faça parte do grande coral"></figure>
-  </div>
-</div></section>
 <style>
 /* Capítulo 1 · App de estudo do Renascer Praise XXVI */
 .rpa{--acc:#ff9a5c;position:relative;overflow:hidden;background:radial-gradient(60% 46% at 50% 74%,#6b2a0c 0%,#2a120899 52%,#0000 100%),linear-gradient(#07060a,#120a07 45%,#0a0a0b)}
@@ -877,84 +767,6 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
 @media(min-width:821px){.rpa-f .m{transform:scale(1.09)}.rpa-f .m figcaption{transform:scale(.92)}}
 @media(max-width:820px){.rpa-h{grid-template-columns:minmax(0,1fr)}.rpa-f{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;align-items:start}.rpa-f .m{grid-column:1/-1;order:-1;width:min(66vw,280px);margin-inline:auto}.rpa-f figure:not(.m)>div{border-width:5px;border-radius:26px}}
 </style>
-<section class="rpa" id="praise-app" aria-labelledby="rpa-t"><div class="wrap">
-  <div class="rpa-h">
-    <div><p class="lab rv">Capítulo 1 · O app de estudo</p><h2 id="rpa-t" class="rv"><span class="mask"><span>Do palco</span></span><span class="mask"><span style="--d:.1s">para o bolso.</span></span></h2></div>
-    <div class="rv" style="--d:.15s"><p class="rpa-p">Um material de estudo para o coral e a banda da gravação. Cada pessoa abre no celular e estuda a sua parte.</p>
-    <ul><li><b>Vozes:</b> estudo separado por soprano, contralto e tenor</li><li><b>Banda:</b> cifra e partitura no mesmo lugar</li><li><b>Teclado:</b> as notas descem e as teclas acendem no tempo da música</li></ul></div>
-  </div>
-  <div class="rpa-f">
-    <figure class="rv"><div><img loading="lazy" decoding="async" src="assets/img/rp-app-home-780.webp" srcset="assets/img/rp-app-home-390.webp 390w, assets/img/rp-app-home-780.webp 780w" sizes="(max-width:820px) 60vw, 300px" width="780" height="1688" alt="Tela inicial do app Renascer Praise XXVI, com as áreas Vozes e Banda"></div><figcaption>Tela inicial</figcaption></figure>
-    <figure class="m rv" style="--d:.1s"><div><video data-auto muted loop playsinline preload="none" width="600" height="1298" poster="assets/img/rp-app-teclado-780.webp" src="assets/video/rp-app-teclado.mp4" aria-label="Teclado do app tocando: as notas descem e as teclas acendem em laranja"></video></div><figcaption>Introdução no teclado, nota por nota</figcaption></figure>
-    <figure class="rv" style="--d:.2s"><div><img loading="lazy" decoding="async" src="assets/img/rp-app-vozes-780.webp" srcset="assets/img/rp-app-vozes-390.webp 390w, assets/img/rp-app-vozes-780.webp 780w" sizes="(max-width:820px) 60vw, 300px" width="780" height="1688" alt="Área Vozes do app, com progresso de estudo e repertório"></div><figcaption>Vozes, com progresso de estudo</figcaption></figure>
-  </div>
-</div></section>
-<aside class="case" style="--c:#e7c98a" aria-label="Case Renascer Praise XXVI"><div class="case-in">
-  <header class="rv"><p class="k">Case em destaque · Campanha e app</p><h3>Renascer Praise XXVI <span>Uma campanha para reviver gerações.</span></h3></header>
-  <dl class="rv" style="--d:.08s"><div><dt>Desafio</dt><dd>Comunicar a nova gravação, convidar o público para o grande coral e ajudar coral e banda a estudar.</dd></div><div><dt>Conceito</dt><dd>A força de uma história coletiva, traduzida em luz de palco, dourado e contraste.</dd></div><div><dt>Solução</dt><dd>Campanha visual de anúncio e convocação, com peças que conectam memória e expectativa, e um app de estudo para coral e banda.</dd></div><div><dt>Entregas</dt><dd>Peça de anúncio “Vem aí” · peça de convocação “Remember!” · app de estudo com vozes, cifra, partitura e teclado</dd></div></dl>
-  <p class="acts rv" style="--d:.14s"><a class="btn" href="https://wa.me/5511915111736?text=Ol%C3%A1%2C%20F%C3%A1binho%21%20Vi%20o%20case%20Renascer%20Praise%20XXVI%20no%20seu%20portf%C3%B3lio%20e%20quero%20criar%20uma%20campanha." target="_blank" rel="noopener" data-ev="contact_click">Vamos criar sua próxima campanha <span aria-hidden="true">↗</span></a><a class="lnk" href="projetos/renascer-praise/" data-ev="project_open">Ver case completo <span aria-hidden="true">→</span></a></p>
-</div></aside>
-
-
-<section class="cvi" id="convidar" data-prog><div class="st">
-  <div class="sky" aria-hidden="true"></div>
-  <div class="rays" aria-hidden="true"></div>
-  <div class="parts" id="parts" aria-hidden="true"></div>
-  <img loading="lazy" decoding="async" srcset="assets/img/cv-nuvem1-640.webp 640w, assets/img/cv-nuvem1-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="cl cl1" src="assets/img/cv-nuvem1-1600.webp" alt="" aria-hidden="true">
-  <img loading="lazy" decoding="async" srcset="assets/img/cv-nuvem2-640.webp 640w, assets/img/cv-nuvem2-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="cl cl2" src="assets/img/cv-nuvem2-1600.webp" alt="" aria-hidden="true">
-  <img loading="lazy" decoding="async" srcset="assets/img/cv-nuvem1-640.webp 640w, assets/img/cv-nuvem1-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="cl cl3" src="assets/img/cv-nuvem1-1600.webp" alt="" aria-hidden="true">
-  <div class="shade" aria-hidden="true"></div>
-  
-  <p class="hint2" aria-hidden="true">ROLE PARA ABRIR O CÉU ↓</p>
-</div></section>
-
-<section class="conv"><div class="wrap">
-  <div class="head">
-    <div><p class="lab rv">Capítulo 2 · Convidar <span class="star">Destaque</span></p><h2 class="rv"><span class="mask"><span>Um site que</span></span><span class="mask"><span style="--d:.1s">vira convite.</span></span></h2></div>
-    <ul class="rv" style="--d:.2s"><li>Cantata Celebrai, “Uma eternidade feliz”, Renascer Hall</li><li>Convite com o nome do convidado, pronto para o WhatsApp</li><li>Elenco, vídeo dos solistas, agenda e mapa</li><li>Arte própria para computador e para celular</li></ul>
-  </div>
-  <div class="show">
-    <div class="rv"><div class="browser"><b></b><img srcset="assets/img/celebrai-convite-640.webp 640w, assets/img/celebrai-convite-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/celebrai-convite-1600.webp" alt="Site Celebrai no computador" loading="lazy"></div><p class="tag">Computador</p></div>
-    <div class="rv" style="--d:.15s"><div class="phone"><div class="scroller"><img srcset="assets/img/celebrai-m1-640.webp 640w, assets/img/celebrai-m1-700.webp 700w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/celebrai-m1-700.webp" alt="Site Celebrai no celular" loading="lazy"><img srcset="assets/img/celebrai-m2-640.webp 640w, assets/img/celebrai-m2-700.webp 700w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/celebrai-m2-700.webp" alt="" loading="lazy"></div></div><p class="tag">Celular</p></div>
-    <div class="rv" style="--d:.3s"><div class="phone"><video data-auto muted loop playsinline preload="none" poster="assets/img/poster-solistas-540.webp" src="assets/video/solistas.mp4" aria-label="Vídeo dos solistas"></video></div><p class="tag">Vídeo dos solistas, 9:16</p></div>
-  </div>
-  <div class="mosaic"><img srcset="assets/img/celebrai-jornada-640.webp 640w, assets/img/celebrai-jornada-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="rv zoom" src="assets/img/celebrai-jornada-1600.webp" alt="Celebrai: a jornada em três atos" loading="lazy"><img srcset="assets/img/celebrai-elenco-640.webp 640w, assets/img/celebrai-elenco-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="rv zoom" style="--d:.12s" src="assets/img/celebrai-elenco-1600.webp" alt="Celebrai: elenco" loading="lazy"><img srcset="assets/img/celebrai-local-640.webp 640w, assets/img/celebrai-local-1600.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" class="rv zoom" style="--d:.24s" src="assets/img/celebrai-local-1600.webp" alt="Celebrai: onde a eternidade começa" loading="lazy"></div>
-</div></section>
-<aside class="case" style="--c:#7fb4ff" aria-label="Case Celebrai"><div class="case-in">
-  <header class="rv"><p class="k">Case em destaque · Experiência digital</p><h3>Celebrai <span>Um convite que começa antes do evento.</span></h3></header>
-  <dl class="rv" style="--d:.08s"><div><dt>Desafio</dt><dd>Transformar o convite da cantata em uma experiência digital envolvente e fácil de compartilhar.</dd></div><div><dt>Conceito</dt><dd>Uma jornada visual pela eternidade, com atmosfera celestial e narrativa em capítulos.</dd></div><div><dt>Solução</dt><dd>Convite personalizado, elenco, vídeos, agenda, mapa e compartilhamento pelo WhatsApp, com experiências adaptadas a celular e computador.</dd></div><div><dt>Entregas</dt><dd>Site-convite com o nome do convidado · elenco e vídeo dos solistas · agenda e mapa · artes para computador e celular</dd></div></dl>
-  <p class="acts rv" style="--d:.14s"><a class="btn" href="https://wa.me/5511915111736?text=Ol%C3%A1%2C%20F%C3%A1binho%21%20Vi%20o%20case%20Celebrai%20no%20seu%20portf%C3%B3lio%20e%20quero%20transformar%20meu%20evento%20em%20uma%20experi%C3%AAncia." target="_blank" rel="noopener" data-ev="contact_click">Transforme seu evento em uma experiência <span aria-hidden="true">↗</span></a><a class="lnk" href="projetos/celebrai/" data-ev="project_open">Ver case completo <span aria-hidden="true">→</span></a></p>
-</div></aside>
-
-
-<section class="pin" id="identificar" data-scale>
-  <div class="stage">
-    <div class="st-t"><p class="lab">Capítulo 3 · Identificar</p><h2>SUMMIT<br>Conference 2027</h2></div>
-    <div class="reel">
-      <iframe id="sumFrame" data-src="summit/BB09-Motion.dc.html?v=3" title="Motion original da marca SUMMIT" scrolling="no" tabindex="-1"></iframe>
-      <div class="cap2"><span>SUMMIT Conference 2027 · motion da marca</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="wmc" id="worship-conference" aria-labelledby="wmc-t">
-  <p class="wmc-soon">Vem aí</p>
-  <h2 id="wmc-t" class="wmc-t">Worship Movement <span>Conference 2027</span></h2>
-  <p class="wmc-sub">A próxima conferência ainda vai acontecer. A identidade já está pronta.</p>
-  <div class="wmc-art" role="img" aria-label="Logo animado: worship MOVEMENT Conference 2027">
-    <div class="wmc-logo" aria-hidden="true">
-      <i class="glow"></i>
-      <video class="wmv" muted playsinline preload="none" poster="assets/img/wm-logo-poster.webp?v=2"><source src="assets/video/wm-logo.mp4?v=2" type="video/mp4"></video>
-      <div class="l3"><div class="l3r">
-        <img class="d d4" src="assets/img/wmc-conference.webp" alt="" width="1596" height="290" loading="lazy" decoding="async">
-        <img class="d d3" src="assets/img/wmc-conference.webp" alt="" width="1596" height="290" loading="lazy" decoding="async">
-        <img class="d d2" src="assets/img/wmc-conference.webp" alt="" width="1596" height="290" loading="lazy" decoding="async">
-        <img class="d d1" src="assets/img/wmc-conference.webp" alt="" width="1596" height="290" loading="lazy" decoding="async">
-        <img class="f" src="assets/img/wmc-conference.webp" alt="" width="1596" height="290" loading="lazy" decoding="async">
-      </div></div>
-    </div>
-  </div>
-</section>
 <style>
 .wmc{background:#000;text-align:center;padding:clamp(96px,10vw,160px) max(4vw,16px) clamp(64px,7vw,110px);overflow:hidden}
 .wmc .lab{justify-content:center}
@@ -994,422 +806,6 @@ footer{padding:18px max(4vw,16px);color:var(--g3);font-size:13px;background:var(
 @keyframes wmcZoom{0%{transform:translateY(-140%) scale(3.4) rotateX(-50deg);filter:blur(14px)}70%{transform:scale(.94) rotateY(-30deg);filter:none}100%{transform:rotateY(-26deg)}}
 @keyframes wmcSway{0%{transform:rotateY(-26deg) rotateX(8deg)}50%{transform:rotateY(0) rotateX(-10deg) translateZ(30px)}100%{transform:rotateY(26deg) rotateX(8deg)}}
 </style>
-<script>
-(()=>{const w=document.getElementById('worship-conference');if(!w)return;const v=w.querySelector('.wmv'),art=w.querySelector('.wmc-art');
- const LOOP=0.633; // início do trecho em loop (depois da entrada)
- if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
- w.classList.add('arm');
- // loop sem corte: volta ao início do trecho quando chega ao fim
- const watch=()=>{if(v.requestVideoFrameCallback){const cb=(n,m)=>{if(m.mediaTime>=v.duration-0.05){v.currentTime=LOOP}if(w.classList.contains('play'))v.requestVideoFrameCallback(cb)};v.requestVideoFrameCallback(cb)}};
- v.addEventListener('ended',()=>{v.currentTime=LOOP;v.play().catch(()=>{})});
- let fb=0;
- const go=()=>{v.preload='auto';clearTimeout(fb);v.currentTime=0;
-   let on=false;const start=()=>{clearTimeout(fb);if(on)return;on=true;w.classList.add('play');watch()};
-   v.addEventListener('playing',start,{once:true});
-   fb=setTimeout(start,1500); // se o vídeo não tocar, o CONFERENCE entra mesmo assim
-   v.play().catch(start)};
- new IntersectionObserver(es=>{for(const e of es){
-   if(e.isIntersecting&&e.intersectionRatio>.3){if(!w.classList.contains('play')&&!w.dataset.go){w.dataset.go=1;go()}}
-   else if(!e.isIntersecting){delete w.dataset.go;clearTimeout(fb);w.classList.remove('play');v.pause()}
- }},{threshold:[0,.3]}).observe(art);
-})();
-</script>
-<section class="ravi" id="ravi">
-  <div class="cloud" style="--w:220px;top:12%;--t:38s;--dl:-6s"></div>
-  <div class="cloud" style="--w:150px;top:34%;--t:30s;--dl:-20s"></div>
-  <div class="cloud" style="--w:260px;top:62%;--t:46s;--dl:-30s"></div>
-  <svg class="rocket" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c10 8 14 20 12 34H20C18 24 22 12 32 4z" fill="#fff"/><path d="M32 4c5 4 8 9 10 15H22c2-6 5-11 10-15z" fill="#ff3b30"/><circle cx="32" cy="27" r="6" fill="#2f7bff" stroke="#fff" stroke-width="3"/><path d="M20 38l-8 10 10-2zM44 38l8 10-10-2z" fill="#ff3b30"/><path d="M26 40h12l-6 18z" fill="#ffb000"/></svg>
-  <svg class="fl" style="left:6%;top:18%;width:54px;--t:4s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#ffc400"/></svg>
-  <svg class="fl" style="right:7%;top:24%;width:44px;--t:5s;--dl:-1s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18a3 3 0 1 1-2-2.8V4l12-2v13a3 3 0 1 1-2-2.8V6.3L9 7.6z" fill="#2f7bff"/></svg>
-  <svg class="fl" style="left:10%;top:70%;width:40px;--t:4.5s;--dl:-2s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18a3 3 0 1 1-2-2.8V4l12-2v13a3 3 0 1 1-2-2.8V6.3L9 7.6z" fill="#22b14c"/></svg>
-  <svg class="fl" style="right:9%;top:76%;width:58px;--t:3.6s;--dl:-.5s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#ff8a00"/></svg>
-  <div class="dots" aria-hidden="true"><i style="--s:14px;--c:#ff3b30;--x:22%;--y:8%;--dl:-.2s"></i><i style="--s:10px;--c:#2f7bff;--x:78%;--y:12%;--dl:-.5s"></i><i style="--s:12px;--c:#22b14c;--x:88%;--y:50%;--dl:-.7s"></i><i style="--s:16px;--c:#ffc400;--x:4%;--y:46%;--dl:-.1s"></i><i style="--s:10px;--c:#ff3b30;--x:60%;--y:94%;--dl:-.4s"></i></div>
-  <div class="wrap">
-    <p class="lab">Capítulo 4 · Personagem</p>
-    <img loading="lazy" decoding="async" srcset="assets/img/ravi-logo-640.webp 640w, assets/img/ravi-logo-1200.webp 1200w" sizes="(max-width:820px) 100vw, 60vw" class="rv-logo" src="assets/img/ravi-logo-1200.webp" alt="O Mundo de Ravi">
-    <p class="intro">Um universo infantil com logo em 3D, personagem e pequenas animações para as redes. Cores primárias, formas fofas e muita alegria.</p>
-    <div class="tvs">
-      <figure class="tv" style="--c:#ff3b30;--d:#b8160d;--r:-3deg;--dl:.3s"><video data-auto muted loop playsinline preload="none" poster="assets/img/poster-ravi1-960.webp" src="assets/video/ravi1.mp4" aria-label="Animação: Ravi sorrindo com a chupeta"></video><figcaption>Bom dia, Ravi!</figcaption></figure>
-      <figure class="tv" style="--c:#2f7bff;--d:#1546b3;--r:2deg;--dl:.5s"><video data-auto muted loop playsinline preload="none" poster="assets/img/poster-ravi2-960.webp" src="assets/video/ravi2.mp4" aria-label="Animação: Ravi brincando no celular"></video><figcaption>Hora da brincadeira</figcaption></figure>
-      <figure class="tv" style="--c:#22b14c;--d:#127a30;--r:-2deg;--dl:.7s"><video data-auto muted loop playsinline preload="none" poster="assets/img/poster-ravi3-960.webp" src="assets/video/ravi3.mp4" aria-label="Animação: Ravi brincando com a mantinha"></video><figcaption>A mantinha favorita</figcaption></figure>
-    </div>
-    <div class="duo2">
-      <figure class="polaroid"><img srcset="assets/img/ravi-foto-640.webp 640w, assets/img/ravi-foto-900.webp 900w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/ravi-foto-900.webp" alt="Ravi abraçando a mantinha de ursinhos" loading="lazy"><figcaption>O personagem</figcaption></figure>
-      <div><h3>Do logo ao desenho animado</h3><p>O personagem nasce com cara de animação 3D: cachinhos, sorriso largo, a mantinha de ursinhos e o azul favorito. A partir dele vêm as cenas curtas, prontas para stories e reels.</p>
-        <div class="chips"><span style="--c:#ff3b30;--d:#b8160d">Logo 3D</span><span style="--c:#ffb000;--d:#b77c00">Personagem</span><span style="--c:#2f7bff;--d:#1546b3">Animações</span><span style="--c:#22b14c;--d:#127a30">Redes sociais</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="kmu" id="kommu" data-kmu>
-  <div class="st">
-    <div class="pat" aria-hidden="true"><span>kommu kommu kommu kommu kommu</span><span>kommu kommu kommu kommu kommu</span><span>kommu kommu kommu kommu kommu</span><span>kommu kommu kommu kommu kommu</span><span>kommu kommu kommu kommu kommu</span></div>
-    <div class="glow" aria-hidden="true"></div>
-    <div class="t">
-      <p class="lab">Capítulo 5 · Agência</p>
-      <h2>KOMMU</h2>
-      <p>Motion da marca da KOMMU, agência. O símbolo surge, se repete até virar padrão e o padrão se fecha no nome.</p>
-      <div class="tg"><span>Motion de logo</span><span>Padrão da marca</span><span>9:16 para stories e reels</span></div>
-    </div>
-    <div class="phone"><video data-auto src="assets/video/kommu.mp4" poster="assets/img/poster-kommu-720.webp" muted loop playsinline preload="none" aria-label="Motion da marca KOMMU"></video></div>
-  </div>
-</section>
-<script>
-(()=>{const k=document.querySelector('[data-kmu]');if(!k)return;let t=0;const f=()=>{t=0;const r=k.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)*1.6));k.style.setProperty('--p',p.toFixed(3))};addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(f)},{passive:true});f()})();
-</script>
-
-<section class="samba"><div class="wrap">
-  <div class="top2">
-    <div>
-      <p class="lab rv">Mesma lógica, outro ritmo</p>
-      <h2 class="rv"><span class="mask"><span>Samba da Paz</span></span></h2>
-      <p class="rv" style="--d:.15s">Papel claro, sol laranja e um pandeiro que nunca para. O logo tem ginga: a pomba voa, as nuvens passam, o pandeiro bate no tempo e a palavra dança.</p>
-    </div>
-    <div class="paper" id="paper" role="img" aria-label="Logo Samba da Paz animado: sábado 17 de outubro, 15h, Renascer Hall, Mooca SP">
-      <img loading="lazy" decoding="async" class="pz-bar" src="assets/img/sp-bar-45.webp" alt="" style="--l:4.95%;--t:32.88%;--w:2.34%">
-      <img loading="lazy" decoding="async" class="pz-dove" src="assets/img/sp-dove-160.webp" alt="" style="--l:35.16%;--t:7.49%;--w:8.33%">
-      <img loading="lazy" decoding="async" class="pz-date" src="assets/img/sp-date-215.webp" alt="" style="--l:44.53%;--t:5.86%;--w:11.2%">
-      <img loading="lazy" decoding="async" class="pz-clouds" src="assets/img/sp-clouds-243.webp" alt="" style="--l:56.35%;--t:7.94%;--w:12.66%">
-      <img loading="lazy" decoding="async" srcset="assets/img/sp-letters-640.webp 640w, assets/img/sp-letters-950.webp 950w" sizes="(max-width:820px) 100vw, 60vw" class="pz-letters" src="assets/img/sp-letters-950.webp" alt="" style="--l:25.26%;--t:39.06%;--w:49.48%">
-      <img loading="lazy" decoding="async" class="pz-pandeiro" src="assets/img/sp-pandeiro-355.webp" alt="" style="--l:40.62%;--t:29.3%;--w:18.49%">
-      <img loading="lazy" decoding="async" class="pz-louvor" src="assets/img/sp-louvor-244.webp" alt="" style="--l:43.65%;--t:89.06%;--w:12.71%">
-    </div>
-  </div>
-  <div class="srow" aria-label="Peças do Samba da Paz"><div class="strack"><img srcset="assets/img/sp-robynho-640.webp 640w, assets/img/sp-robynho-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:0" src="assets/img/sp-robynho-800.webp" alt="Samba da Paz: Robynho Perseverança" loading="lazy"><img srcset="assets/img/sp-arteiro-640.webp 640w, assets/img/sp-arteiro-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:1" src="assets/img/sp-arteiro-800.webp" alt="Samba da Paz: Maestro Arteiro" loading="lazy"><img srcset="assets/img/sp-luzap-640.webp 640w, assets/img/sp-luzap-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:2" src="assets/img/sp-luzap-800.webp" alt="Samba da Paz: Rodrigo Luzap" loading="lazy"><img srcset="assets/img/sp-salmos-640.webp 640w, assets/img/sp-salmos-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:3" src="assets/img/sp-salmos-800.webp" alt="Samba da Paz: Bateria Salmos 150" loading="lazy"><img srcset="assets/img/sp-hoje-640.webp 640w, assets/img/sp-hoje-700.webp 700w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:4" src="assets/img/sp-hoje-700.webp" alt="Samba da Paz: É hoje" loading="lazy"><img srcset="assets/img/sp-unidade-640.webp 640w, assets/img/sp-unidade-1100.webp 1100w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:5" src="assets/img/sp-unidade-1100.webp" alt="Samba da Paz: Grupo Unidade" loading="lazy"><img srcset="assets/img/sp-robynho-640.webp 640w, assets/img/sp-robynho-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:0" src="assets/img/sp-robynho-800.webp" alt="" aria-hidden="true" loading="lazy"><img srcset="assets/img/sp-arteiro-640.webp 640w, assets/img/sp-arteiro-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:1" src="assets/img/sp-arteiro-800.webp" alt="" aria-hidden="true" loading="lazy"><img srcset="assets/img/sp-luzap-640.webp 640w, assets/img/sp-luzap-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:2" src="assets/img/sp-luzap-800.webp" alt="" aria-hidden="true" loading="lazy"><img srcset="assets/img/sp-salmos-640.webp 640w, assets/img/sp-salmos-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:3" src="assets/img/sp-salmos-800.webp" alt="" aria-hidden="true" loading="lazy"><img srcset="assets/img/sp-hoje-640.webp 640w, assets/img/sp-hoje-700.webp 700w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:4" src="assets/img/sp-hoje-700.webp" alt="" aria-hidden="true" loading="lazy"><img srcset="assets/img/sp-unidade-640.webp 640w, assets/img/sp-unidade-1100.webp 1100w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" style="--i:5" src="assets/img/sp-unidade-1100.webp" alt="" aria-hidden="true" loading="lazy"></div></div>
-</div></section>
-
-<section class="pin" id="convocar" data-pin="cards">
-  <div class="stage">
-    <div class="txt">
-      <p class="lab rv">Capítulo 6 · Convocar</p>
-      <h2 class="rv"><span class="mask"><span>Um post por voz,</span></span><span class="mask"><span style="--d:.1s">até o dia.</span></span></h2>
-      <p class="rv hide-m" style="--d:.2s">Worship Movement. Campanha do movimento de louvor Nacional e Internacional: cada preletor confirmado ganha seu post, a contagem aperta e a equipe chega credenciada.</p>
-      <p class="acts rv wm-acts" style="--d:.25s"><a class="lnk" href="projetos/worship-movement/" data-ev="project_open">Ver case completo <span aria-hidden="true">→</span></a></p>
-      <div class="cap" id="capC" aria-live="polite"></div>
-      <div class="count" id="cntC"></div>
-    </div>
-    <div class="deck" id="deckC"></div>
-  </div>
-</section>
-
-<section class="arts" id="artes" data-ring><div class="st" id="ringst">
-  <div class="hd"><div><p class="lab">Capítulo 7 · Artes diversas</p><h2>Cada história ganha sua arte.</h2></div><p class="hint3">Arraste ou toque nas setas</p></div>
-  <div class="scene"><div class="ring" id="ring"><figure class="rc" style="--i:0"><img loading="lazy" decoding="async" srcset="assets/img/ad-levi-640.webp 640w, assets/img/ad-levi-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/ad-levi-800.webp" alt="Batismo · Levi Lucca"><figcaption>Batismo · Levi Lucca</figcaption></figure><figure class="rc" style="--i:1"><img loading="lazy" decoding="async" srcset="assets/img/ad-jiu-640.webp 640w, assets/img/ad-jiu-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/ad-jiu-800.webp" alt="Esporte · Campeão Brasileiro de Jiu-Jitsu"><figcaption>Esporte · Campeão Brasileiro de Jiu-Jitsu</figcaption></figure><figure class="rc" style="--i:2"><img loading="lazy" decoding="async" srcset="assets/img/ad-overflow-640.webp 640w, assets/img/ad-overflow-1400.webp 1400w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/ad-overflow-1400.webp" alt="Telão · Overflow Teen, Estadual Jundiaí"><figcaption>Telão · Overflow Teen, Estadual Jundiaí</figcaption></figure><figure class="rc" style="--i:3"><img loading="lazy" decoding="async" srcset="assets/img/ad-madenew-640.webp 640w, assets/img/ad-madenew-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/ad-madenew-800.webp" alt="Batismo · Made New, pai e filho"><figcaption>Batismo · Made New, pai e filho</figcaption></figure><figure class="rc" style="--i:4"><img loading="lazy" decoding="async" srcset="assets/img/ad-maes-640.webp 640w, assets/img/ad-maes-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/ad-maes-800.webp" alt="Datas especiais · Dia das Mães"><figcaption>Datas especiais · Dia das Mães</figcaption></figure><figure class="rc" style="--i:5"><img loading="lazy" decoding="async" srcset="assets/img/ad-ford-640.webp 640w, assets/img/ad-ford-900.webp 900w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/ad-ford-900.webp" alt="Evento · Ford Experience em Cerquilho"><figcaption>Evento · Ford Experience em Cerquilho</figcaption></figure><figure class="rc" style="--i:6"><img loading="lazy" decoding="async" srcset="assets/img/ad-giulia-640.webp 640w, assets/img/ad-giulia-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" class="zoom" src="assets/img/ad-giulia-800.webp" alt="Aniversário · Giulia #FAZ19"><figcaption>Aniversário · Giulia #FAZ19</figcaption></figure></div></div>
-</div></section>
-
-<section class="tel" id="telao" data-tel>
-  <div class="screen"><div class="vbox"><div class="vig" aria-hidden="true"></div><div class="grain" aria-hidden="true" style="opacity:.25"></div>
-    <video data-auto muted loop playsinline preload="none" poster="assets/img/poster-telao-1600.webp" src="assets/video/telao.mp4" aria-label="Abertura de telão da cantata Quando o Céu Tocou a Terra"></video>
-    </div>
-    <div class="ov"><div><p class="lab">Capítulo 8 · No telão</p><h2>A tela grande<br>abre a noite.</h2></div><p class="meta">Abertura animada da Cantata de Natal 2026 “Quando o Céu Tocou a Terra”, Renascer Jundiaí. Produzida em 4K para o telão.</p></div>
-  </div>
-</section>
-
-<section class="cn-hero" id="cantata" aria-labelledby="cn-t"><div class="cn-bg" aria-hidden="true"><img src="assets/img/cantata/manjedoura-1600.webp" srcset="assets/img/cantata/manjedoura-800.webp 800w, assets/img/cantata/manjedoura-1600.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
-  <div class="cn-hero-in">
-    <p class="lab rv">Capítulo 8 · Cantata de Natal 2026 <span class="star">Destaque</span></p>
-    <h2 id="cn-t" class="rv"><span class="cn-pre">Quando o céu tocou a</span><img class="cn-terra" src="assets/img/cantata/terra-900.webp" width="900" height="300" alt="Terra" loading="lazy" decoding="async"></h2>
-    <ul class="cn-pts rv" style="--d:.15s"><li>Site da cantata para elenco, coral e equipe</li><li>Player de ensaio com letra no tempo da música e cifra</li><li>Divisão de vozes, escala, agenda e diário de ensaios</li><li>Guia de figurino interativo</li></ul>
-  </div>
-</section>
-<section class="cn-pl" id="cantata-player" aria-labelledby="cnp-t"><div class="cn-g">
-  <div class="cn-tx">
-    <p class="lab rv">Capítulo 8 · O player de ensaio</p>
-    <h2 id="cnp-t" class="rv"><span class="mask"><span>Ensaiar ficou</span></span><span class="mask"><span style="--d:.1s">fácil.</span></span></h2>
-    <p class="cn-p rv">Cada música do ensaio tem o próprio player: ouve, acompanha a letra que acende no tempo da música e abre a cifra, tudo na mesma tela. Funciona no celular, no meio do ensaio.</p>
-    <ol class="cn-steps rv" style="--d:.1s">
-      <li><button type="button" data-go="0"><b>Ouvir</b><span>A música do ensaio, com capa e controles</span></button></li>
-      <li><button type="button" data-go="1"><b>Letra</b><span>A linha cantada acende e fica no centro</span></button></li>
-      <li><button type="button" data-go="2"><b>Cifra</b><span>Acordes em destaque, descendo com a música</span></button></li>
-    </ol>
-  </div>
-  <div class="cn-ph rv" style="--d:.12s" data-cnp>
-    <div class="cn-top"><small>Ensaio geral</small><b>Ele Veio · adaptação de Fabinho</b></div>
-    <div class="cn-tabs" role="tablist" aria-label="Modo do player"><button type="button" role="tab" aria-selected="true" data-tab="0">Ouvir</button><button type="button" role="tab" aria-selected="false" data-tab="1">Letra</button><button type="button" role="tab" aria-selected="false" data-tab="2">Cifra</button><i class="cn-pill" aria-hidden="true"></i></div>
-    <div class="cn-views">
-      <div class="cn-v cn-ouvir on"><img src="assets/img/cantata/ele-veio-capa.webp" width="480" height="480" alt="Capa: Ele Veio, adaptação de Fabinho, Cantata de Natal 2026" loading="lazy" decoding="async"><b>Ele Veio</b><span>adaptação de Fabinho</span></div>
-      <div class="cn-v cn-letra"><div class="cn-scr"><div class="cn-in"><p><span class="cn-l" data-k="0">E&#x27;le veio pra nos salvar</span><br><span class="cn-l" data-k="1">Essa foi a prova do seu amor</span><br><span class="cn-l" data-k="2">E&#x27;le veio, E&#x27;le veio</span><br><span class="cn-l" data-k="3">Pra nos Salvar</span></p><p><span class="cn-l" data-k="4">Cante Aleluia</span><br><span class="cn-l" data-k="5">Jesus Nasceu</span><br><span class="cn-l" data-k="6">Glória e Aleluia</span><br><span class="cn-l" data-k="7">Jesus Nasceu</span></p><p><span class="cn-l" data-k="8">E&#x27;le veio, E&#x27;le veio</span><br><span class="cn-l" data-k="9">Pra nos salvar</span></p><p><span class="cn-l" data-k="10">Meu salvador</span><br><span class="cn-l" data-k="11">Prova do seu amor</span><br><span class="cn-l" data-k="12">Meu Libertador</span><br><span class="cn-l" data-k="13">E&#x27;le veio E&#x27;le veio</span></p></div></div></div>
-      <div class="cn-v cn-cifra"><div class="cn-scr"><div class="cn-in"><p class="cn-ref">Cifra · acordes originais de Every Praise (Hezekiah Walker) com a letra de Ele Veio</p><pre>Tom: Db · sobe para D e depois para Eb
-
-[Verso 1 · Db]
-
-<b>Db</b>
-E&#x27;le veio pra nos salvar
-<b>Bbm</b>
-Essa foi a prova do seu amor
-<b>Gb         Ab</b>
-E&#x27;le veio, E&#x27;le veio
-<b>Ab/Db    Db       Gb - Ab - Db</b>
-Pra nos salvar
-
-[Verso 2]
-
-<b>Db</b>
-Cante Aleluia
-Jesus Nasceu
-<b>Bbm</b>
-Glória e Aleluia
-Jesus Nasceu
-<b>Gb         Ab</b>
-E&#x27;le veio, E&#x27;le veio
-<b>Ab/Db    Db       Gb - Ab - Db</b>
-Pra nos salvar
-
-Passagem para D:  <b>G - A - D</b>
-
-[Verso 1 · D]
-
-<b>D</b>
-E&#x27;le veio pra nos salvar
-<b>Bm</b>
-Essa foi a prova do seu amor
-<b>G          A</b>
-E&#x27;le veio, E&#x27;le veio
-<b>A/D      D        G - A - D</b>
-Pra nos salvar
-
-[Verso 2]
-
-<b>D</b>
-Cante Aleluia
-Jesus Nasceu
-<b>Bm</b>
-Glória e Aleluia
-Jesus Nasceu
-<b>G          A</b>
-E&#x27;le veio, E&#x27;le veio
-<b>A/D      D        G - A - D</b>
-Pra nos salvar
-
-[Refrão]
-
-<b>D</b>
-Meu salvador
-<b>Bm</b>
-Prova do seu amor
-<b>G</b>
-Meu Libertador
-<b>Em         C   (D)</b>
-E&#x27;le veio, E&#x27;le veio
-
-Passagem para Eb:  <b>Ab - Bb - Eb</b>
-
-[Verso 1 · Eb]
-
-<b>Eb</b>
-E&#x27;le veio pra nos salvar
-<b>Cm</b>
-Essa foi a prova do seu amor
-<b>Ab         Bb</b>
-E&#x27;le veio, E&#x27;le veio
-<b>Bb/Eb    Eb       Ab - Bb - Eb</b>
-Pra nos salvar
-
-[Verso 2]
-
-<b>Eb</b>
-Cante Aleluia
-Jesus Nasceu
-<b>Cm</b>
-Glória e Aleluia
-Jesus Nasceu
-<b>Ab         Bb</b>
-E&#x27;le veio, E&#x27;le veio
-<b>Bb/Eb    Eb       Ab - Bb - Eb</b>
-Pra nos salvar
-
-[Refrão]
-
-<b>Eb</b>
-Meu salvador
-<b>Cm</b>
-Prova do seu amor
-<b>Ab</b>
-Meu Libertador
-<b>Fm         Db   (Eb)</b>
-E&#x27;le veio, E&#x27;le veio</pre></div></div></div>
-    </div>
-    <div class="cn-ctl">
-      <div class="cn-bar"><input type="range" min="0" max="256" step=".1" value="0" aria-label="Posição da música"><i></i></div>
-      <div class="cn-tm"><span data-cur>0:00</span><em data-demo>prévia sem som</em><span data-left>-4:16</span></div>
-      <div class="cn-btns"><button type="button" class="cn-b" data-sk="-10" aria-label="Voltar 10 segundos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7 6 12l5 5M18 7l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="cn-b cn-main" data-play aria-label="Tocar Ele Veio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button><button type="button" class="cn-b" data-sk="10" aria-label="Avançar 10 segundos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 7 5 5-5 5M6 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-    </div>
-    <audio preload="none" src="assets/audio/ele-veio.m4a"></audio>
-    <span class="cn-fin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 11.5V5.75a1.75 1.75 0 1 1 3.5 0V11m0-1.25a1.75 1.75 0 1 1 3.5 0V12m0-.75a1.75 1.75 0 1 1 3.5 0v3.5A6.25 6.25 0 0 1 13.25 21h-1.1a6 6 0 0 1-4.6-2.15l-3.03-3.62a1.6 1.6 0 0 1 2.32-2.2L9 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </div>
-</div></section>
-<script>
-(()=>{
-// Capítulo 8: player de ensaio (Ele Veio). Abas Ouvir/Letra/Cifra; a letra acende no tempo da música.
-// Sem interação, uma prévia sem som mostra o uso (dedo simulado trocando as abas); tocar no play usa o áudio de verdade.
-const ph=document.querySelector('[data-cnp]');if(!ph)return;
-const T=[[18.8, 0], [23.8, 1], [28, 2], [32.8, 3], [36.8, 4], [39.8, 5], [41.8, 6], [44.8, 7], [46.8, 8], [50.8, 9], [55.8, 0], [60.8, 1], [66, 2], [69.8, 3], [83.8, 0], [96.8, 1], [102, 2], [106.8, 3], [110.8, 4], [113.8, 5], [116.8, 6], [118.8, 7], [120.8, 8], [124.8, 9], [131.8, 10], [135.8, 11], [139.8, 12], [143.8, 13], [147.8, 10], [152.8, 11], [158.8, 12], [161.8, 13], [166.8, 10], [171.8, 11], [176.8, 12], [180.8, 13], [190.8, 0], [194.8, 1], [200, 2]],DUR=255.5;
-const au=ph.querySelector('audio'),tabs=[...ph.querySelectorAll('[data-tab]')],vs=[...ph.querySelectorAll('.cn-v')],steps=[...document.querySelectorAll('.cn-steps button')];
-const ls=[...ph.querySelectorAll('.cn-l')],lscr=ph.querySelector('.cn-letra .cn-scr'),cscr=ph.querySelector('.cn-cifra .cn-scr'),pre=cscr.querySelector('pre'),lin=lscr.firstElementChild,cin=cscr.firstElementChild;
-const rng=ph.querySelector('input[type=range]'),bar=ph.querySelector('.cn-bar'),cur=ph.querySelector('[data-cur]'),left=ph.querySelector('[data-left]'),pb=ph.querySelector('[data-play]'),fin=ph.querySelector('.cn-fin');
-const PLAY=pb.innerHTML,PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>';
-let tab=0,t=0,man=false,vis=false,step=0,tm=0,raf=0,lastK=-2;
-const fmt=x=>{x=Math.max(0,x);return Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0')};
-const go=i=>{tab=i;tabs.forEach((b,k)=>b.setAttribute('aria-selected',k===i));vs.forEach((v,k)=>v.classList.toggle('on',k===i));steps.forEach((b,k)=>b.classList.toggle('on',k===i));ph.style.setProperty('--t',i);ph.querySelector('.cn-pill').style.setProperty('--t',i);lastK=-2;paint(true)};
-const lineAt=x=>{let k=-1;for(const [s,l] of T){if(s<=x)k=l;else break}return k};
-function paint(force){
-  rng.value=t;bar.style.setProperty('--q',(t/DUR).toFixed(4));cur.textContent=fmt(t);left.textContent='-'+fmt(DUR-t);
-  if(tab===1){const k=lineAt(t);if(k!==lastK||force){lastK=k;ls.forEach((e,j)=>{e.classList.toggle('now',j===k);e.classList.toggle('past',k>=0&&j<k)});
-    const e=ls[Math.max(0,k)];const y=e.offsetTop+e.offsetHeight/2-lscr.clientHeight/2;lin.style.transition=force?'none':'';lin.style.transform='translateY('+(-Math.min(y,lin.offsetHeight-lscr.clientHeight))+'px)'}}
-  if(tab===2){const y=Math.min(1,Math.max(0,(t-8)/(DUR-20)))*(cin.offsetHeight-cscr.clientHeight);cin.style.transform='translateY('+(-y).toFixed(1)+'px)'}
-}
-const W=ms=>new Promise(r=>{tm=setTimeout(r,ms)});
-const at=el=>{const P=ph.getBoundingClientRect(),b=el.getBoundingClientRect();fin.style.left=(b.left-P.left+b.width*.5)+'px';fin.style.top=(b.top-P.top+b.height*.55)+'px'};
-const tap=async el=>{at(el);await W(850);fin.classList.add('t');el.classList?.add('t');await W(170);fin.classList.remove('t');el.classList?.remove('t')};
-let clock=0;
-function tick(){if(!ph.classList.contains('demo'))return;const n=performance.now();t=Math.min(DUR,t+(n-clock)/1000);clock=n;paint();raf=requestAnimationFrame(tick)}
-async function demo(){
-  const my=++step,ok=()=>my===step&&vis&&!man;
-  await W(500);if(!ok())return;
-  for(;ok();){
-    go(0);t=17.5;paint(true);fin.classList.add('v');fin.style.left='50%';fin.style.top='110%';
-    await W(400);if(!ok())return;await tap(pb);if(!ok())return;
-    ph.classList.add('demo');pb.innerHTML=PAUSE;clock=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
-    await W(1600);if(!ok())return;await tap(tabs[1]);if(!ok())return;go(1);
-    await W(14500);if(!ok())return;await tap(tabs[2]);if(!ok())return;go(2);
-    await W(6000);if(!ok())return;await tap(tabs[1]);if(!ok())return;go(1);
-    await W(5000);if(!ok())return;
-    ph.classList.remove('demo');pb.innerHTML=PLAY;fin.style.top='110%';await W(1200);
-  }
-}
-const halt=()=>{step++;clearTimeout(tm);cancelAnimationFrame(raf);fin.classList.remove('v','t');ph.classList.remove('demo');if(au.paused)pb.innerHTML=PLAY};
-const take=()=>{if(!man){man=true;halt()}};
-tabs.forEach((b,k)=>b.addEventListener('click',e=>{if(e.isTrusted)take();go(k)}));
-steps.forEach((b,k)=>b.addEventListener('click',()=>{take();go(k)}));
-pb.addEventListener('click',e=>{if(!e.isTrusted)return;take();if(au.paused){au.currentTime=t;au.play().catch(()=>{})}else au.pause()});
-ph.querySelectorAll('[data-sk]').forEach(b=>b.addEventListener('click',()=>{take();t=Math.max(0,Math.min(DUR,(au.paused?t:au.currentTime)+ +b.dataset.sk));if(!au.paused)au.currentTime=t;paint(true)}));
-rng.addEventListener('input',()=>{take();t=+rng.value;if(!au.paused)au.currentTime=t;paint(true)});
-au.addEventListener('play',()=>{pb.innerHTML=PAUSE;pb.setAttribute('aria-label','Pausar')});
-au.addEventListener('pause',()=>{pb.innerHTML=PLAY;pb.setAttribute('aria-label','Tocar Ele Veio')});
-au.addEventListener('timeupdate',()=>{t=au.currentTime;paint()});
-go(0);paint(true);
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-new IntersectionObserver(es=>{vis=es[0].intersectionRatio>.55;if(vis&&!man)demo();else if(!man){halt();go(0);t=0;paint(true)}},{threshold:[0,.55,.75]}).observe(ph);
-// abertura: a manjedoura aproxima conforme a seção entra
-const hb=document.querySelector('.cn-hero');if(hb){const f=()=>{const r=hb.getBoundingClientRect();hb.style.setProperty('--e',Math.min(1,Math.max(0,(innerHeight-r.top)/innerHeight)).toFixed(3))};addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()}
-})();
-</script>
-<section class="ctf" id="cantata-site" aria-labelledby="ctf-t"><div class="wrap ctf-g">
-  <div class="ctf-tx">
-    <p class="lab rv">Capítulo 8 · O figurino</p>
-    <h2 id="ctf-t" class="rv"><span class="mask"><span>O figurino</span></span><span class="mask"><span style="--d:.1s">ganha vida no toque.</span></span></h2>
-    <p class="ctf-p rv">No site da Cantata de Natal 2026 “Quando o Céu Tocou a Terra”, o guia de looks é interativo: a pessoa tocada dá um passo à frente e mostra o que está vestindo.</p>
-    <p class="ctf-now" aria-live="polite"><small>Agora na frente</small><b>Toque em uma pessoa</b></p>
-      </div>
-  <div class="ctf-dev rv" style="--d:.12s"><div class="bar"><i></i><i></i><i></i><span>cantata-natal-2026 · figurino</span></div>
-    <div class="look-stage" data-ctf><img class="look-base" src="assets/img/cantata-fig/guia-looks-noite.webp" alt="Guia de looks Sport Chic All Black da Cantata de Natal: seis mulheres e seis homens vestidos de preto, com acessórios dourados" width="2048" height="3072" loading="lazy" decoding="async"><span class="look-dim" aria-hidden="true"></span><button class="look-person" type="button" style="left:2.344%;top:18.945%;width:17.090%;height:36.133%;--ox:22.3%" aria-pressed="false" data-look="Mulheres · Look 1" data-desc="Blazer, blusa e calça pantalona, cinto e acessórios dourados, tênis branco" aria-label="Mulheres, look 1: Blazer, blusa e calça pantalona, cinto e acessórios dourados, tênis branco"><img src="assets/img/cantata-fig/mulheres-1.webp" alt="" width="350" height="1110" loading="lazy" decoding="async"></button><button class="look-person" type="button" style="left:19.531%;top:22.005%;width:17.383%;height:32.617%;--ox:50.0%" aria-pressed="false" data-look="Mulheres · Look 2" data-desc="Vestido midi com manga bufante e sandália de salto" aria-label="Mulheres, look 2: Vestido midi com manga bufante e sandália de salto"><img src="assets/img/cantata-fig/mulheres-2.webp" alt="" width="356" height="1002" loading="lazy" decoding="async"></button><button class="look-person" type="button" style="left:37.207%;top:21.094%;width:13.672%;height:33.268%;--ox:50.0%" aria-pressed="false" data-look="Mulheres · Look 3" data-desc="Blusa sem manga de gola alta, calça pantalona com faixa na cintura e tênis branco" aria-label="Mulheres, look 3: Blusa sem manga de gola alta, calça pantalona com faixa na cintura e tênis branco"><img src="assets/img/cantata-fig/mulheres-3.webp" alt="" width="280" height="1022" loading="lazy" decoding="async"></button><button class="look-person" type="button" style="left:51.465%;top:20.964%;width:13.477%;height:33.594%;--ox:50.0%" aria-pressed="false" data-look="Mulheres · Look 4" data-desc="Vestido envelope midi, bracelete dourado e sandália de salto" aria-label="Mulheres, look 4: Vestido envelope midi, bracelete dourado e sandália de salto"><img src="assets/img/cantata-fig/mulheres-4.webp" alt="" width="276" height="1032" loading="lazy" decoding="async"></button><button class="look-person" type="button" style="left:65.137%;top:19.922%;width:16.309%;height:34.635%;--ox:50.0%" aria-pressed="false" data-look="Mulheres · Look 5" data-desc="Camisa de botão, calça pantalona com faixa na cintura e tênis branco" aria-label="Mulheres, look 5: Camisa de botão, calça pantalona com faixa na cintura e tênis branco"><img src="assets/img/cantata-fig/mulheres-5.webp" alt="" width="334" height="1064" loading="lazy" decoding="async"></button><button class="look-person" type="button" style="left:82.129%;top:21.680%;width:16.016%;height:33.073%;--ox:86.4%" aria-pressed="false" data-look="Mulheres · Look 6" data-desc="Blusa sem manga de gola alta, calça pantalona com cinto dourado e sandália de salto" aria-label="Mulheres, look 6: Blusa sem manga de gola alta, calça pantalona com cinto dourado e sandália de salto"><img src="assets/img/cantata-fig/mulheres-6.webp" alt="" width="328" height="1016" loading="lazy" decoding="async"></button><button class="look-person" type="button" style="left:2.734%;top:63.086%;width:17.090%;height:30.534%;--ox:29.9%" aria-pressed="false" data-look="Homens · Look 1" data-desc="Camisa de botão, calça jeans escura e tênis branco" aria-label="Homens, look 1: Camisa de botão, calça jeans escura e tênis branco"><img src="assets/img/cantata-fig/homens-1.webp" alt="" width="350" height="938" loading="lazy" decoding="async"></button><button class="look-person" type="button" style="left:20.117%;top:60.612%;width:13.770%;height:33.268%;--ox:50.0%" aria-pressed="false" data-look="Homens · Look 2" data-desc="Camisa polo, calça de sarja e tênis preto" aria-label="Homens, look 2: Camisa polo, calça de sarja e tênis preto"><img src="assets/img/cantata-fig/homens-2.webp" alt="" width="282" height="1022" loading="lazy" decoding="async"></button><button class="look-person" type="button" style="left:33.789%;top:61.979%;width:16.016%;height:31.771%;--ox:50.0%" aria-pressed="false" data-look="Homens · Look 3" data-desc="Suéter, calça jeans escura e tênis branco" aria-label="Homens, look 3: Suéter, calça jeans escura e tênis branco"><img src="assets/img/cantata-fig/homens-3.webp" alt="" width="328" height="976" loading="lazy" decoding="async"></button><button class="look-person" type="button" style="left:49.805%;top:61.458%;width:18.164%;height:32.292%;--ox:50.0%" aria-pressed="false" data-look="Homens · Look 4" data-desc="Jaqueta sobre camiseta, calça de sarja e tênis preto" aria-label="Homens, look 4: Jaqueta sobre camiseta, calça de sarja e tênis preto"><img src="assets/img/cantata-fig/homens-4.webp" alt="" width="372" height="992" loading="lazy" decoding="async"></button><button class="look-person" type="button" style="left:68.262%;top:62.891%;width:13.281%;height:30.729%;--ox:50.0%" aria-pressed="false" data-look="Homens · Look 5" data-desc="Blusa de gola alta, calça de sarja e tênis claro" aria-label="Homens, look 5: Blusa de gola alta, calça de sarja e tênis claro"><img src="assets/img/cantata-fig/homens-5.webp" alt="" width="272" height="944" loading="lazy" decoding="async"></button><button class="look-person" type="button" style="left:81.543%;top:61.003%;width:16.602%;height:32.943%;--ox:86.8%" aria-pressed="false" data-look="Homens · Look 6" data-desc="Camisa de botão, calça jeans escura e tênis preto" aria-label="Homens, look 6: Camisa de botão, calça jeans escura e tênis preto"><img src="assets/img/cantata-fig/homens-6.webp" alt="" width="340" height="1012" loading="lazy" decoding="async"></button><div class="look-card" aria-hidden="true"><p class="look-card-title"></p><ul class="look-card-items"></ul></div><span class="ctf-fin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 11.5V5.75a1.75 1.75 0 1 1 3.5 0V11m0-1.25a1.75 1.75 0 1 1 3.5 0V12m0-.75a1.75 1.75 0 1 1 3.5 0v3.5A6.25 6.25 0 0 1 13.25 21h-1.1a6 6 0 0 1-4.6-2.15l-3.03-3.62a1.6 1.6 0 0 1 2.32-2.2L9 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="ctf-h" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 11.5V5.75a1.75 1.75 0 1 1 3.5 0V11m0-1.25a1.75 1.75 0 1 1 3.5 0V12m0-.75a1.75 1.75 0 1 1 3.5 0v3.5A6.25 6.25 0 0 1 13.25 21h-1.1a6 6 0 0 1-4.6-2.15l-3.03-3.62a1.6 1.6 0 0 1 2.32-2.2L9 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Toque nas pessoas</span></p></div>
-  </div>
-</div></section>
-<script>
-(()=>{
-// Capítulo 8: figurino do site da cantata. Um dedo simulado toca nas pessoas e elas dão um passo à frente;
-// um toque de verdade assume o controle (como no site).
-const st=document.querySelector('[data-ctf]');if(!st)return;
-const ppl=[...st.querySelectorAll('.look-person')],card=st.querySelector('.look-card'),tt=card.querySelector('.look-card-title'),ul=card.querySelector('.look-card-items'),fin=st.querySelector('.ctf-fin'),now=document.querySelector('.ctf-now');
-let cur=null,man=false,vis=false,tm=0,step=0;
-const items=d=>{const a=d.split(', '),l=a.pop(),k=l.lastIndexOf(' e ');k>0?a.push(l.slice(0,k),l.slice(k+3)):a.push(l);return a.map(t=>t[0].toUpperCase()+t.slice(1))};
-const place=p=>{const S=st.getBoundingClientRect(),b=p.getBoundingClientRect(),s=1.22,ox=(parseFloat(p.style.getPropertyValue('--ox'))||50)/100;
-  const x=b.left-S.left,y=b.top-S.top,w=b.width,h=b.height,l=x+ox*w*(1-s),r=l+s*w,bt=y+h*1.03,tp=bt-s*h,g=Math.max(6,S.width*.015),m=Math.max(6,S.width*.02);
-  const side=(S.width-r)>=l?'right':'left',sp=side==='right'?S.width-r:l,wd=Math.min(Math.max(sp-g-m,S.width*.34),S.width*.48,240);
-  card.style.width=wd+'px';let cx=side==='right'?r+g:l-g-wd;cx=Math.min(Math.max(cx,m),S.width-wd-m);card.dataset.side=side;card.style.left=cx+'px';
-  const ch=card.offsetHeight,to=tp+(bt-tp)*.3,cy=Math.min(Math.max(to-ch*.3,m),S.height-ch-m);card.style.top=cy+'px';card.style.setProperty('--ay',Math.min(Math.max(to-cy,16),ch-16)+'px')};
-const sel=p=>{cur=p;ppl.forEach(q=>{q.classList.toggle('is-front',q===p);q.setAttribute('aria-pressed',q===p)});st.classList.toggle('has-front',!!p);
-  if(!p){card.classList.remove('is-open');now&&(now.innerHTML='<small>Agora na frente</small><b>Toque em uma pessoa</b>');return}
-  const [g,l]=p.dataset.look.split(' · ');tt.innerHTML='<span>'+g+'</span>'+l;ul.innerHTML=items(p.dataset.desc).map(t=>'<li>'+t+'</li>').join('');place(p);card.classList.add('is-open');
-  now&&(now.innerHTML='<small>Agora na frente · '+g+'</small><b>'+l+'</b><span>'+p.dataset.desc+'</span>')};
-const W=ms=>new Promise(r=>{tm=setTimeout(r,ms)});
-const seq=[1,9,3,6,4,11,0,8];
-async function run(){
-  const my=++step,ok=()=>my===step&&vis&&!man;
-  await W(600);if(!ok())return;fin.classList.add('v');
-  for(let n=0;ok();n++){
-    if(n%5===4){fin.style.left='50%';fin.style.top='96%';await W(700);if(!ok())return;sel(null);await W(1400);continue}
-    const p=ppl[seq[(n-Math.floor(n/5))%seq.length]],S=st.getBoundingClientRect(),b=p.getBoundingClientRect();
-    fin.style.left=(b.left-S.left+b.width*.5)/S.width*100+'%';fin.style.top=(b.top-S.top+b.height*.4)/S.height*100+'%';
-    await W(950);if(!ok())return;fin.classList.add('t');await W(170);fin.classList.remove('t');sel(p);await W(2600);
-  }
-};
-const halt=()=>{step++;clearTimeout(tm);fin.classList.remove('v','t')};
-const take=()=>{if(!man){man=true;st.classList.add('man');halt()}};
-ppl.forEach(p=>p.addEventListener('click',e=>{if(e.isTrusted)take();sel(p===cur?null:p)}));
-st.addEventListener('click',e=>{if(e.isTrusted&&!e.target.closest('.look-person')){take();sel(null)}});
-addEventListener('resize',()=>cur&&place(cur),{passive:true});
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-new IntersectionObserver(es=>{vis=es[0].intersectionRatio>.5;if(vis&&!man)run();else{halt();if(!man)sel(null)}},{threshold:[0,.5,.7]}).observe(st);
-})();
-</script>
-<aside class="case" style="--c:#dfbb77" aria-label="Case Cantata de Natal 2026"><div class="case-in">
-  <header class="rv"><p class="k">Case em destaque · Site de ensaio</p><h3>Quando o Céu Tocou a Terra <span>Um site para a cantata inteira ensaiar junto.</span></h3></header>
-  <dl class="rv" style="--d:.08s"><div><dt>Desafio</dt><dd>Reunir músicas, letras, cifras, escalas, agenda e figurino de uma cantata com coral, dança, teatro e banda.</dd></div><div><dt>Conceito</dt><dd>A noite em que o céu tocou a terra: manjedoura, estrela e dourado, com a leitura de um app de música.</dd></div><div><dt>Solução</dt><dd>Player de ensaio com letra sincronizada, cifra e divisão de vozes, guia de looks interativo e diário dos ensaios, pensado para o celular.</dd></div><div><dt>Entregas</dt><dd>Site da cantata · player de ensaio · guia de figurino · abertura animada em 4K para o telão</dd></div></dl>
-  <p class="acts rv" style="--d:.14s"><a class="btn" href="https://wa.me/5511915111736?text=Ol%C3%A1%2C%20F%C3%A1binho%21%20Vi%20o%20case%20da%20Cantata%20de%20Natal%20no%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20para%20o%20meu%20evento." target="_blank" rel="noopener" data-ev="contact_click">Quero um site para o meu evento <span aria-hidden="true">↗</span></a><a class="lnk" href="https://site-proj.github.io/cantata-natal-2026/" target="_blank" rel="noopener" data-ev="project_open">Abrir o site da cantata <span aria-hidden="true">↗</span></a></p>
-</div></aside>
-<section class="brands" id="marcas"><div class="wrap">
-  <p class="lab rv">Capítulo 9 · Outras marcas <span class="star">Destaque</span></p>
-  <h2 class="rv"><span class="mask"><span>Fora do palco,</span></span><span class="mask"><span style="--d:.1s">o mesmo cuidado.</span></span></h2>
-  <article class="br">
-    <div class="rv"><p class="k">Identidade · Manual de 28 páginas</p><h3>Chazak</h3><p>Limpeza pós-obra em Jundiaí. “Força para o trabalho pesado. Cuidado no detalhe.” Preto e verde-limão, do uniforme ao carro.</p></div>
-    <div class="chz" data-on><span class="lime" aria-hidden="true"></span><span class="tape" aria-hidden="true"></span><div class="wide shn"><img srcset="assets/img/chazak-capa-640.webp 640w, assets/img/chazak-capa-1287.webp 1287w" sizes="100vw" class="zoom" src="assets/img/chazak-capa-1287.webp" alt="Chazak: capa do manual" loading="lazy"></div><img srcset="assets/img/chazak-p03-640.webp 640w, assets/img/chazak-p03-1287.webp 1287w" sizes="100vw" class="zoom" style="--d:0.1s" src="assets/img/chazak-p03-1287.webp" alt="Chazak: a marca: força e cuidado" loading="lazy"><img srcset="assets/img/chazak-p05-640.webp 640w, assets/img/chazak-p05-1287.webp 1287w" sizes="100vw" class="zoom" style="--d:0.2s" src="assets/img/chazak-p05-1287.webp" alt="Chazak: anatomia do logo" loading="lazy"><img srcset="assets/img/chazak-paleta-640.webp 640w, assets/img/chazak-paleta-1287.webp 1287w" sizes="100vw" class="zoom" style="--d:0.0s" src="assets/img/chazak-paleta-1287.webp" alt="Chazak: paleta" loading="lazy"><img srcset="assets/img/chazak-cracha-640.webp 640w, assets/img/chazak-cracha-1287.webp 1287w" sizes="100vw" class="zoom" style="--d:0.1s" src="assets/img/chazak-cracha-1287.webp" alt="Chazak: cartão de visita" loading="lazy"><img srcset="assets/img/chazak-p21-640.webp 640w, assets/img/chazak-p21-1287.webp 1287w" sizes="100vw" class="zoom" style="--d:0.2s" src="assets/img/chazak-p21-1287.webp" alt="Chazak: brindes" loading="lazy"><img srcset="assets/img/chazak-veiculo-640.webp 640w, assets/img/chazak-veiculo-1287.webp 1287w" sizes="100vw" class="zoom" style="--d:0.0s" src="assets/img/chazak-veiculo-1287.webp" alt="Chazak: veículo" loading="lazy"><img srcset="assets/img/chazak-p28-640.webp 640w, assets/img/chazak-p28-1287.webp 1287w" sizes="100vw" class="wide rv zoom" style="--d:0.1s" src="assets/img/chazak-p28-1287.webp" alt="Chazak: encerramento" loading="lazy"></div>
-  </article>
-</div></section>
-<aside class="case" style="--c:#b6f000" aria-label="Case Chazak"><div class="case-in">
-  <header class="rv"><p class="k">Case em destaque · Identidade visual</p><h3>Chazak <span>Força no trabalho. Cuidado no detalhe.</span></h3></header>
-  <dl class="rv" style="--d:.08s"><div><dt>Desafio</dt><dd>Comunicar profissionalismo e confiança para uma marca de limpeza pós-obra.</dd></div><div><dt>Conceito</dt><dd>Contraste, robustez e precisão.</dd></div><div><dt>Solução</dt><dd>Identidade visual, manual de marca de 28 páginas e aplicações em cartão, uniforme, brindes e veículo.</dd></div><div><dt>Entregas</dt><dd>Logotipo e paleta · manual de 28 páginas · aplicações do uniforme ao carro</dd></div></dl>
-  <p class="acts rv" style="--d:.14s"><a class="btn" href="https://wa.me/5511915111736?text=Ol%C3%A1%2C%20F%C3%A1binho%21%20Vi%20o%20case%20Chazak%20no%20seu%20portf%C3%B3lio%20e%20quero%20construir%20a%20identidade%20da%20minha%20marca." target="_blank" rel="noopener" data-ev="contact_click">Vamos construir a identidade da sua marca <span aria-hidden="true">↗</span></a><a class="lnk" href="projetos/chazak/" data-ev="project_open">Ver case completo <span aria-hidden="true">→</span></a></p>
-</div></aside>
-
-
-<section class="sites" id="sites" data-h><div class="st"><div class="sdots" id="sdots" aria-hidden="true"></div><div class="strk" data-track>
-  <div class="sintro"><p class="lab">Capítulo 10 · Sites <span class="star">Destaque</span></p>
-  <h2 class="rv"><span class="mask"><span>Sites que vendem</span></span><span class="mask"><span style="--d:.1s">e agendam pelo WhatsApp.</span></span></h2><p style="color:#c9c9cc;margin-top:16px">Role para passar pelos sites →</p></div>
-<article class="site">
-    <div class="rv"><p class="k">Vitrine · Catálogo · Pedido pelo WhatsApp</p><h3>Sene Supply Co.</h3>
-      <p>Marca de camisetas feitas sob encomenda, com a cultura de moto, garagem e estrada. “Vista a sua próxima história.”</p>
-      <ul><li>Coleção com filtros: Moto Culture, Food &amp; Booze, Clássicas</li><li>Cada peça abre com tamanho (P ao XGG) e modelagem</li><li>Pedido direto no WhatsApp, com mensagem pronta: sem checkout, sem cadastro</li></ul></div>
-    <div class="shots rv" style="--d:.15s"><div class="bw"><div class="bar"><i></i><i></i><i></i><span>sene-supply-co / vitrine</span></div><div class="scr"><img srcset="assets/img/site-sene-1-640.webp 640w, assets/img/site-sene-1-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/site-sene-1-800.webp" alt="Site Sene Supply Co.: abertura" loading="lazy"><img srcset="assets/img/site-sene-2-640.webp 640w, assets/img/site-sene-2-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/site-sene-2-800.webp" alt="Site Sene Supply Co.: coleção de camisetas" loading="lazy"></div></div><div class="ph"><img srcset="assets/img/site-sene-m-640.webp 640w, assets/img/site-sene-m-750.webp 750w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/site-sene-m-750.webp" alt="Site Sene Supply Co. no celular" loading="lazy"></div></div>
-  </article>
-<article class="site ysh"><div><p class="k">Configurador de camisetas</p><h3>Yeshuah Estamparia</h3></div><div class="shots"><div class="bw"><div class="bar"><i></i><i></i><i></i><span>yeshuah · coleção</span></div><div class="scr"><video style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" data-auto muted loop playsinline preload="none" poster="assets/img/poster-yeshuah-1000.webp" src="assets/video/yeshuah.mp4" aria-label="Catálogo Yeshuah em uso" style="width:100%"></video></div></div></div></article>
-<article class="site">
-    <div class="rv"><p class="k">Site pessoal · Aulas · Produto digital</p><h3>Matheus WKey</h3>
-      <p>Professor de teclado e músico de palco. “Seu próximo nível começa aqui.”</p>
-      <ul><li>Aulas presenciais e online, com o método em 6 frentes</li><li>Vídeos de performance e experiência em bandas e igrejas</li><li>Venda da apostila Teclado Simples e contato pelo WhatsApp</li></ul></div>
-    <div class="shots rv" style="--d:.15s"><div class="bw"><div class="bar"><i></i><i></i><i></i><span>matheuswkey.com.br</span></div><div class="scr"><img srcset="assets/img/site-wkey-1-640.webp 640w, assets/img/site-wkey-1-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/site-wkey-1-800.webp" alt="Site Matheus WKey: abertura" loading="lazy"><img srcset="assets/img/site-wkey-2-640.webp 640w, assets/img/site-wkey-2-800.webp 800w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/site-wkey-2-800.webp" alt="Site Matheus WKey: apostila Teclado Simples" loading="lazy"></div></div><div class="ph"><img srcset="assets/img/site-wkey-m-640.webp 640w, assets/img/site-wkey-m-750.webp 750w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/site-wkey-m-750.webp" alt="Site Matheus WKey no celular" loading="lazy"></div></div>
-  </article>
-<article class="site">
-    <div class="rv"><p class="k">Site mobile · Agendamento · WhatsApp</p><h3>Luccas Barbeiro</h3>
-      <p>Barbeiro que atende em casa, em Jundiaí e região. “Corte e barba no conforto da sua casa.”</p>
-      <ul><li>Agendamento em uma tela: nome, serviço, data, horário e endereço</li><li>Seis serviços para escolher, do corte masculino ao corte + barba</li><li>O pedido vira uma mensagem pronta no WhatsApp, sem guardar dados no site</li></ul></div>
-    <div class="shots dual rv" style="--d:.15s"><div class="ph p1"><img srcset="assets/img/site-luccas-1-640.webp 640w, assets/img/site-luccas-1-750.webp 750w" sizes="(max-width:820px) 100vw, 60vw" src="assets/img/site-luccas-1-750.webp" alt="Site Luccas Barbeiro: abertura" loading="lazy"></div><div class="ph p2"><img src="assets/img/site-luccas-2-469.webp" alt="Site Luccas Barbeiro: formulário de agendamento" loading="lazy"></div></div>
-  </article>
-</div></div></section>
-<aside class="case" style="--c:#3d7bff" aria-label="Case Sites"><div class="case-in">
-  <header class="rv"><p class="k">Case em destaque · Sites</p><h3>Sites <span>Experiências que facilitam o próximo passo.</span></h3></header>
-  <dl class="rv" style="--d:.08s"><div><dt>Desafio</dt><dd>Reduzir o atrito entre conhecer um serviço e iniciar o atendimento.</dd></div><div><dt>Conceito</dt><dd>Cada site leva a pessoa direto à ação: pedir, matricular, comprar ou agendar.</dd></div><div><dt>Solução</dt><dd>Vitrines digitais, apresentação de produtos, aulas e agendamentos com jornadas orientadas ao WhatsApp.</dd></div><div><dt>Entregas</dt><dd>Sene Supply Co. · Yeshuah Estamparia · Matheus WKey · Luccas Barbeiro</dd></div></dl>
-  <p class="acts rv" style="--d:.14s"><a class="btn" href="https://wa.me/5511915111736?text=Ol%C3%A1%2C%20F%C3%A1binho%21%20Vi%20os%20sites%20no%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20que%20transforme%20visitantes%20em%20clientes." target="_blank" rel="noopener" data-ev="contact_click">Vamos transformar visitantes em clientes <span aria-hidden="true">↗</span></a><a class="lnk" href="projetos/sites/" data-ev="project_open">Ver case completo <span aria-hidden="true">→</span></a></p>
-</div></aside>
-
-
-<section class="end" id="servicos"><div class="wrap">
-  <div class="svh"><p class="lab rv">O que você pode contratar</p><h2 class="rv sv-t">Serviços</h2></div>
-  <div class="svc">
-    <div class="rv" style="--c:var(--bl)"><h3>Identidade visual</h3><p>Sistemas de marca, logotipos e aplicações.</p></div>
-    <div class="rv" style="--c:var(--or);--d:.1s"><h3>Campanhas</h3><p>Conceito criativo, desdobramentos e comunicação de eventos.</p></div>
-    <div class="rv" style="--c:#7fb4ff;--d:.2s"><h3>Motion e audiovisual</h3><p>Identidade em movimento, aberturas e conteúdo visual.</p></div>
-    <div class="rv" style="--c:var(--li);--d:.3s"><h3>Experiências digitais</h3><p>Sites, portfólios, convites e jornadas de conversão.</p></div>
-  </div>
-  <p class="lab rv close-lab" id="contato">Vamos criar juntos</p>
-  <h2 class="rv close-t"><span class="mask"><span>Sua próxima ideia</span></span><span class="mask"><span style="--d:.1s">merece <em>ir além.</em></span></span></h2>
-  <p class="close-p rv">Grandes projetos começam com uma boa conversa. Vamos transformar o que você imagina em algo impossível de ignorar.</p>
-  <a class="cta rv" href="https://wa.me/5511915111736?text=Ol%C3%A1%2C%20F%C3%A1binho%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20tirar%20uma%20ideia%20do%20papel." target="_blank" rel="noopener" data-ev="contact_click"><i class="g" aria-hidden="true"></i><span>Vamos tirar sua ideia do papel</span><b>↗</b></a>
-  <div class="ways rv" style="--d:.2s"><div><span>WhatsApp</span><a href="https://wa.me/5511915111736" style="color:inherit">(11) 91511-1736</a></div><div><span>Instagram</span><a href="https://www.instagram.com/fal.binhoo/" style="color:inherit">@fal.binhoo</a></div><div><span>Projetos</span><a href="#todos" style="color:inherit">Todos os projetos</a></div></div>
-</div></section>
-
-<footer><img class="fal" src="assets/img/brand/fal-branco.svg" width="44" height="18" alt="faL." loading="lazy"><b>Fábinho Amaral — além do óbvio.</b> © 2026</footer>
-
 <style>
 .zoom{cursor:zoom-in}
 dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
@@ -1418,105 +814,6 @@ dialog img{max-width:96vw;max-height:88vh;width:auto;border-radius:6px}
 dialog p{color:#ddd;text-align:center;font-size:14px;margin:8px 0 0}
 dialog button{position:fixed;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;cursor:pointer}
 </style>
-<dialog id="box"><button id="close" aria-label="Fechar">×</button><img loading="lazy" decoding="async" id="boxImg" alt=""><p id="boxCap"></p></dialog>
-
-<script>
-{
-document.querySelectorAll('[data-split]').forEach((w,k)=>{const off=k?7:0;w.innerHTML=[...w.textContent].map((c,i)=>`<span class="l" style="--i:${i+off}" aria-hidden="true">${c}</span>`).join('')});
-const cards=[["wm-leo","Presença confirmada · Bispo Leo Marxx"],["wm-camila","Presença confirmada · Bispa Camila Boin"],["wm-oseas","Presença confirmada · Pr. Oseas Silva"],["wm-elyas","Presença confirmada · Elyas Vianna"],["wm-buti","Presença confirmada · Pra. Bruna Buti"],["wm-vagner","Presença confirmada · Bispo Vagner Reis"],["wm-amanda","Presença confirmada · Bispa Amanda Baldoni"],["wm-praiseteam","Convocação geral · Praise Team"],["wm-santos","Convocação litoral · Santos, 24 de outubro"],["wm-1dia","Contagem · falta 1 dia"],["wm-hoje","É hoje · sexta, 21 de agosto, 19h"],["wm-cracha","Mockup · crachá e cordão da equipe de mídia"],["wm-credencial","No dia · credencial da equipe de mídia"]];
-const boards=[["summit-capa","Summit é o cume: o ponto mais alto da montanha."],["summit-conceito","Muitas vozes, uma só adoração. O conceito em uma frase."],["summit-assinaturas","Sete barras de som formam um M. Assinaturas para cada fundo."],["summit-cores","Azul-noite, dourado e off-white, com proporção de uso definida."],["summit-motion","Reel de 11 s a 120 BPM: a marca se monta no tempo da música."]];
-const mk=(id,list,alt)=>{document.getElementById(id).innerHTML=list.map(([f,c])=>`<img loading="lazy" decoding="async" class="zoom" src="assets/img/${f}.webp" alt="${alt}: ${c}">`).join('')};
-mk('deckC',cards,'Worship Movement');
-const pins=[...document.querySelectorAll('[data-pin]')].map(sec=>{
-  const kind=sec.dataset.pin,deck=sec.querySelector('.deck'),items=[...deck.children],list=kind==='cards'?cards:boards;
-  const cap=sec.querySelector('.cap'),cnt=sec.querySelector('.count');return{sec,kind,items,list,cap,cnt,last:-1}});
-const lay=p=>{
-  const r=p.sec.getBoundingClientRect(),span=r.height-innerHeight,pr=Math.min(1,Math.max(0,-r.top/span));
-  const n=p.items.length,i=Math.min(n-1,Math.floor(pr*n*0.999));
-  if(i===p.last)return;p.last=i;
-  p.items.forEach((el,k)=>{const d=k-i;let t,o,f;
-    if(p.kind==='cards'){
-      if(d===0){t='translateX(0) rotate(0)';o=1;f='none'}
-      else if(d>0){t=`translateX(${50+d*8}%) rotate(${6+d}deg) scale(.9)`;o=d===1?.35:0;f='blur(6px)'}
-      else{t=`translateX(${-24+d*10}%) rotate(${-4+d}deg) scale(${.86+d*.04})`;o=d===-1?.45:d===-2?.18:0;f=`blur(${-d*3}px)`}
-      el.style.zIndex=50-Math.abs(d);
-    }else{
-      if(d===0){t='translateY(0) scale(1)';o=1;f='none'}
-      else if(d>0){t='translateY(14%) scale(.94)';o=0;f='blur(12px)'}
-      else{t='translateY(-12%) scale(1.04)';o=0;f='blur(12px)'}
-    }
-    el.style.transform=t;el.style.opacity=o;el.style.filter=f});
-  p.cap.innerHTML='';const lb=document.createElement('span');lb.className='ltx';lb.textContent=p.list[i][1];p.cap.append(document.createElement('i'),lb);
-  p.cnt.textContent=`${String(i+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}`;
-};
-const prog=document.getElementById('prog');
-const accs=[['convocar','#ec4d01'],['identificar','#3d7bff'],['ravi','#ff3b30'],['convidar','#7fb4ff'],['praise','#e7c98a'],['telao','#f2c35b'],['sites','#3d7bff'],['marcas','#b6f000'],['artes','#ff8a00'],['contato','#00e5c3']];
-const pc=document.getElementById('parts');pc.innerHTML=Array.from({length:34},()=>{const s=4+Math.random()*10;return `<i style="--l:${(Math.random()*100).toFixed(1)}%;--s:${s.toFixed(1)}px;--d:${(7+Math.random()*8).toFixed(1)}s;--dl:${(-Math.random()*12).toFixed(1)}s;--x:${(Math.random()*120-60).toFixed(0)}px"></i>`}).join('');
-const cta=document.querySelector('.cta');new IntersectionObserver(es=>{if(es[0].isIntersecting){setTimeout(()=>cta.classList.add('pulse'),900);setTimeout(()=>cta.classList.remove('pulse'),2600)}},{threshold:.6}).observe(cta);
-const heroP=()=>{};
-const sf=document.getElementById('sumFrame'),reelEl=sf.parentElement;let st={l:72,t:161,w:1456,h:819};
-const measure=()=>{try{const e=sf.contentDocument&&sf.contentDocument.querySelector('.stage');if(e){const r=e.getBoundingClientRect();if(r.width>100)st={l:r.left,t:r.top,w:r.width,h:r.height}}}catch(_){}};
-const fit=()=>{const w=reelEl.clientWidth,h=reelEl.clientHeight,k=(matchMedia('(max-width:820px) and (orientation:portrait)').matches?Math.min:Math.max)(w/st.w,h/st.h);sf.style.transform=`translate(${(-st.l*k+(w-st.w*k)/2).toFixed(1)}px,${(-st.t*k+(h-st.h*k)/2).toFixed(1)}px) scale(${k.toFixed(4)})`};
-sf.addEventListener('load',()=>{let n=0;const iv=setInterval(()=>{measure();fit();if(++n>20)clearInterval(iv)},250)});
-const cvi=document.querySelector('[data-prog]');const cviP=()=>{const r=cvi.getBoundingClientRect(),pr=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));cvi.style.setProperty('--p',Math.min(1,pr/0.85).toFixed(3))};
-const telS=document.querySelector('[data-tel]');const telP=()=>{const r=telS.getBoundingClientRect(),pr=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));telS.style.setProperty('--p',pr.toFixed(3))};
-const hsec=document.querySelector('[data-h]'),htr=hsec.querySelector('[data-track]');
-const sd=document.getElementById('sdots'),hk=[...htr.children];sd.innerHTML=hk.map(()=>'<i></i>').join('');let hLast=-1;
-const hP=()=>{const r=hsec.getBoundingClientRect(),pr=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));const i=Math.min(hk.length-1,Math.floor(pr*hk.length*0.999));if(i===hLast)return;hLast=i;const c=hk[i];const x=Math.max(0,c.offsetLeft-(innerWidth-c.offsetWidth)/2);hsec.style.setProperty('--x',x.toFixed(1));[...sd.children].forEach((d,k)=>d.classList.toggle('on',k===i))};
-const hFit=()=>{const room=innerHeight-120,wr=innerWidth*.92;hk.forEach(c=>{c.style.transform='none';const k=Math.min(1,room/c.scrollHeight,wr/c.offsetWidth);c.style.transform=k<1?`scale(${k.toFixed(3)})`:''})};hFit();addEventListener('load',hFit);addEventListener('resize',()=>{hLast=-1;hFit()});
-const rp=document.querySelector('[data-rp]');const rpP=()=>{const r=rp.getBoundingClientRect(),pr=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));rp.style.setProperty('--p',Math.min(1,pr/0.8).toFixed(3))};
-const rsec=document.querySelector('[data-ring]'),ringEl=document.getElementById('ring'),rst=document.getElementById('ringst');let drag=0,vel=0,dragging=false,lx=0,spin=0;
-const RN=ringEl.children.length;const ring=ringEl;
-// tamanho do anel: o card da frente ocupa todo o espaço livre (entre o título e as setas/rodapé), sem cobrir nem cortar textos
-const ringSize=()=>{const vw=innerWidth,mob=vw<=820,cs=getComputedStyle(rst),hd=rst.querySelector('.hd'),nav=rst.querySelector('.ring-nav');
-  const padT=parseFloat(cs.paddingTop)||0,padB=parseFloat(cs.paddingBottom)||0,padX=parseFloat(cs.paddingLeft)||0;
-  const ars=[...ringEl.querySelectorAll('img')].map(i=>i.naturalWidth&&i.naturalHeight?i.naturalWidth/i.naturalHeight:.8).filter(a=>a<1);const ar=ars.length?Math.max(...ars):.8;
-  const F=1.3,P=1800,SIN=Math.sin(7*Math.PI/180);
-  const fit=(H,W)=>{let cw=300;for(let i=0;i<8;i++){const k=P/(P-.18*cw),wf=Math.min(1,(1.25-34/cw)*ar);cw=Math.min(H/(1.25*F*k),W/(F*k*wf))*.98}return cw};
-  const navH=mob?(nav?nav.offsetHeight:80):0,gap=mob?10:Math.min(24,innerHeight*.025);
-  const arrowsW=vw-2*(Math.max(vw*.06,24)+60+24);
-  // 1) título em cima, card embaixo
-  rst.classList.remove('ov');
-  let cw=fit(rst.clientHeight-padT-padB-(hd?hd.offsetHeight:0)-navH-gap*2, mob?vw-2*padX+8:arrowsW);
-  // 2) desktop: título no canto, card com a altura toda (só se sobrar lateral para o título)
-  if(!mob&&hd){rst.classList.add('ov');const side=hd.offsetWidth+padX+32;
-    const cwO=fit(rst.clientHeight-padT-padB-gap*2,Math.min(arrowsW,vw-2*side));
-    if(cwO>cw*1.04)cw=cwO;else rst.classList.remove('ov')}
-  cw=Math.max(110,cw);const R=(cw/2)/Math.tan(Math.PI/RN)*1.04;
-  // artes horizontais: nunca mais largas que o espaço útil
-  const usableW=mob?vw-2*padX:Math.min(arrowsW,rst.classList.contains('ov')?vw-2*(hd.offsetWidth+padX+32):arrowsW);ringEl.style.setProperty('--imw',(usableW/(F*P/(P-.18*cw))).toFixed(1)+'px');
-  ringEl.style.setProperty('--cw',cw.toFixed(1)+'px');ringEl.style.setProperty('--R',R.toFixed(1)+'px');ringEl.style.setProperty('--sh',(R*SIN).toFixed(1)+'px')};
-window.__ringSize=()=>ringSize();
-ringEl.querySelectorAll('img').forEach(i=>i.complete&&i.naturalWidth||i.addEventListener('load',()=>ringSize(),{once:true}));
-const ringP=()=>{const r=rsec.getBoundingClientRect(),pr=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));const stp=360/RN,t=0,n=Math.floor(t),fr=t-n,u=Math.min(1,Math.max(0,(fr-.3)/.4)),e=u*u*(3-2*u);const a=-(n+e)*stp+drag;ringEl.style.setProperty('--a',a.toFixed(2)+'deg');for(let i=0;i<RN;i++){let rel=((i*360/RN+a)%360+540)%360-180;const f=Math.pow(Math.max(0,Math.cos(rel*Math.PI/180)),6);const c=ringEl.children[i];c.style.setProperty('--s',(0.62+0.68*f).toFixed(3));c.style.setProperty('--b',(0.35+0.65*f).toFixed(3));c.style.setProperty('--f',f.toFixed(3));c.style.zIndex=Math.round(f*10)}};
-let d0=0,tgt=null,anim=0;const STP=360/RN;
-const goTo=tg=>{tgt=tg;if(anim)return;const sn=()=>{if(dragging){anim=0;return}drag+=(tgt-drag)*.16;ringP();if(Math.abs(tgt-drag)>.05)anim=requestAnimationFrame(sn);else{drag=tgt;ringP();anim=0}};anim=requestAnimationFrame(sn)};
-window.__ringGo=dir=>goTo(Math.round((tgt??drag)/STP)*STP-dir*STP);
-rst.addEventListener('pointerdown',e=>{if(e.target.closest('.ring-nav'))return;dragging=true;lx=e.clientX;d0=drag;rst.dataset.t=[...ring.children].indexOf(e.target.closest('#ring>*'));rst.classList.add('drag');rst.setPointerCapture(e.pointerId)});
-rst.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lx;lx=e.clientX;drag+=dx*.35;ringP()});
-const endDrag=()=>{if(!dragging)return;dragging=false;rst.classList.remove('drag');const mv=drag-d0;const base=Math.round(d0/STP)*STP;
-if(Math.abs(mv)<3){const i=+rst.dataset.t;if(i>=0){let want=-i*STP;const diff=((want-drag)%360+540)%360-180;goTo(drag+diff);return}goTo(base);return}
-goTo(Math.abs(mv)>STP*.12?base+Math.sign(mv)*STP:base)};
-rst.addEventListener('pointerup',endDrag);rst.addEventListener('pointercancel',endDrag);
-ringSize();addEventListener('resize',ringSize);addEventListener('load',ringSize);document.fonts&&document.fonts.ready.then(ringSize);
-const sc=document.querySelector('[data-scale]');const scale=()=>{const r=sc.getBoundingClientRect(),pr=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));sc.style.setProperty('--p',Math.min(1,pr/0.6).toFixed(3))};
-const topEl=document.querySelector('.top');let lastY=scrollY;
-let raf=0;const onScroll=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const y=scrollY;topEl.classList.toggle('solid',y>40);if(y>innerHeight*.6&&y>lastY+2)topEl.classList.add('hide');if(y<lastY-2||y<innerHeight*.6)topEl.classList.remove('hide');lastY=y;pins.forEach(lay);scale();fit();heroP();cviP();hP();rpP();ringP();telP();
-  const h=document.documentElement;prog.style.transform=`scaleX(${scrollY/(h.scrollHeight-innerHeight)})`;
-  let c='#f2f2f0';for(const[id,col]of accs){const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<innerHeight*.5)c=col}prog.style.background=c})};
-addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{pins.forEach(p=>p.last=-1);onScroll()});
-pins.forEach(lay);onScroll();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');else if(e.boundingClientRect.top>0)e.target.classList.remove('on')}),{threshold:0,rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.rv,#wk,#paper,[data-on]').forEach(el=>io.observe(el));
-new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.15}).observe(document.getElementById('ravi'));
-const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';const pr=v.play();if(pr)pr.catch(()=>{})}else v.pause()}),{threshold:.35});
-document.querySelectorAll('video[data-auto]').forEach(v=>vio.observe(v));
-const box=document.getElementById('box'),bi=document.getElementById('boxImg'),bc=document.getElementById('boxCap');
-document.addEventListener('click',e=>{const im=e.target.closest('img.zoom');if(!im)return;bi.src=im.src;bi.alt=im.alt;bc.textContent=im.alt;try{box.showModal()}catch(_){}});
-document.getElementById('close').addEventListener('click',()=>box.close());
-box.addEventListener('click',e=>{if(e.target===box)box.close()});
-}
-</script>
 <style>
 .rp .cards{height:min(64svh,560px)}
 .chz{max-width:960px;margin-inline:auto}
@@ -1537,7 +834,6 @@ box.addEventListener('click',e=>{if(e.target===box)box.close()});
 .dock.off{transform:translateY(140%);opacity:0;pointer-events:none}
 @media(min-width:900px){.dock{left:auto;right:24px;width:320px}}
 </style>
-<nav class="pidx" id="todos" aria-label="Todos os projetos"><h2>Todos os projetos</h2><ul><li><a href="projetos/celebrai/">Cantata Celebrai</a></li><li><a href="projetos/renascer-praise/">Renascer Praise XXVI</a></li><li><a href="projetos/summit/">SUMMIT Conference 2027</a></li><li><a href="projetos/worship-movement/">Worship Movement</a></li><li><a href="projetos/samba-da-paz/">Samba da Paz</a></li><li><a href="projetos/mundo-de-ravi/">O Mundo de Ravi</a></li><li><a href="projetos/kommu/">KOMMU</a></li><li><a href="projetos/telao-cantata/">Cantata de Natal 2026</a></li><li><a href="projetos/sites/">Sites que vendem</a></li><li><a href="projetos/chazak/">Chazak</a></li><li><a href="projetos/artes-diversas/">Cada história ganha sua arte</a></li></ul></nav>
 <style>
 /* ===== Ajustes de celular ===== */
 html,body{overflow-x:clip}
@@ -1622,45 +918,6 @@ body section{scroll-snap-align:start;scroll-snap-stop:normal}
 .ring-nav button{width:52px;height:52px;border-radius:26px;border:1px solid #ffffff40;background:#0a0a0bb0;color:#f2f2f0;font-size:22px;cursor:pointer;backdrop-filter:blur(6px)}
 .ring-nav button:hover{background:#f2f2f0;color:#0a0a0b}
 </style>
-<script>
-(()=>{
-const mob=matchMedia('(max-width:820px)').matches;
-const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
-// progresso de cada elemento na tela: --e entra (0→1), --q atravessa (0→1)
-const track=[];
-const prog=()=>{const H=innerHeight;track.forEach(el=>{const r=el.getBoundingClientRect();const e=clamp((H-r.top)/(H*.55));const q=clamp((H-r.top)/(H+r.height));el.style.setProperty('--e',e.toFixed(3));el.style.setProperty('--q',q.toFixed(3))})};
-if(mob){
-  // Celebrai em telas
-  const conv=document.querySelector('.conv .wrap');
-  if(conv){
-    const show=[...conv.querySelectorAll('.show>div')],mos=[...conv.querySelectorAll('.mosaic>img')];
-    const caps=[['O convite no computador','Site com o nome do convidado'],['O convite no celular','Arte própria para a tela pequena'],['Vídeo dos solistas','9:16, pronto para stories'],['A jornada','Três atos para atravessar a história'],['O elenco','Quem está no palco'],['O local','Renascer Hall']];
-    const items=[...show,...mos];
-    const cst=document.createElement('div');cst.className='cst';cst.style.height=(items.length*75+40)+'svh';
-    cst.innerHTML='<div class="cst-in"><div class="bars">'+items.map(()=>'<i></i>').join('')+'</div><div class="stage"></div><p class="cap"></p></div>';
-    const stage=cst.querySelector('.stage');
-    items.forEach(it=>{const s=document.createElement('div');s.className='sl';if(it.tagName==='IMG'){it.classList.remove('rv');it.classList.add('shot');}it.querySelectorAll?.('.tag').forEach(t=>t.remove());s.appendChild(it);stage.appendChild(s)});
-    conv.appendChild(cst);
-    const sl=[...stage.children],bars=[...cst.querySelectorAll('.bars i')],cap=cst.querySelector('.cap');let last=-1;
-    const cP=()=>{const r=cst.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight));const f=p*items.length*.999,i=Math.floor(f);bars.forEach((b,k)=>b.style.setProperty('--f',k<i?1:k===i?(f-i).toFixed(3):0));if(i===last)return;last=i;sl.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('prev',k<i)});cap.innerHTML=caps[i][0]+'<small>'+caps[i][1]+'</small>';sl.forEach((s,k)=>{const v=s.querySelector('video');if(v){k===i?v.play().catch(()=>{}):v.pause()}})};
-    addEventListener('scroll',()=>requestAnimationFrame(cP),{passive:true});cP();
-  }
-  document.querySelectorAll('.strk .site, .chz>img, .chz>.shn').forEach(el=>track.push(el));
-  addEventListener('scroll',()=>requestAnimationFrame(prog),{passive:true});addEventListener('resize',prog);prog();
-}
-// SUMMIT: carrega o motion quando chega perto da tela
-const sf=document.getElementById('sumFrame');
-if(sf&&sf.dataset.src){new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){sf.src=sf.dataset.src;o.disconnect()}},{rootMargin:'150% 0px'}).observe(sf.closest('section')||sf)}
-// Capítulo 10: botões e toque
-const ring=document.getElementById('ring'),st=document.getElementById('ringst');
-if(ring&&st&&window.__ringGo){
-  const nav=document.createElement('div');nav.className='ring-nav';nav.innerHTML='<button type="button" aria-label="Arte anterior">←</button><button type="button" aria-label="Próxima arte">→</button>';
-  st.appendChild(nav);window.__ringSize&&window.__ringSize();const [b1,b2]=nav.querySelectorAll('button');
-  b1.addEventListener('pointerdown',e=>e.stopPropagation());b2.addEventListener('pointerdown',e=>e.stopPropagation());
-  b1.addEventListener('click',()=>__ringGo(-1));b2.addEventListener('click',()=>__ringGo(1));
-}
-})();
-</script>
 <style>
 /* Chazak no desktop: cada página do manual em tela cheia, vindo para a frente */
 @media(min-width:821px){
@@ -1763,7 +1020,275 @@ html.snapx{scroll-snap-type:y proximity!important}
 html.snapx body section,html.snapx .strk .site,html.snapx .chz>img,html.snapx .chz>.shn,html.snapx .cst{scroll-snap-align:none!important}
 .snapm{position:absolute;left:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start}
 }
+</style><style>
+/* ===== Prévia: página inicial enxuta ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.nh{background:var(--bk);--acc:var(--li)}
+.nh-in{min-height:100svh;max-width:1600px;margin:0 auto;padding:84px max(4vw,16px) 32px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,4vw,72px);align-items:center}
+.nh-n{font:400 clamp(48px,min(8.3vw,17svh),168px)/.84 "Archivo Black","Schibsted Grotesk",sans-serif;letter-spacing:-.045em;margin:0 0 clamp(18px,3svh,34px)}
+.nh-n span{display:block;white-space:nowrap}.nh-n i{display:inline-block;width:.2em;height:.2em;background:var(--li);margin-left:.05em}
+.nh-r{margin:0 0 10px;color:#a9a9b0;font-size:16px;font-weight:600}
+.nh-p{margin:0 0 clamp(22px,4svh,38px);font-size:clamp(21px,2vw,32px);line-height:1.22;font-weight:600;letter-spacing:-.02em;max-width:24ch;text-wrap:balance}
+.nh-v{position:relative;justify-self:end;width:min(100%,calc((100svh - 172px)*.8))}
+.nh-s{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--g1)}
+.nh-s a{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}
+.nh-s a.on{opacity:1;visibility:visible;transition:opacity .7s ease}
+.nh-s img{width:100%;height:100%;object-fit:cover}
+.nh-l{margin:0 auto 0 0;line-height:1.25;font-size:14px;color:#a9a9b0}.nh-l b{display:block;color:#fff;font-size:17px;letter-spacing:-.01em}.nh-l span{display:block}
+.nh-s a:focus-visible{outline-offset:-5px;border-radius:18px}
+.nh-c{display:flex;align-items:center;margin:10px 0 0}
+.nh-c button{height:44px;min-width:24px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.dot::before{content:"";width:12px;height:4px;border-radius:4px;background:#ffffff4d;transition:width .3s,background .3s}
+.dot[aria-pressed=true]::before{width:22px;background:var(--li)}
+.pau{min-width:44px!important}.pau .b,.pau.p .a{display:none}.pau.p .b{display:block}
+.rp{height:175vh}.rp .t{max-width:560px}.rp h2{font-size:clamp(40px,4.9vw,86px)}.rp .t .acts{max-width:none;margin-top:26px}
+.na .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4.5vw,76px);align-items:center;padding-block:clamp(64px,7vw,110px)}.na h2{font-size:clamp(40px,4.7vw,80px);margin-bottom:22px;max-width:none}.na ul{margin-bottom:28px}.na .btn{background:#ff9a5c}.na .btn:hover{background:#fff}
+.na .rpa-f{margin:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,28px);width:100%;max-width:calc((100svh - 190px)*1.32);justify-self:center}.na .rpa-f figure>div{border-width:5px;border-radius:clamp(20px,2.4vw,34px)}.na .rpa-f .m{transform:scale(1.07)}
+.nc,.nz,.ns,.nt{position:relative;overflow:clip}
+.nc .wrap,.nz .wrap,.ns .wrap,.nt .wrap{position:relative;max-width:1320px;margin:0 auto;padding:clamp(64px,8vw,120px) max(4vw,16px)}
+.nc h2,.nz h2,.ns h2,.nt h2{font-size:clamp(36px,4.6vw,76px)}
+.nc{--acc:#ffe3a3;background:linear-gradient(180deg,#0b1424 0%,#17386c 48%,#3f78b8 78%,#7fb0dc 100%)}
+.nc::before,.nc::after{content:"";position:absolute;width:min(1100px,130%);aspect-ratio:16/9;background:url(assets/img/cv-nuvem1-1600.webp) center/contain no-repeat;mix-blend-mode:screen;opacity:.75;pointer-events:none}.nc::before{left:-22%;bottom:-16%}.nc::after{right:-26%;bottom:-6%;background-image:url(assets/img/cv-nuvem2-1600.webp)}
+.nc-h{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(28px,4vw,52px)}
+.nc-h p:not(.lab):not(.acts){margin:0 0 20px;font-size:17px;color:#e4e9f2}
+.nc-s{display:grid;grid-template-columns:minmax(0,3.16fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,1.6vw,22px);align-items:end}
+.nc-s .browser img{width:100%;height:auto}.nc-s .phone{border-width:5px;border-radius:24px}
+.nz{--acc:#b6f000;background:#101110}
+.nz .wrap{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(28px,5vw,80px);align-items:center}
+.nz-t>p:not(.lab):not(.acts){margin:18px 0 26px;font-size:17px;color:#d0d2cc}
+.nz .btn{background:#b6f000}.nz .btn:hover{background:#fff}
+.nz-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.nz-g img{width:100%;height:auto;border-radius:10px}.nz-g .g1{grid-column:1/-1}
+.nr .wrap{padding:clamp(56px,6vw,96px) max(4vw,16px)}.nr .rv-logo{max-width:min(80%,440px)!important}.nr .intro{margin-bottom:clamp(28px,3.4vw,44px)}
+.nr.on .rv-logo{animation-duration:.6s,3s;animation-delay:0s,.7s}.nr.on .tv{animation-duration:.6s}.nr.on .tv:nth-child(1){animation-delay:.05s}.nr.on .tv:nth-child(2){animation-delay:.13s}.nr.on .tv:nth-child(3){animation-delay:.21s}
+.end .ways a{display:inline-flex;align-items:center;min-height:44px}
+.nr .acts{justify-content:center;margin-top:44px}.nr .lnk{color:#17325c;border-color:#17325c66}
+.ns{--acc:#7fb4ff;background:#0d0f14}
+.ns-g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,4vw,56px) clamp(16px,2.4vw,36px)}
+.ns-g .bw{box-shadow:none}.ns-g .scr{aspect-ratio:16/9}.ns-g .scr>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.ns-g .duo .scr{display:flex;justify-content:center;gap:5%;padding:5% 0 0;background:#1a2233}.ns-g .duo .scr img{position:static;width:27%;height:auto;aspect-ratio:3/5;border-radius:12px 12px 0 0;animation:none}
+.ns-g article>div:last-child{padding-top:16px}.ns-g h3{font-size:24px}.ns-g p{margin:8px 0 4px;color:#c9c9cc}.ns-g small{font-size:14px;color:var(--acc);font-weight:600}
+.nt{background:var(--bk)}
+.nt-f{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 28px}
+.nt-f button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid #ffffff3d;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.nt-f button:hover{border-color:var(--ink)}.nt-f button[aria-pressed=true]{background:var(--li);border-color:var(--li);color:#0a0a0b}
+.nt-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 16px}
+.nt-g li[hidden]{display:none}.nt-g a{display:block;text-decoration:none}
+.nt-g figure{margin:0 0 12px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--g1)}
+.nt-g img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.nt-g b{display:block;font-size:17px;line-height:1.25;letter-spacing:-.01em}.nt-g span{font-size:14px;color:#a9a9b0}
+@media(hover:hover){.nt-g a:hover img{transform:scale(1.04)}}
+.nt-x{grid-column:1/-1}.nt-x a{min-height:104px;border-radius:10px;border:1px solid #00e5c380;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;transition:background .2s,color .2s}.nt-x a:hover{background:var(--li);color:#0a0a0b}.nt-x a:hover span{color:#0a0a0b}.nt-x b{font-size:20px}
+.nm{position:relative;background:var(--bk);overflow:clip}.nm .mf-grid{--gr:1}
+.nm-in{position:relative;max-width:1600px;margin:0 auto;padding:clamp(72px,14svh,150px) max(4vw,16px);display:grid;gap:clamp(22px,4.5svh,44px)}
+.nm p{margin:0;font:400 clamp(34px,min(5.4vw,10.5svh),104px)/1 "Archivo Black","Schibsted Grotesk",sans-serif;letter-spacing:-.04em;text-transform:uppercase;text-wrap:balance;--t:1;color:color-mix(in srgb,var(--ink) calc(18% + var(--t)*82%),var(--bk))}
+.nm em{font-style:normal;color:color-mix(in srgb,var(--li) calc(25% + var(--t)*75%),var(--bk))}
+.nm mark{color:#0a0a0b;background:linear-gradient(var(--li),var(--li)) 0 56%/100% 74% no-repeat;padding:0 .08em}
+@media(max-width:1000px){.nt-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){
+.nh-in{grid-template-columns:1fr;padding-top:calc(58px + 5.4vw);padding-bottom:20px;gap:22px;align-content:start}
+.nh-n{font-size:min(15.4vw,12svh);margin-bottom:12px}.nh-r{font-size:14px;margin-bottom:6px}.nh-p{font-size:20px;margin-bottom:16px;max-width:none}
+.nh-l b{font-size:15px;white-space:nowrap}
+.nh-v{justify-self:stretch;width:100%}.nh-s{aspect-ratio:auto;height:max(260px,calc(100svh - 462px - 5.4vw))}
+.rp{height:150vh}.rp .cards{height:50svh!important}.rp .t .acts{margin-top:14px}.rp .t .btn{min-height:46px;font-size:15px;padding:0 18px}.rp .c1,.rp .c2{width:min(58%,calc(38svh*.8))!important}
+.na .wrap{grid-template-columns:minmax(0,1fr)}.na h2{max-width:none}.na .rpa-f{max-width:600px;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.na .rpa-f .m{transform:none;width:min(56vw,250px)}.na .rpa-f figcaption{margin-top:9px}
+.nc-h,.nz .wrap{grid-template-columns:1fr}.nc-s{grid-template-columns:1fr 1fr}.nc-s .browser{grid-column:1/-1}
+.nc::before{background-image:url(assets/img/cv-nuvem1-640.webp)}.nc::after{background-image:url(assets/img/cv-nuvem2-640.webp)}
+.nr .tvs{grid-template-columns:1fr 1fr!important;gap:30px 14px!important}.nr .tv:first-child{grid-column:1/-1}.nr .tv figcaption{font-size:14px}.nr .tv{padding:7px;border-radius:22px}
+.ns-g{grid-template-columns:1fr}.nt-g{grid-template-columns:1fr 1fr;gap:22px 12px}.nt-g b{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.rp{height:auto}.rp{--p:1!important}}
 </style>
+<span id="inicio" aria-hidden="true"></span>
+<main>
+<section class="nh" id="manifesto" aria-label="Apresentação"><div class="nh-in">
+  <div class="nh-t">
+    <h1 class="nh-n" aria-label="Fábinho Amaral."><span>FÁBINHO</span><span>AMARAL<i></i></span></h1>
+    <p class="nh-r">Creative Director &amp; Multidisciplinary Designer</p>
+    <p class="nh-p">Identidade, campanhas, motion e sites para marcas e eventos.</p>
+    <p class="acts"><a class="btn" href="#trabalhos">Ver trabalhos <span aria-hidden="true">↓</span></a><a class="lnk" href="https://wa.me/5511915111736?text=Ol%C3%A1%2C%20F%C3%A1binho%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Vamos conversar <span aria-hidden="true">↗</span></a></p>
+  </div>
+  <div class="nh-v" id="vitrine" role="group" aria-label="Trabalhos em destaque">
+    <div class="nh-s"><a href="projetos/renascer-praise/" class="on"><img fetchpriority="high" src="assets/img/rp-vemai-900.webp" srcset="assets/img/rp-vemai-640.webp 640w, assets/img/rp-vemai-900.webp 900w" sizes="(max-width:820px) 92vw, 44vw" alt="Renascer Praise XXVI: Campanha" style="object-position:50% 12%"></a><a href="projetos/renascer-praise/#app" class="" tabindex="-1" aria-hidden="true"><img data-src="assets/img/rp-app-home-780.webp" data-set="assets/img/rp-app-home-390.webp 390w, assets/img/rp-app-home-780.webp 780w" sizes="(max-width:820px) 92vw, 44vw" alt="App Renascer Praise: App de estudo" style="object-position:50% 10%"></a><a href="projetos/chazak/" class="" tabindex="-1" aria-hidden="true"><img data-src="assets/img/chazak-veiculo-1287.webp" data-set="assets/img/chazak-veiculo-640.webp 640w, assets/img/chazak-veiculo-1287.webp 1287w" sizes="(max-width:820px) 92vw, 44vw" alt="Chazak: Identidade visual" style="object-position:0% 60%;object-view-box:inset(0 43.5% 0 0)"></a><a href="projetos/celebrai/" class="" tabindex="-1" aria-hidden="true"><img data-src="assets/img/celebrai-m1-700.webp" data-set="assets/img/celebrai-m1-640.webp 640w, assets/img/celebrai-m1-700.webp 700w" sizes="(max-width:820px) 92vw, 44vw" alt="Celebrai: Site-convite" style="object-position:50% 0"></a><a href="projetos/mundo-de-ravi/" class="" tabindex="-1" aria-hidden="true"><img data-src="assets/img/ravi-foto-900.webp" data-set="assets/img/ravi-foto-640.webp 640w, assets/img/ravi-foto-900.webp 900w" sizes="(max-width:820px) 92vw, 44vw" alt="O Mundo de Ravi: Personagem e animação" style="object-position:50% 30%"></a><a href="projetos/samba-da-paz/" class="" tabindex="-1" aria-hidden="true"><img data-src="assets/img/sp-arteiro-800.webp" data-set="assets/img/sp-arteiro-640.webp 640w, assets/img/sp-arteiro-800.webp 800w" sizes="(max-width:820px) 92vw, 44vw" alt="Samba da Paz: Campanha" style="object-position:50% 20%"></a></div>
+    <div class="nh-c"><p class="nh-l" id="nh-l"><b>Renascer Praise XXVI</b><span>Campanha</span></p><button type="button" class="dot" data-n="Renascer Praise XXVI" data-k="Campanha" aria-label="Mostrar Renascer Praise XXVI" aria-pressed="true"></button><button type="button" class="dot" data-n="App Renascer Praise" data-k="App de estudo" aria-label="Mostrar App Renascer Praise" aria-pressed="false"></button><button type="button" class="dot" data-n="Chazak" data-k="Identidade visual" aria-label="Mostrar Chazak" aria-pressed="false"></button><button type="button" class="dot" data-n="Celebrai" data-k="Site-convite" aria-label="Mostrar Celebrai" aria-pressed="false"></button><button type="button" class="dot" data-n="O Mundo de Ravi" data-k="Personagem e animação" aria-label="Mostrar O Mundo de Ravi" aria-pressed="false"></button><button type="button" class="dot" data-n="Samba da Paz" data-k="Campanha" aria-label="Mostrar Samba da Paz" aria-pressed="false"></button><button type="button" class="pau" aria-label="Pausar a troca de trabalhos"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="a" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/><path class="b" d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button></div>
+  </div>
+</div></section>
+<section class="idx" id="trabalhos"><div class="wrap">
+  <div class="hd"><h2 class="rv">Explore por especialidade.</h2></div>
+  <div class="cats">
+    <a class="cat rv" href="#todos" data-ir="identidade" style="--c:#b6f000"><figure><img loading="lazy" decoding="async" src="assets/img/chazak-veiculo-1287.webp" srcset="assets/img/chazak-veiculo-640.webp 640w, assets/img/chazak-veiculo-1287.webp 1287w" sizes="(max-width:479px) 40vw, (max-width:1000px) 50vw, 25vw" alt="Carro com a identidade visual da Chazak" ></figure><div><b>Branding</b><span>Identidades que ganham vida.</span><small>Chazak · SUMMIT · KOMMU</small></div></a>
+    <a class="cat rv" href="#todos" data-ir="motion" style="--c:#f2c35b"><figure><img loading="lazy" decoding="async" src="assets/img/poster-telao-1600.webp" srcset="assets/img/poster-telao-640.webp 640w, assets/img/poster-telao-1600.webp 1600w" sizes="(max-width:479px) 40vw, (max-width:1000px) 50vw, 25vw" alt="Abertura da Cantata de Natal Quando o Céu Tocou a Terra" ></figure><div><b>Motion</b><span>Ideias em movimento.</span><small>Cantata de Natal · Ravi · KOMMU</small></div></a>
+    <a class="cat rv" href="#todos" data-ir="campanha" style="--c:#e7c98a"><figure><img loading="lazy" decoding="async" src="assets/img/rp-vemai-900.webp" srcset="assets/img/rp-vemai-640.webp 640w, assets/img/rp-vemai-900.webp 900w" sizes="(max-width:479px) 40vw, (max-width:1000px) 50vw, 25vw" alt="Arte Vem aí, Renascer Praise XXVI" ></figure><div><b>Campanhas</b><span>Mensagens que mobilizam.</span><small>Renascer Praise · Worship Movement</small></div></a>
+    <a class="cat rv" href="#todos" data-ir="site" style="--c:#7fb4ff"><figure><img loading="lazy" decoding="async" src="assets/img/celebrai-convite-1600.webp" srcset="assets/img/celebrai-convite-640.webp 640w, assets/img/celebrai-convite-1600.webp 1600w" sizes="(max-width:479px) 40vw, (max-width:1000px) 50vw, 25vw" alt="Site-convite da Cantata Celebrai" ></figure><div><b>Experiências digitais</b><span>Design que aproxima pessoas.</span><small>App Renascer Praise · Celebrai · Sites</small></div></a>
+  </div>
+</div></section><span id="projetos" aria-hidden="true"></span>
+<section class="rp" id="praise" data-rp><div class="st">
+  <div class="bgx" aria-hidden="true"></div><div class="big" aria-hidden="true">RENASCER PRAISE XXVI</div>
+  <div class="t"><p class="lab rv">Campanha</p><h2 class="rv">Renascer Praise XXVI</h2>
+    <p class="rv" style="--d:.08s">“Vem aí” anuncia a nova gravação. “Remember!” convoca o grande coral para reviver canções que atravessaram gerações.</p>
+    <p class="acts rv" style="--d:.12s"><a class="btn" href="https://wa.me/5511915111736?text=Ol%C3%A1%2C%20F%C3%A1binho%21%20Vi%20o%20case%20Renascer%20Praise%20XXVI%20no%20seu%20portf%C3%B3lio%20e%20quero%20criar%20uma%20campanha." target="_blank" rel="noopener">Quero uma campanha <span aria-hidden="true">↗</span></a><a class="lnk" href="projetos/renascer-praise/">Ver o projeto <span aria-hidden="true">→</span></a></p></div>
+  <div class="cards">
+    <figure class="c1"><img loading="lazy" decoding="async" src="assets/img/rp-vemai-900.webp" srcset="assets/img/rp-vemai-640.webp 640w, assets/img/rp-vemai-900.webp 900w" sizes="(max-width:820px) 66vw, 40vw" alt="Vem aí: Renascer Praise XXVI, com a Bispa Sônia" class="zoom"></figure>
+    <figure class="c2"><img loading="lazy" decoding="async" src="assets/img/rp-remember-900.webp" srcset="assets/img/rp-remember-640.webp 640w, assets/img/rp-remember-900.webp 900w" sizes="(max-width:820px) 66vw, 40vw" alt="Remember! Faça parte do grande coral" class="zoom"></figure>
+  </div></div></section>
+<section class="rpa na" id="praise-app" aria-labelledby="rpa-t"><div class="wrap">
+  <div class="na-t"><p class="lab rv">App Renascer Praise XXVI</p><h2 id="rpa-t" class="rv">Do palco<br>para o bolso.</h2>
+    <p class="rpa-p rv">Um material de estudo para o coral e a banda da gravação. Cada pessoa abre no celular e estuda a sua parte.</p>
+    <ul class="rv"><li><b>Vozes:</b> estudo separado por soprano, contralto e tenor</li><li><b>Banda:</b> cifra e partitura no mesmo lugar</li><li><b>Teclado:</b> as notas descem e as teclas acendem no tempo da música</li></ul>
+    <p class="acts rv" style="--d:.12s"><a class="btn" href="https://wa.me/5511915111736?text=Ol%C3%A1%2C%20F%C3%A1binho%21%20Vi%20o%20app%20Renascer%20Praise%20XXVI%20no%20seu%20portf%C3%B3lio%20e%20quero%20criar%20um%20app." target="_blank" rel="noopener">Quero um app assim <span aria-hidden="true">↗</span></a><a class="lnk" href="projetos/renascer-praise/#app">Ver o app <span aria-hidden="true">→</span></a></p></div>
+  <div class="rpa-f">
+    <figure class="rv" style="--d:0s"><div><img loading="lazy" decoding="async" src="assets/img/rp-app-home-780.webp" srcset="assets/img/rp-app-home-390.webp 390w, assets/img/rp-app-home-780.webp 780w" sizes="(max-width:820px) 45vw, 20vw" alt="Tela inicial do app Renascer Praise XXVI, com as áreas Vozes e Banda" width="780" height="1688"></div><figcaption>Tela inicial</figcaption></figure>
+    <figure class="m rv" style="--d:.08s"><div><video data-auto muted loop playsinline preload="none" width="600" height="1298" poster="assets/img/rp-app-teclado-780.webp" src="assets/video/rp-app-teclado.mp4" aria-label="Teclado do app tocando: as notas descem e as teclas acendem em laranja"></video></div><figcaption>Teclado, nota por nota</figcaption></figure>
+    <figure class="rv" style="--d:0.16s"><div><img loading="lazy" decoding="async" src="assets/img/rp-app-vozes-780.webp" srcset="assets/img/rp-app-vozes-390.webp 390w, assets/img/rp-app-vozes-780.webp 780w" sizes="(max-width:820px) 45vw, 20vw" alt="Área Vozes do app, com progresso de estudo e repertório" width="780" height="1688"></div><figcaption>Vozes e progresso</figcaption></figure>
+  </div></div></section>
+<section class="nc" id="convidar"><div class="wrap">
+  <div class="nc-h"><div><p class="lab rv">Site-convite</p><h2 class="rv">Celebrai: um site que vira convite.</h2></div>
+    <div><p class="rv">Cada convidado recebe o convite com o próprio nome, pronto para o WhatsApp, com elenco, vídeo, agenda e mapa.</p><p class="acts rv" style="--d:.12s"><a class="btn" href="https://wa.me/5511915111736?text=Ol%C3%A1%2C%20F%C3%A1binho%21%20Vi%20o%20case%20Celebrai%20no%20seu%20portf%C3%B3lio%20e%20quero%20transformar%20meu%20evento%20em%20uma%20experi%C3%AAncia." target="_blank" rel="noopener">Quero isso no meu evento <span aria-hidden="true">↗</span></a><a class="lnk" href="projetos/celebrai/">Ver o projeto <span aria-hidden="true">→</span></a></p></div></div>
+  <div class="nc-s"><div class="browser rv"><b></b><img loading="lazy" decoding="async" src="assets/img/celebrai-convite-1600.webp" srcset="assets/img/celebrai-convite-640.webp 640w, assets/img/celebrai-convite-1600.webp 1600w" sizes="(max-width:820px) 92vw, 60vw" alt="Site Celebrai no computador" class="zoom" width="1600" height="900"></div>
+    <div class="phone rv" style="--d:.08s"><img loading="lazy" decoding="async" src="assets/img/celebrai-m1-700.webp" srcset="assets/img/celebrai-m1-640.webp 640w, assets/img/celebrai-m1-700.webp 700w" sizes="(max-width:820px) 45vw, 18vw" alt="Site Celebrai no celular" ></div>
+    <div class="phone rv" style="--d:.16s"><video data-auto muted loop playsinline preload="none" poster="assets/img/poster-solistas-540.webp" src="assets/video/solistas.mp4" aria-label="Vídeo dos solistas"></video></div></div>
+</div></section>
+<section class="nz" id="marcas"><div class="wrap">
+  <div class="nz-t"><p class="lab rv">Identidade visual</p><h2 class="rv">Chazak</h2>
+    <p class="rv">Força para o trabalho pesado, cuidado no detalhe. Marca e manual de 28 páginas para uma empresa de limpeza pós-obra em Jundiaí, do uniforme ao carro.</p>
+    <p class="acts rv" style="--d:.12s"><a class="btn" href="https://wa.me/5511915111736?text=Ol%C3%A1%2C%20F%C3%A1binho%21%20Vi%20o%20case%20Chazak%20no%20seu%20portf%C3%B3lio%20e%20quero%20construir%20a%20identidade%20da%20minha%20marca." target="_blank" rel="noopener">Quero a identidade da minha marca <span aria-hidden="true">↗</span></a><a class="lnk" href="projetos/chazak/">Ver o projeto <span aria-hidden="true">→</span></a></p></div>
+  <div class="nz-g" data-on>
+    <img loading="lazy" decoding="async" src="assets/img/chazak-veiculo-1287.webp" srcset="assets/img/chazak-veiculo-640.webp 640w, assets/img/chazak-veiculo-1287.webp 1287w" sizes="(max-width:820px) 92vw, 60vw" alt="Chazak: veículo" class="zoom g1" width="1287" height="909">
+    <img loading="lazy" decoding="async" src="assets/img/chazak-capa-1287.webp" srcset="assets/img/chazak-capa-640.webp 640w, assets/img/chazak-capa-1287.webp 1287w" sizes="(max-width:820px) 45vw, 30vw" alt="Chazak: capa do manual" class="zoom" width="1287" height="909">
+    <img loading="lazy" decoding="async" src="assets/img/chazak-cracha-1287.webp" srcset="assets/img/chazak-cracha-640.webp 640w, assets/img/chazak-cracha-1287.webp 1287w" sizes="(max-width:820px) 45vw, 30vw" alt="Chazak: cartão de visita" class="zoom" width="1287" height="909">
+  </div></div></section>
+<section class="ravi nr" id="ravi">
+  <div class="cloud" style="--w:220px;top:12%;--t:38s;--dl:-6s"></div>
+  <div class="cloud" style="--w:150px;top:34%;--t:30s;--dl:-20s"></div>
+  <div class="cloud" style="--w:260px;top:62%;--t:46s;--dl:-30s"></div>
+  <svg class="rocket" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c10 8 14 20 12 34H20C18 24 22 12 32 4z" fill="#fff"/><path d="M32 4c5 4 8 9 10 15H22c2-6 5-11 10-15z" fill="#ff3b30"/><circle cx="32" cy="27" r="6" fill="#2f7bff" stroke="#fff" stroke-width="3"/><path d="M20 38l-8 10 10-2zM44 38l8 10-10-2z" fill="#ff3b30"/><path d="M26 40h12l-6 18z" fill="#ffb000"/></svg>
+  <svg class="fl" style="left:6%;top:18%;width:54px;--t:4s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#ffc400"/></svg>
+  <svg class="fl" style="right:7%;top:24%;width:44px;--t:5s;--dl:-1s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18a3 3 0 1 1-2-2.8V4l12-2v13a3 3 0 1 1-2-2.8V6.3L9 7.6z" fill="#2f7bff"/></svg>
+  <svg class="fl" style="left:10%;top:70%;width:40px;--t:4.5s;--dl:-2s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18a3 3 0 1 1-2-2.8V4l12-2v13a3 3 0 1 1-2-2.8V6.3L9 7.6z" fill="#22b14c"/></svg>
+  <svg class="fl" style="right:9%;top:76%;width:58px;--t:3.6s;--dl:-.5s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#ff8a00"/></svg>
+  <div class="dots" aria-hidden="true"><i style="--s:14px;--c:#ff3b30;--x:22%;--y:8%;--dl:-.2s"></i><i style="--s:10px;--c:#2f7bff;--x:78%;--y:12%;--dl:-.5s"></i><i style="--s:12px;--c:#22b14c;--x:88%;--y:50%;--dl:-.7s"></i><i style="--s:16px;--c:#ffc400;--x:4%;--y:46%;--dl:-.1s"></i><i style="--s:10px;--c:#ff3b30;--x:60%;--y:94%;--dl:-.4s"></i></div>
+  <div class="wrap">
+    <img loading="lazy" decoding="async" src="assets/img/ravi-logo-1200.webp" srcset="assets/img/ravi-logo-640.webp 640w, assets/img/ravi-logo-1200.webp 1200w" sizes="(max-width:820px) 80vw, 460px" alt="O Mundo de Ravi" class="rv-logo">
+    <p class="intro">Um universo infantil com logo em 3D, personagem e pequenas animações para as redes.</p>
+    <div class="tvs">
+      <figure class="tv" style="--c:#ff3b30;--d:#b8160d;--r:-3deg;--dl:.3s"><video data-auto muted loop playsinline preload="none" poster="assets/img/poster-ravi1-960.webp" src="assets/video/ravi1.mp4" aria-label="Animação: Ravi sorrindo com a chupeta"></video><figcaption>Bom dia, Ravi!</figcaption></figure>
+      <figure class="tv" style="--c:#2f7bff;--d:#1546b3;--r:2deg;--dl:.5s"><video data-auto muted loop playsinline preload="none" poster="assets/img/poster-ravi2-960.webp" src="assets/video/ravi2.mp4" aria-label="Animação: Ravi brincando no celular"></video><figcaption>Hora da brincadeira</figcaption></figure>
+      <figure class="tv" style="--c:#22b14c;--d:#127a30;--r:-2deg;--dl:.7s"><video data-auto muted loop playsinline preload="none" poster="assets/img/poster-ravi3-960.webp" src="assets/video/ravi3.mp4" aria-label="Animação: Ravi brincando com a mantinha"></video><figcaption>A mantinha favorita</figcaption></figure>
+    </div>
+    <p class="acts"><a class="lnk" href="projetos/mundo-de-ravi/">Ver o projeto <span aria-hidden="true">→</span></a></p>
+  </div></section>
+<section class="ns" id="sites"><div class="wrap">
+  <div class="nc-h"><div><p class="lab rv">Sites</p><h2 class="rv">Sites que vendem e agendam pelo WhatsApp.</h2></div><div><p class="acts rv" style="--d:.12s"><a class="btn" href="https://wa.me/5511915111736?text=Ol%C3%A1%2C%20F%C3%A1binho%21%20Vi%20os%20sites%20no%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20que%20transforme%20visitantes%20em%20clientes." target="_blank" rel="noopener">Quero um site <span aria-hidden="true">↗</span></a><a class="lnk" href="projetos/sites/">Ver o projeto <span aria-hidden="true">→</span></a></p></div></div>
+  <div class="ns-g">
+    <article class="rv"><div class="bw"><div class="scr"><img loading="lazy" decoding="async" src="assets/img/site-sene-1-800.webp" srcset="assets/img/site-sene-1-640.webp 640w, assets/img/site-sene-1-800.webp 800w" sizes="(max-width:820px) 92vw, 46vw" alt="Site Sene Supply Co." ></div></div><div><h3>Sene Supply Co.</h3><p>Camisetas sob encomenda, com a cultura de moto, garagem e estrada.</p><small>Vitrine e pedido</small></div></article>
+    <article class="rv"><div class="bw"><div class="scr"><video data-auto muted loop playsinline preload="none" poster="assets/img/poster-yeshuah-1000.webp" src="assets/video/yeshuah.mp4" aria-label="Catálogo Yeshuah em uso"></video></div></div><div><h3>Yeshuah Estamparia</h3><p>O cliente escolhe o modelo e monta a camiseta na tela.</p><small>Configurador de camisetas</small></div></article>
+    <article class="rv"><div class="bw"><div class="scr"><img loading="lazy" decoding="async" src="assets/img/site-wkey-1-800.webp" srcset="assets/img/site-wkey-1-640.webp 640w, assets/img/site-wkey-1-800.webp 800w" sizes="(max-width:820px) 92vw, 46vw" alt="Site Matheus WKey" ></div></div><div><h3>Matheus WKey</h3><p>Professor de teclado e músico de palco, com aulas e apostila.</p><small>Aulas e produto digital</small></div></article>
+    <article class="rv"><div class="bw duo"><div class="scr"><img loading="lazy" decoding="async" src="assets/img/site-luccas-1-750.webp" srcset="assets/img/site-luccas-1-640.webp 640w, assets/img/site-luccas-1-750.webp 750w" sizes="(max-width:820px) 30vw, 14vw" alt="Site Luccas Barbeiro: abertura" ><img loading="lazy" decoding="async" src="assets/img/site-luccas-2-469.webp" alt="Site Luccas Barbeiro: agendamento"></div></div><div><h3>Luccas Barbeiro</h3><p>Corte e barba em casa, com agendamento em uma tela.</p><small>Agendamento no celular</small></div></article>
+  </div></div></section>
+<section class="nt" id="todos" aria-labelledby="nt-t"><div class="wrap">
+  <h2 id="nt-t" class="rv">Todos os projetos</h2>
+  <div class="nt-f" role="group" aria-label="Filtrar projetos"><button type="button" data-f="" aria-pressed="true">Todos</button><button type="button" data-f="identidade" aria-pressed="false">Branding</button><button type="button" data-f="motion" aria-pressed="false">Motion</button><button type="button" data-f="campanha" aria-pressed="false">Campanhas</button><button type="button" data-f="site" aria-pressed="false">Digital</button></div><p class="sr" aria-live="polite" id="nt-n"></p>
+  <ul class="nt-g"><li data-t="campanha"><a href="projetos/renascer-praise/"><figure><img loading="lazy" decoding="async" src="assets/img/rp-remember-900.webp" srcset="assets/img/rp-remember-640.webp 640w, assets/img/rp-remember-900.webp 900w" sizes="(max-width:820px) 46vw, 24vw" alt="" style="object-position:50% 30%"></figure><b>Renascer Praise XXVI</b><span>Campanha</span></a></li><li data-t="site"><a href="projetos/renascer-praise/#app"><figure><img loading="lazy" decoding="async" src="assets/img/rp-app-home-780.webp" srcset="assets/img/rp-app-home-390.webp 390w, assets/img/rp-app-home-780.webp 780w" sizes="(max-width:820px) 46vw, 24vw" alt="" style="object-position:50% 9%"></figure><b>App Renascer Praise XXVI</b><span>App de estudo</span></a></li><li data-t="site"><a href="projetos/celebrai/"><figure><img loading="lazy" decoding="async" src="assets/img/celebrai-convite-1600.webp" srcset="assets/img/celebrai-convite-640.webp 640w, assets/img/celebrai-convite-1600.webp 1600w" sizes="(max-width:820px) 46vw, 24vw" alt="" style="object-position:50% 50%"></figure><b>Cantata Celebrai</b><span>Site-convite</span></a></li><li data-t="identidade"><a href="projetos/chazak/"><figure><img loading="lazy" decoding="async" src="assets/img/chazak-capa-1287.webp" srcset="assets/img/chazak-capa-640.webp 640w, assets/img/chazak-capa-1287.webp 1287w" sizes="(max-width:820px) 46vw, 24vw" alt="" style="object-position:50% 50%"></figure><b>Chazak</b><span>Identidade visual</span></a></li><li data-t="motion identidade"><a href="projetos/mundo-de-ravi/"><figure><img loading="lazy" decoding="async" src="assets/img/poster-ravi1-960.webp" sizes="(max-width:820px) 46vw, 24vw" alt="" style="object-position:50% 50%"></figure><b>O Mundo de Ravi</b><span>Personagem e animação</span></a></li><li data-t="site"><a href="projetos/sites/"><figure><img loading="lazy" decoding="async" src="assets/img/site-wkey-1-800.webp" srcset="assets/img/site-wkey-1-640.webp 640w, assets/img/site-wkey-1-800.webp 800w" sizes="(max-width:820px) 46vw, 24vw" alt="" style="object-position:50% 0"></figure><b>Sites que vendem</b><span>Sites</span></a></li><li data-t="identidade motion"><a href="projetos/summit/"><figure><img loading="lazy" decoding="async" src="assets/img/summit-capa-1600.webp" srcset="assets/img/summit-capa-640.webp 640w, assets/img/summit-capa-1600.webp 1600w" sizes="(max-width:820px) 46vw, 24vw" alt="" style="object-position:50% 50%"></figure><b>SUMMIT Conference 2027</b><span>Identidade e motion</span></a></li><li data-t="motion identidade"><a href="projetos/kommu/"><figure><img loading="lazy" decoding="async" src="assets/img/poster-kommu-720.webp" srcset="assets/img/poster-kommu-640.webp 640w, assets/img/poster-kommu-720.webp 720w" sizes="(max-width:820px) 46vw, 24vw" alt="" style="object-position:50% 50%"></figure><b>KOMMU</b><span>Motion de marca</span></a></li><li data-t="campanha"><a href="projetos/worship-movement/"><figure><img loading="lazy" decoding="async" src="assets/img/wm-praiseteam-900.webp" srcset="assets/img/wm-praiseteam-640.webp 640w, assets/img/wm-praiseteam-900.webp 900w" sizes="(max-width:820px) 46vw, 24vw" alt="" style="object-position:50% 25%"></figure><b>Worship Movement</b><span>Campanha</span></a></li><li data-t="campanha motion"><a href="projetos/samba-da-paz/"><figure><img loading="lazy" decoding="async" src="assets/img/sp-robynho-800.webp" srcset="assets/img/sp-robynho-640.webp 640w, assets/img/sp-robynho-800.webp 800w" sizes="(max-width:820px) 46vw, 24vw" alt="" style="object-position:50% 20%"></figure><b>Samba da Paz</b><span>Campanha e logo animado</span></a></li><li data-t="motion"><a href="projetos/telao-cantata/"><figure><img loading="lazy" decoding="async" src="assets/img/poster-telao-1600.webp" srcset="assets/img/poster-telao-640.webp 640w, assets/img/poster-telao-1600.webp 1600w" sizes="(max-width:820px) 46vw, 24vw" alt="" style="object-position:50% 50%"></figure><b>Cantata de Natal 2026</b><span>Abertura para telão</span></a></li><li data-t="campanha"><a href="projetos/artes-diversas/"><figure><img loading="lazy" decoding="async" src="assets/img/ad-levi-800.webp" srcset="assets/img/ad-levi-640.webp 640w, assets/img/ad-levi-800.webp 800w" sizes="(max-width:820px) 46vw, 24vw" alt="" style="object-position:50% 30%"></figure><b>Cada história ganha sua arte</b><span>Artes para eventos</span></a></li><li class="nt-x" data-t=""><a href="completa.html#praise"><b>Ver a experiência completa</b><span>Todos os projetos em movimento, um por um →</span></a></li></ul>
+</div></section>
+<section class="nm" id="ideias" aria-label="Manifesto"><div class="mf-grid" aria-hidden="true"></div><div class="nm-in">
+  <p>Imagino o que ainda não <em>existe.</em></p><p>Dou <mark>identidade</mark> ao que tem propósito.</p><p>Coloco ideias em <em>movimento.</em></p>
+</div></section>
+<section class="sobre" id="sobre"><div class="wrap">
+  <div class="txt">
+    <p class="lab rv">Por trás das ideias</p>
+    <p class="who rv">Fábinho Amaral <span>Direção criativa · design · motion</span></p>
+    <h2 class="rv" style="--d:.08s">Eu não crio apenas para ser visto. <em>Crio para ser lembrado.</em></h2>
+    <p class="lead rv" style="--d:.16s">Sou Fábinho Amaral. Unindo direção criativa, design, motion e tecnologia, transformo ideias em identidades e experiências que conectam pessoas e marcas.</p>
+    <ul class="tags rv" style="--d:.22s" aria-label="Especialidades"><li>Branding</li><li>Motion</li><li>Campanhas</li><li>Digital</li></ul>
+    <p class="acts rv" style="--d:.28s"><a class="btn" href="https://wa.me/5511915111736?text=Ol%C3%A1%2C%20F%C3%A1binho%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" data-ev="contact_click">Vamos conversar <span aria-hidden="true">↗</span></a><a class="lnk" href="#trabalhos">Explorar projetos <span aria-hidden="true">↓</span></a></p>
+  </div>
+  <figure class="sobre-foto sobre-vid" id="modo-criacao"><video muted playsinline preload="none" poster="assets/img/capacete-poster.webp?v=2" aria-label="Fábinho Amaral se transformando: um capacete se monta no rosto e os olhos acendem em turquesa"><source src="assets/video/capacete-scrub.mp4" type="video/mp4"></video><figcaption class="heli-t" aria-hidden="true"><span>modo criação:</span> ativado<b>.</b></figcaption></figure>
+<style>
+.sobre-vid{position:relative;aspect-ratio:4/5}
+.sobre-vid video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;mix-blend-mode:lighten;
+  -webkit-mask-image:radial-gradient(closest-side ellipse at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side ellipse at 50% 50%,#000 62%,transparent 100%)}
+.heli-t{position:absolute;left:0;right:0;bottom:clamp(20px,4vw,48px);margin:0;text-align:center;font:700 clamp(15px,1.5vw,20px)/1 'Space Mono',ui-monospace,monospace;letter-spacing:-.06em;color:#f2f2f0;opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+.heli-t span{color:#8b8b90}.heli-t b{color:var(--li)}
+.sobre-vid.lit .heli-t{opacity:1;transform:none}
+@media (prefers-reduced-motion:no-preference){.sobre-vid.idle video{animation:heliFloat 6s ease-in-out infinite}}
+@keyframes heliFloat{0%,100%{transform:none;filter:none}50%{transform:translateY(-1.2%) scale(1.02);filter:brightness(1.12) saturate(1.15)}}
+@media (prefers-reduced-motion:reduce){.heli-t{opacity:1;transform:none}}
+</style>
+<script>
+(()=>{const s=document.getElementById('modo-criacao');if(!s)return;const v=s.querySelector('video');
+ const sec=document.getElementById('sobre'),wrap=sec&&sec.querySelector(':scope>.wrap');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!sec||!wrap)return;
+ // o capacete monta conforme a rolagem; a seção fica presa na tela até ele terminar de montar; voltando, desmonta
+ sec.classList.add('pinh');
+ const lay=()=>{const vh=innerHeight,wh=wrap.offsetHeight;sec.style.setProperty('--wh',wh+'px');sec.style.setProperty('--st',Math.min(0,vh-wh)+'px');sec.style.setProperty('--scrub',Math.round(vh*.7)+'px')};
+ lay();
+ v.preload='none';let ready=false,want=0,cur=-1,busy=false,raf=0;
+ const near=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){v.preload='auto';v.load();near.disconnect()}},{rootMargin:'0px 0px 150% 0px'});near.observe(sec);
+ v.addEventListener('loadeddata',()=>{ready=true;tick()});
+ v.addEventListener('seeked',()=>{busy=false});
+ const prog=()=>{const r=sec.getBoundingClientRect(),vh=innerHeight,wh=wrap.offsetHeight,st=Math.min(0,vh-wh),end=st+wh-sec.offsetHeight;return Math.min(1,Math.max(0,(vh-r.top)/(vh-end)))};
+ function tick(){raf=0;if(!ready)return;const d=v.duration||6.6,p=prog();want=p*(d-0.05);
+   s.classList.toggle('lit',p>.62);s.classList.toggle('idle',p>=1);
+   if(cur<0)cur=want;else cur+=(want-cur)*.35;
+   if(!busy&&Math.abs(v.currentTime-cur)>1/48){busy=true;v.currentTime=cur}
+   if(Math.abs(want-cur)>.01||busy)raf=requestAnimationFrame(tick)}
+ const req=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',()=>{lay();req()});
+ if(window.ResizeObserver)new ResizeObserver(()=>{lay();req()}).observe(wrap);
+})();
+</script>
+</div></section>
+<section class="end" id="servicos"><div class="wrap">
+  <div class="svh"><p class="lab rv">O que você pode contratar</p><h2 class="rv sv-t">Serviços</h2></div>
+  <div class="svc">
+    <div class="rv" style="--c:var(--bl)"><h3>Identidade visual</h3><p>Sistemas de marca, logotipos e aplicações.</p></div>
+    <div class="rv" style="--c:var(--or);--d:.1s"><h3>Campanhas</h3><p>Conceito criativo, desdobramentos e comunicação de eventos.</p></div>
+    <div class="rv" style="--c:#7fb4ff;--d:.2s"><h3>Motion e audiovisual</h3><p>Identidade em movimento, aberturas e conteúdo visual.</p></div>
+    <div class="rv" style="--c:var(--li);--d:.3s"><h3>Experiências digitais</h3><p>Sites, portfólios, convites e jornadas de conversão.</p></div>
+  </div>
+  <p class="lab rv close-lab" id="contato">Vamos criar juntos</p>
+  <h2 class="rv close-t"><span class="mask"><span>Sua próxima ideia</span></span><span class="mask"><span style="--d:.1s">merece <em>ir além.</em></span></span></h2>
+  <p class="close-p rv">Grandes projetos começam com uma boa conversa. Vamos transformar o que você imagina em algo impossível de ignorar.</p>
+  <a class="cta rv" href="https://wa.me/5511915111736?text=Ol%C3%A1%2C%20F%C3%A1binho%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20tirar%20uma%20ideia%20do%20papel." target="_blank" rel="noopener" data-ev="contact_click"><i class="g" aria-hidden="true"></i><span>Vamos tirar sua ideia do papel</span><b>↗</b></a>
+  <div class="ways rv" style="--d:.2s"><div><span>WhatsApp</span><a href="https://wa.me/5511915111736" style="color:inherit">(11) 91511-1736</a></div><div><span>Instagram</span><a href="https://www.instagram.com/fal.binhoo/" style="color:inherit">@fal.binhoo</a></div><div><span>Projetos</span><a href="#todos" style="color:inherit">Todos os projetos</a></div></div>
+</div></section>
+</main>
+<footer><img class="fal" src="assets/img/brand/fal-branco.svg" width="44" height="18" alt="faL." loading="lazy"><b>Fábinho Amaral — além do óbvio.</b> © 2026</footer>
+<dialog id="box"><button id="close" aria-label="Fechar">×</button><img loading="lazy" decoding="async" id="boxImg" alt=""><p id="boxCap"></p></dialog>
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=x=>Math.min(1,Math.max(0,x));
+// vitrine da primeira tela: troca sozinha, com pausa e escolha manual
+const vt=$('#vitrine'),as=$$('.nh-s a',vt),ds=$$('.dot',vt),pb=$('.pau',vt);let cur=0,tm=0,parado=RM,vis=true,pronto=false;
+const carrega=i=>{const m=$('img',as[i]);if(m.dataset.src){m.srcset=m.dataset.set;m.src=m.dataset.src;delete m.dataset.src}};
+const mostra=i=>{cur=(i+as.length)%as.length;carrega(cur);as.forEach((a,k)=>{const o=k===cur;a.classList.toggle('on',o);a.tabIndex=o?0:-1;o?a.removeAttribute('aria-hidden'):a.setAttribute('aria-hidden','true')});ds.forEach((d,k)=>d.setAttribute('aria-pressed',k===cur));$('#nh-l b').textContent=ds[cur].dataset.n;$('#nh-l span').textContent=ds[cur].dataset.k;if(pronto)carrega((cur+1)%as.length)};
+const anda=()=>{clearTimeout(tm);if(!parado&&vis&&pronto&&!document.hidden)tm=setTimeout(()=>{if(!vt.matches(':hover')&&!$('.nh-s a:focus-visible',vt))mostra(cur+1);anda()},3800)};
+const botao=()=>{pb.classList.toggle('p',parado);pb.setAttribute('aria-label',parado?'Continuar a troca de trabalhos':'Pausar a troca de trabalhos')};
+ds.forEach((d,k)=>d.addEventListener('click',()=>{parado=true;botao();mostra(k);anda()}));
+pb.addEventListener('click',()=>{parado=!parado;botao();anda()});botao();
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;anda()},{threshold:.2}).observe(vt);document.addEventListener('visibilitychange',anda);
+(window.__intro||Promise.resolve()).then(()=>{pronto=true;carrega(1);anda()});
+// filtro dos projetos
+const bs=$$('.nt-f button'),ls=$$('.nt-g li');
+const filtra=f=>{bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));let n=0;ls.forEach(l=>{l.hidden=!!f&&!l.dataset.t.split(' ').includes(f);if(!l.hidden&&l.dataset.t)n++});$('#nt-n').textContent=n+' projetos'};
+bs.forEach(b=>b.addEventListener('click',()=>filtra(b.dataset.f)));
+$$('[data-ir]').forEach(a=>a.addEventListener('click',()=>filtra(a.dataset.ir)));
+$$('a[href="#todos"]:not([data-ir])').forEach(a=>a.addEventListener('click',()=>filtra('')));
+// cabeçalho, barra de progresso e cenas guiadas pela rolagem
+const top=$('.top'),pg=$('#prog'),rp=$('[data-rp]'),ps=$$('.nm p');let ly=scrollY,raf=0;
+const cor=[['praise','#e7c98a'],['praise-app','#ff9a5c'],['convidar','#7fb4ff'],['marcas','#b6f000'],['ravi','#ff3b30'],['sites','#3d7bff'],['todos','#00e5c3']].map(([i,c])=>[document.getElementById(i),c]);
+const up=()=>{raf=0;const y=scrollY,H=innerHeight;top.classList.toggle('solid',y>40);if(y>H*.6&&y>ly+2)top.classList.add('hide');if(y<ly-2||y<H*.6)top.classList.remove('hide');ly=y;
+  const r=rp.getBoundingClientRect();if(!RM)rp.style.setProperty('--p',cl(cl(-r.top/(r.height-H))/.8).toFixed(3));
+  if(!RM)ps.forEach(p=>{const b=p.getBoundingClientRect();p.style.setProperty('--t',cl((H*.92-b.top)/(H*.35)).toFixed(3))});
+  pg.style.transform='scaleX('+cl(y/(document.documentElement.scrollHeight-H))+')';let c='#f2f2f0';for(const [e,k] of cor)if(e.getBoundingClientRect().top<H*.5)c=k;pg.style.background=c};
+const pede=()=>{if(!raf)raf=requestAnimationFrame(up)};addEventListener('scroll',pede,{passive:true});addEventListener('resize',pede);up();
+// entradas, vídeos e ampliação das artes
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});$$('.rv').forEach(e=>io.observe(e));
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.disconnect()}}),{rootMargin:'0px 0px -12% 0px'}).observe($('#ravi'));
+if(!RM){const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{threshold:.35});$$('video[data-auto]').forEach(v=>vo.observe(v))}
+const box=$('#box'),bi=$('#boxImg');document.addEventListener('click',e=>{const m=e.target.closest('img.zoom');if(!m)return;bi.src=m.src;bi.alt=m.alt;$('#boxCap').textContent=m.alt;box.showModal()});
+$('#close').addEventListener('click',()=>box.close());box.addEventListener('click',e=>{if(e.target===box)box.close()});
+})();
+</script>
 <script>
 (()=>{
 const mq=matchMedia('(max-width:820px)');let box=null,t=0;
@@ -1775,7 +1300,7 @@ const build=()=>{
   const H=innerHeight,ys=new Set(),add=y=>ys.add(Math.max(0,Math.round(y)));
   const docH=html.scrollHeight;
   // só o começo de cada seção (rolagem natural; encaixe suave, sem travar)
-  document.querySelectorAll('body > section:not(.pinh)').forEach(sec=>add(sec.getBoundingClientRect().top+scrollY));
+  document.querySelectorAll('main > section:not(.pinh)').forEach(sec=>add(sec.getBoundingClientRect().top+scrollY));
   const fin=[...ys].filter(y=>y>0&&y<=docH-H).sort((a,b)=>a-b);
   box=document.createElement('div');box.setAttribute('aria-hidden','true');
   const PAD=parseFloat(getComputedStyle(html).scrollPaddingTop)||0;
@@ -1808,11 +1333,6 @@ document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey
     const fix=()=>{if(stop)return;const off=dest()-scrollY;if(Math.abs(off)>8&&n++<4){window.__snapBuild&&window.__snapBuild();go(dest(),false);setTimeout(fix,350)}else quit()};
     setTimeout(fix,650)})});})();
 </script>
-<script>
-// Chazak (desktop): progresso de entrada de cada página
-(()=>{if(matchMedia('(max-width:820px)').matches)return;const els=[...document.querySelectorAll('.chz>img,.chz>.shn')];if(!els.length)return;let raf=0;
-const up=()=>{raf=0;const H=innerHeight;els.forEach(el=>{const r=el.getBoundingClientRect();if(r.top>H*1.5||r.bottom<-H*.5)return;el.style.setProperty('--e',Math.min(1,Math.max(0,(H-r.top)/(H*.55))).toFixed(3))})};
-addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(up)},{passive:true});addEventListener('resize',up);up()})();
-</script>
+
 </body>
 </html>
