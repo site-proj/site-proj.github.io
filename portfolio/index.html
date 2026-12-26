@@ -1023,21 +1023,21 @@ html.snapx body section,html.snapx .strk .site,html.snapx .chz>img,html.snapx .c
 </style><style>
 /* ===== Prévia: página inicial enxuta ===== */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
-.nh{background:var(--bk);--acc:var(--li)}
-.nh-in{min-height:100svh;max-width:1600px;margin:0 auto;padding:84px max(4vw,16px) 32px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,4vw,72px);align-items:center}
-.nh-n{font:400 clamp(48px,min(8.3vw,17svh),168px)/.84 "Archivo Black","Schibsted Grotesk",sans-serif;letter-spacing:-.045em;margin:0 0 clamp(18px,3svh,34px)}
+.nh{position:relative;overflow:hidden;background:var(--bk);--acc:var(--li)}
+.nh-in{position:relative;z-index:3;min-height:100svh;padding:96px max(4vw,16px) 48px;display:flex;align-items:center;pointer-events:none}.nh-t{max-width:56vw}.nh-t a{pointer-events:auto}
+.nh-n{font:400 clamp(48px,min(9.4vw,19svh),190px)/.84 "Archivo Black","Schibsted Grotesk",sans-serif;letter-spacing:-.045em;margin:0 0 clamp(20px,3.4svh,38px)}
 .nh-n span{display:block;white-space:nowrap}.nh-n i{display:inline-block;width:.2em;height:.2em;background:var(--li);margin-left:.05em}
-.nh-r{margin:0 0 10px;color:#a9a9b0;font-size:16px;font-weight:600}
 .nh-p{margin:0 0 clamp(22px,4svh,38px);font-size:clamp(21px,2vw,32px);line-height:1.22;font-weight:600;letter-spacing:-.02em;max-width:24ch;text-wrap:balance}
-.nh-v{position:relative;justify-self:end;width:min(100%,calc((100svh - 172px)*.8))}
-.nh-s{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--g1)}
-.nh-s a{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}
-.nh-s a.on{opacity:1;visibility:visible;transition:opacity .7s ease}
-.nh-s img{width:100%;height:100%;object-fit:cover}
-.nh-l{margin:0 auto 0 0;line-height:1.25;font-size:14px;color:#a9a9b0}.nh-l b{display:block;color:#fff;font-size:17px;letter-spacing:-.01em}.nh-l span{display:block}
-.nh-s a:focus-visible{outline-offset:-5px;border-radius:18px}
-.nh-c{display:flex;align-items:center;margin:10px 0 0}
-.nh-c button{height:44px;min-width:24px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.mu{position:absolute;inset:0 0 0 38%;overflow:hidden}.mu::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0a0b 0,#0a0a0bd0 16%,#0a0a0b30 42%,#0a0a0b00 60%),linear-gradient(0deg,#0a0a0b 0,#0a0a0b00 26%),linear-gradient(180deg,#0a0a0b 0,#0a0a0be0 70px,#0a0a0b00 170px)}
+.mu-g{position:absolute;left:-4%;right:-10%;top:-24%;bottom:-24%;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.1vw,18px);transform:rotate(7deg)}
+.mu-c{display:flex;flex-direction:column;will-change:transform;animation:mu 64s linear infinite}.mu-c:nth-child(2n){animation-direction:reverse;animation-duration:78s}
+.mu-c>div{flex:none;display:grid;gap:clamp(10px,1.1vw,18px);padding-bottom:clamp(10px,1.1vw,18px)}.mu-c>div>div{border-radius:14px;overflow:hidden;background:var(--g1)}
+.mu img,.mu video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.nh.off .mu-c,html:not(.mu-on) .mu-c{animation-play-state:paused}@keyframes mu{to{transform:translateY(-50%)}}
+.nh-q{position:absolute;z-index:2;right:12%;bottom:0;height:min(78svh,54vw);aspect-ratio:820/1039}.nh-f{position:relative;display:block;height:100%;width:100%;max-width:none;filter:drop-shadow(0 0 34px #000a)}
+.nh-app{position:absolute;left:51%;bottom:16%;height:92%;aspect-ratio:780/1688;transform:rotate(7deg);border:clamp(4px,.5vw,8px) solid #1b0f09;border-radius:clamp(24px,2.6vw,46px);overflow:hidden;background:#171211;box-shadow:0 0 0 1.5px #ff9a5c99,0 0 90px 10px #fc6c1999,0 0 220px 60px #fc6c1955}
+.nh-app img{display:block;width:100%;height:100%;object-fit:cover}
+.nh .pau{position:absolute;z-index:4;right:max(2vw,14px);bottom:18px;width:44px;height:44px;border-radius:50%;border:0;background:#0a0a0bcc;color:#fff;cursor:pointer;display:grid;place-items:center}
 .dot::before{content:"";width:12px;height:4px;border-radius:4px;background:#ffffff4d;transition:width .3s,background .3s}
 .dot[aria-pressed=true]::before{width:22px;background:var(--li)}
 .pau{min-width:44px!important}.pau .b,.pau.p .a{display:none}.pau.p .b{display:block}
@@ -1085,10 +1085,9 @@ html.snapx body section,html.snapx .strk .site,html.snapx .chz>img,html.snapx .c
 .nm mark{color:#0a0a0b;background:linear-gradient(var(--li),var(--li)) 0 56%/100% 74% no-repeat;padding:0 .08em}
 @media(max-width:1000px){.nt-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:820px){
-.nh-in{grid-template-columns:1fr;padding-top:calc(58px + 5.4vw);padding-bottom:20px;gap:22px;align-content:start}
-.nh-n{font-size:min(15.4vw,12svh);margin-bottom:12px}.nh-r{font-size:14px;margin-bottom:6px}.nh-p{font-size:20px;margin-bottom:16px;max-width:none}
-.nh-l b{font-size:15px;white-space:nowrap}
-.nh-v{justify-self:stretch;width:100%}.nh-s{aspect-ratio:auto;height:max(260px,calc(100svh - 462px - 5.4vw))}
+.nh-in{padding:calc(58px + 5.4vw) 16px 0;align-items:flex-start}.nh-t{max-width:none}.mu{inset:auto 0 0 0;height:calc(100svh - 58px - 5.4vw - min(30.8vw,24svh) - 150px)}.mu::after{background:linear-gradient(180deg,#0a0a0b 0,#0a0a0b00 22%),linear-gradient(0deg,#0a0a0b 0,#0a0a0b00 24%)}.mu-g{grid-template-columns:repeat(4,38vw);left:-26vw;right:auto}.nh-q{right:50%;transform:translateX(52%);height:min(calc(100svh - 58px - 5.4vw - min(30.8vw,24svh) - 190px),112vw)}
+.nh-n{font-size:min(17.6vw,13svh);margin-bottom:12px}.nh-p{font-size:20px;margin-bottom:16px;max-width:none}
+@media(max-width:379px){.nh .acts{gap:16px;flex-wrap:nowrap}.nh .acts .btn{padding-inline:18px}.nh .acts a{font-size:15px;white-space:nowrap}}
 .rp{height:150vh}.rp .cards{height:50svh!important}.rp .t .acts{margin-top:14px}.rp .t .btn{min-height:46px;font-size:15px;padding:0 18px}.rp .c1,.rp .c2{width:min(58%,calc(38svh*.8))!important}
 .na .wrap{grid-template-columns:minmax(0,1fr)}.na h2{max-width:none}.na .rpa-f{max-width:600px;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.na .rpa-f .m{transform:none;width:min(56vw,250px)}.na .rpa-f figcaption{margin-top:9px}
 .nc-h,.nz .wrap{grid-template-columns:1fr}.nc-s{grid-template-columns:1fr 1fr}.nc-s .browser{grid-column:1/-1}
@@ -1100,18 +1099,17 @@ html.snapx body section,html.snapx .strk .site,html.snapx .chz>img,html.snapx .c
 </style>
 <span id="inicio" aria-hidden="true"></span>
 <main>
-<section class="nh" id="manifesto" aria-label="Apresentação"><div class="nh-in">
-  <div class="nh-t">
+<section class="nh" id="manifesto" aria-label="Apresentação">
+  <div class="mu" id="mural" aria-hidden="true"><div class="mu-g"><div class="mu-c"><div><div style="aspect-ratio:4/5"><img src="assets/img/mural/rp-remember.webp" alt="" decoding="async"></div><div style="aspect-ratio:4/5"><img src="assets/img/mural/ravi-foto.webp" alt="" decoding="async"></div><div style="aspect-ratio:3/4"><img src="assets/img/mural/ad-levi.webp" alt="" decoding="async"></div><div style="aspect-ratio:9/16"><img src="assets/img/mural/celebrai-m1.webp" alt="" decoding="async"></div></div><div><div style="aspect-ratio:4/5"><img src="assets/img/mural/rp-remember.webp" alt="" decoding="async"></div><div style="aspect-ratio:4/5"><img src="assets/img/mural/ravi-foto.webp" alt="" decoding="async"></div><div style="aspect-ratio:3/4"><img src="assets/img/mural/ad-levi.webp" alt="" decoding="async"></div><div style="aspect-ratio:9/16"><img src="assets/img/mural/celebrai-m1.webp" alt="" decoding="async"></div></div></div><div class="mu-c"><div><div style="aspect-ratio:4/5"><img src="assets/img/mural/ad-jiu.webp" alt="" decoding="async"></div><div style="aspect-ratio:600/1298"><video data-mv="assets/video/rp-app-teclado.mp4" poster="assets/img/mural/rp-app-teclado.webp" muted loop playsinline preload="none" tabindex="-1"></video></div><div style="aspect-ratio:16/10"><img src="assets/img/mural/ad-overflow.webp" alt="" decoding="async"></div><div style="aspect-ratio:4/5"><img src="assets/img/mural/wm-cracha.webp" alt="" decoding="async"></div></div><div><div style="aspect-ratio:4/5"><img src="assets/img/mural/ad-jiu.webp" alt="" decoding="async"></div><div style="aspect-ratio:600/1298"><video data-mv="assets/video/rp-app-teclado.mp4" poster="assets/img/mural/rp-app-teclado.webp" muted loop playsinline preload="none" tabindex="-1"></video></div><div style="aspect-ratio:16/10"><img src="assets/img/mural/ad-overflow.webp" alt="" decoding="async"></div><div style="aspect-ratio:4/5"><img src="assets/img/mural/wm-cracha.webp" alt="" decoding="async"></div></div></div><div class="mu-c"><div><div style="aspect-ratio:3/4"><img src="assets/img/mural/wm-elyas.webp" alt="" decoding="async"></div><div style="aspect-ratio:4/5"><img src="assets/img/mural/ad-madenew.webp" alt="" decoding="async"></div><div style="aspect-ratio:4/3"><video data-mv="assets/video/ravi1.mp4" poster="assets/img/mural/poster-ravi1.webp" muted loop playsinline preload="none" tabindex="-1"></video></div><div style="aspect-ratio:3/4"><img src="assets/img/mural/wm-elyas.webp" alt="" decoding="async"></div><div style="aspect-ratio:4/3"><img src="assets/img/mural/chazak-cracha.webp" alt="" decoding="async"></div></div><div><div style="aspect-ratio:3/4"><img src="assets/img/mural/wm-elyas.webp" alt="" decoding="async"></div><div style="aspect-ratio:4/5"><img src="assets/img/mural/ad-madenew.webp" alt="" decoding="async"></div><div style="aspect-ratio:4/3"><video data-mv="assets/video/ravi1.mp4" poster="assets/img/mural/poster-ravi1.webp" muted loop playsinline preload="none" tabindex="-1"></video></div><div style="aspect-ratio:3/4"><img src="assets/img/mural/wm-elyas.webp" alt="" decoding="async"></div><div style="aspect-ratio:4/3"><img src="assets/img/mural/chazak-cracha.webp" alt="" decoding="async"></div></div></div><div class="mu-c"><div><div style="aspect-ratio:3/4"><img src="assets/img/mural/wm-amanda.webp" alt="" decoding="async"></div><div style="aspect-ratio:4/5"><img src="assets/img/mural/rp-vemai.webp" alt="" decoding="async"></div><div style="aspect-ratio:4/5"><img src="assets/img/mural/sp-arteiro.webp" alt="" decoding="async"></div><div style="aspect-ratio:3/4"><img src="assets/img/mural/wm-camila.webp" alt="" decoding="async"></div></div><div><div style="aspect-ratio:3/4"><img src="assets/img/mural/wm-amanda.webp" alt="" decoding="async"></div><div style="aspect-ratio:4/5"><img src="assets/img/mural/rp-vemai.webp" alt="" decoding="async"></div><div style="aspect-ratio:4/5"><img src="assets/img/mural/sp-arteiro.webp" alt="" decoding="async"></div><div style="aspect-ratio:3/4"><img src="assets/img/mural/wm-camila.webp" alt="" decoding="async"></div></div></div></div></div>
+  <div class="nh-q"><div class="nh-app"><img src="assets/img/rp-app-home-780.webp" srcset="assets/img/rp-app-home-390.webp 390w, assets/img/rp-app-home-780.webp 780w" sizes="(max-width:820px) 48vw, 24vw" width="780" height="1688" alt="App Renascer Praise XXVI: tela inicial" decoding="async"></div>
+  <img class="nh-f" src="assets/img/intro-aberto.webp" alt="Fábinho Amaral de moletom amarelo e óculos escuros, sorrindo" fetchpriority="high" decoding="async"></div>
+  <div class="nh-in"><div class="nh-t">
     <h1 class="nh-n" aria-label="Fábinho Amaral."><span>FÁBINHO</span><span>AMARAL<i></i></span></h1>
-    <p class="nh-r">Creative Director &amp; Multidisciplinary Designer</p>
     <p class="nh-p">Identidade, campanhas, motion e sites para marcas e eventos.</p>
     <p class="acts"><a class="btn" href="#trabalhos">Ver trabalhos <span aria-hidden="true">↓</span></a><a class="lnk" href="https://wa.me/5511915111736?text=Ol%C3%A1%2C%20F%C3%A1binho%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Vamos conversar <span aria-hidden="true">↗</span></a></p>
-  </div>
-  <div class="nh-v" id="vitrine" role="group" aria-label="Trabalhos em destaque">
-    <div class="nh-s"><a href="projetos/renascer-praise/" class="on"><img fetchpriority="high" src="assets/img/rp-vemai-900.webp" srcset="assets/img/rp-vemai-640.webp 640w, assets/img/rp-vemai-900.webp 900w" sizes="(max-width:820px) 92vw, 44vw" alt="Renascer Praise XXVI: Campanha" style="object-position:50% 12%"></a><a href="projetos/renascer-praise/#app" class="" tabindex="-1" aria-hidden="true"><img data-src="assets/img/rp-app-home-780.webp" data-set="assets/img/rp-app-home-390.webp 390w, assets/img/rp-app-home-780.webp 780w" sizes="(max-width:820px) 92vw, 44vw" alt="App Renascer Praise: App de estudo" style="object-position:50% 10%"></a><a href="projetos/chazak/" class="" tabindex="-1" aria-hidden="true"><img data-src="assets/img/chazak-veiculo-1287.webp" data-set="assets/img/chazak-veiculo-640.webp 640w, assets/img/chazak-veiculo-1287.webp 1287w" sizes="(max-width:820px) 92vw, 44vw" alt="Chazak: Identidade visual" style="object-position:0% 60%;object-view-box:inset(0 43.5% 0 0)"></a><a href="projetos/celebrai/" class="" tabindex="-1" aria-hidden="true"><img data-src="assets/img/celebrai-m1-700.webp" data-set="assets/img/celebrai-m1-640.webp 640w, assets/img/celebrai-m1-700.webp 700w" sizes="(max-width:820px) 92vw, 44vw" alt="Celebrai: Site-convite" style="object-position:50% 0"></a><a href="projetos/mundo-de-ravi/" class="" tabindex="-1" aria-hidden="true"><img data-src="assets/img/ravi-foto-900.webp" data-set="assets/img/ravi-foto-640.webp 640w, assets/img/ravi-foto-900.webp 900w" sizes="(max-width:820px) 92vw, 44vw" alt="O Mundo de Ravi: Personagem e animação" style="object-position:50% 30%"></a><a href="projetos/samba-da-paz/" class="" tabindex="-1" aria-hidden="true"><img data-src="assets/img/sp-arteiro-800.webp" data-set="assets/img/sp-arteiro-640.webp 640w, assets/img/sp-arteiro-800.webp 800w" sizes="(max-width:820px) 92vw, 44vw" alt="Samba da Paz: Campanha" style="object-position:50% 20%"></a></div>
-    <div class="nh-c"><p class="nh-l" id="nh-l"><b>Renascer Praise XXVI</b><span>Campanha</span></p><button type="button" class="dot" data-n="Renascer Praise XXVI" data-k="Campanha" aria-label="Mostrar Renascer Praise XXVI" aria-pressed="true"></button><button type="button" class="dot" data-n="App Renascer Praise" data-k="App de estudo" aria-label="Mostrar App Renascer Praise" aria-pressed="false"></button><button type="button" class="dot" data-n="Chazak" data-k="Identidade visual" aria-label="Mostrar Chazak" aria-pressed="false"></button><button type="button" class="dot" data-n="Celebrai" data-k="Site-convite" aria-label="Mostrar Celebrai" aria-pressed="false"></button><button type="button" class="dot" data-n="O Mundo de Ravi" data-k="Personagem e animação" aria-label="Mostrar O Mundo de Ravi" aria-pressed="false"></button><button type="button" class="dot" data-n="Samba da Paz" data-k="Campanha" aria-label="Mostrar Samba da Paz" aria-pressed="false"></button><button type="button" class="pau" aria-label="Pausar a troca de trabalhos"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="a" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/><path class="b" d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button></div>
-  </div>
-</div></section>
+  </div></div>
+  <button type="button" class="pau" aria-label="Pausar o movimento do mural"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="a" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/><path class="b" d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+</section>
 <span id="trabalhos" aria-hidden="true"></span><span id="projetos" aria-hidden="true"></span><section class="rp" id="praise" data-rp><div class="st">
   <div class="bgx" aria-hidden="true"></div><div class="big" aria-hidden="true">RENASCER PRAISE XXVI</div>
   <div class="t"><p class="lab rv">Campanha</p><h2 class="rv">Renascer Praise XXVI</h2>
@@ -1257,16 +1255,11 @@ html.snapx body section,html.snapx .strk .site,html.snapx .chz>img,html.snapx .c
 <script>
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=x=>Math.min(1,Math.max(0,x));
-// vitrine da primeira tela: troca sozinha, com pausa e escolha manual
-const vt=$('#vitrine'),as=$$('.nh-s a',vt),ds=$$('.dot',vt),pb=$('.pau',vt);let cur=0,tm=0,parado=RM,vis=true,pronto=false;
-const carrega=i=>{const m=$('img',as[i]);if(m.dataset.src){m.srcset=m.dataset.set;m.src=m.dataset.src;delete m.dataset.src}};
-const mostra=i=>{cur=(i+as.length)%as.length;carrega(cur);as.forEach((a,k)=>{const o=k===cur;a.classList.toggle('on',o);a.tabIndex=o?0:-1;o?a.removeAttribute('aria-hidden'):a.setAttribute('aria-hidden','true')});ds.forEach((d,k)=>d.setAttribute('aria-pressed',k===cur));$('#nh-l b').textContent=ds[cur].dataset.n;$('#nh-l span').textContent=ds[cur].dataset.k;if(pronto)carrega((cur+1)%as.length)};
-const anda=()=>{clearTimeout(tm);if(!parado&&vis&&pronto&&!document.hidden)tm=setTimeout(()=>{if(!vt.matches(':hover')&&!$('.nh-s a:focus-visible',vt))mostra(cur+1);anda()},3800)};
-const botao=()=>{pb.classList.toggle('p',parado);pb.setAttribute('aria-label',parado?'Continuar a troca de trabalhos':'Pausar a troca de trabalhos')};
-ds.forEach((d,k)=>d.addEventListener('click',()=>{parado=true;botao();mostra(k);anda()}));
-pb.addEventListener('click',()=>{parado=!parado;botao();anda()});botao();
-new IntersectionObserver(e=>{vis=e[0].isIntersecting;anda()},{threshold:.2}).observe(vt);document.addEventListener('visibilitychange',anda);
-(window.__intro||Promise.resolve()).then(()=>{pronto=true;carrega(1);anda()});
+// mural da primeira tela: só anda com a tela visível, depois da abertura; dá para pausar
+const nh=$('.nh'),pb=$('.pau',nh),mv=$$('video[data-mv]',nh),leve=matchMedia('(max-width:820px)').matches;let parado=RM,vis=true,pronto=false;
+const mural=()=>{const on=pronto&&!parado&&vis&&!document.hidden;nh.classList.toggle('off',!on);document.documentElement.classList.toggle('mu-on',on);if(!leve)mv.forEach(v=>{if(on){if(!v.src)v.src=v.dataset.mv;const p=v.play();p&&p.catch(()=>{})}else v.pause()});pb.classList.toggle('p',parado);pb.setAttribute('aria-label',parado?'Continuar o movimento do mural':'Pausar o movimento do mural')};
+pb.addEventListener('click',()=>{parado=!parado;mural()});new IntersectionObserver(e=>{vis=e[0].isIntersecting;mural()},{threshold:.05}).observe(nh);document.addEventListener('visibilitychange',mural);
+(window.__intro||Promise.resolve()).then(()=>{pronto=true;mural()});
 // filtro dos projetos
 const bs=$$('.nt-f button'),ls=$$('.nt-g li');
 const filtra=f=>{bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));let n=0;ls.forEach(l=>{l.hidden=!!f&&!l.dataset.t.split(' ').includes(f);if(!l.hidden&&l.dataset.t)n++});$('#nt-n').textContent=n+' projetos'};
